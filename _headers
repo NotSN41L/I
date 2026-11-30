@@ -1,0 +1,39 @@
+/* Game Paradise v2 — hosting headers (Cloudflare Pages / Netlify / similar).
+ * A static host reads this file; a CDN (jsDelivr) does not, and does not need
+ * to: this build's libcurl has no SharedArrayBuffer requirement.
+ */
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+  Cross-Origin-Resource-Policy: cross-origin
+  Service-Worker-Allowed: /
+
+/app.svg
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+  Service-Worker-Allowed: /
+
+/index.svg
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+  Service-Worker-Allowed: /
+
+/app.html
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+  Service-Worker-Allowed: /
+
+/index.html
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+  Service-Worker-Allowed: /
+
+/js/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+  Service-Worker-Allowed: /
+
+/sw.js
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+  Service-Worker-Allowed: /

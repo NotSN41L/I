@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="background:#050001">
+<foreignObject width="100%" height="100%">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Game Paradise</title>
+<style>
+html, body { margin: 0; width: 100%; height: 100%; background: #0b0d12; color: #e7eaf0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+</style>
+<script><![CDATA[
+(function () {
+  var XHTML_NS = "http://www.w3.org/1999/xhtml";
+  var root = document.querySelector("foreignObject").firstElementChild;
+  var createElementNS = document.createElementNS.bind(document);
+  Object.defineProperty(document, "head", { get: function () { return root.querySelector("head"); }, configurable: true });
+  Object.defineProperty(document, "body", { get: function () { return root.querySelector("body"); }, configurable: true });
+  Object.defineProperty(document, "documentElement", { get: function () { return root; }, configurable: true });
+  document.createElement = function (tagName, options) {
+    return createElementNS(XHTML_NS, tagName, options);
+  };
+
+  /* This document is XML, so innerHTML rejects ordinary HTML such as
+     "<img ...>". Keep the native path for well-formed markup and parse
+     everything else as HTML so it lands as HTML. */
+  var innerHTML = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+  if (innerHTML && innerHTML.get && innerHTML.set) {
+    Object.defineProperty(Element.prototype, "innerHTML", {
+      configurable: true,
+      enumerable: innerHTML.enumerable,
+      get: innerHTML.get,
+      set: function (value) {
+        try {
+          innerHTML.set.call(this, value);
+          return;
+        } catch (e) {
+          /* not well-formed XML */
+        }
+        var parsed = new DOMParser().parseFromString("<body>" + String(value) + "</body>", "text/html");
+        while (this.firstChild) this.removeChild(this.firstChild);
+        var nodes = parsed.body.childNodes;
+        for (var i = 0; i < nodes.length; i++) this.appendChild(document.importNode(nodes[i], true));
+      }
+    });
+  }
+})();
+]]></script>
+</head>
+<body>
+<style>
+#gp-launch { position: fixed; inset: 0; z-index: 2147483647; display: flex; align-items: center;
+  justify-content: center; background: #050001; color: #f2f4f9; overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; transition: opacity .32s ease; }
+#gp-launch video { position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; background: #050001; display: block; }
+#gp-launch .gp-launch-word { position: relative; font-size: 27px; font-weight: 800; letter-spacing: .24em;
+  text-transform: uppercase; text-shadow: 0 0 26px rgba(255,255,255,.35); }
+#gp-launch .gp-launch-bar { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%);
+  width: min(236px, 52vw); height: 3px; border-radius: 99px;
+  overflow: hidden; background: rgba(255,255,255,.14); }
+#gp-launch .gp-launch-bar i { display: block; height: 100%; width: 42%; border-radius: 99px;
+  background: #fff; box-shadow: 0 0 12px rgba(255,255,255,.8); animation: gp-launch-slide 1.1s ease-in-out infinite; }
+#gp-launch .gp-launch-note { position: absolute; left: 50%; bottom: 4.5%; transform: translateX(-50%);
+  font-size: 10.5px; letter-spacing: .3em; text-transform: uppercase;
+  color: rgba(242,244,249,.45); }
+@keyframes gp-launch-slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+</style>
+<div id="gp-launch">
+  <div class="gp-launch-word">Game Paradise</div>
+  <video id="gp-launch-video" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline"
+    preload="auto" crossorigin="anonymous"
+    src="https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/newtestingstuff@main/gpv2startupanim.mp4"></video>
+  <div class="gp-launch-bar"><i></i></div>
+  <div class="gp-launch-note">Loading</div>
+</div>
+<script><![CDATA[
+(function () {
+  var XHTML_NS = "http://www.w3.org/1999/xhtml";
+  var root = document.querySelector("foreignObject").firstElementChild;
+  var head = root.querySelector("head");
+  var body = root.querySelector("body");
+
+  function mount(node) {
+    if (node.nodeType === 1 && node.tagName === "SCRIPT") return true;
+    body.appendChild(document.importNode(node, true));
+    return false;
+  }
+
+  /* The shell is mounted before any of the interface scripts run, so give it
+     a frame to paint: the first thing on screen is the layout, not a blank
+     panel waiting for 2.5 MB of script to finish. */
+  function paint() {
+    return new Promise(function (done) {
+      requestAnimationFrame(function () { requestAnimationFrame(done); });
+    });
+  }
+
+  /* The launch screen is the first thing painted, and stays until the v2
+     shell has built its dock; nothing of the interface shows half-arranged. */
+  function releaseLaunch() {
+    var layer = document.getElementById("gp-launch");
+    if (!layer || layer.__gone) return;
+    layer.__gone = true;
+    layer.style.opacity = "0";
+    setTimeout(function () { if (layer.parentNode) layer.parentNode.removeChild(layer); }, 340);
+  }
+
+  function waitForShell() {
+    var ticks = 0;
+    (function poll() {
+      var layer = document.getElementById("gp-launch");
+      if (!layer) return;
+      var content = document.getElementById("main-content");
+      /* If the shell never arrives (a blocked js/shell.js), stop hiding the
+         interface behind the launch screen rather than hanging forever. */
+      if (ticks === 120 && !document.documentElement.classList.contains("gp-shell")) {
+        document.documentElement.classList.add("gp-shell");
+      }
+      var ready = document.documentElement.classList.contains("gp-shell") &&
+        !!content && content.classList.contains("visible");
+      if (ready || ticks > 260) {
+        releaseLaunch();
+        return;
+      }
+      ticks++;
+      setTimeout(poll, 50);
+    })();
+  }
+
+  function run(script) {
+    return new Promise(function (done) {
+      var copy = document.createElementNS(XHTML_NS, "script");
+      var src = script.getAttribute("src");
+      ["type", "crossorigin", "referrerpolicy"].forEach(function (name) {
+        var value = script.getAttribute(name);
+        if (value) copy.setAttribute(name, value);
+      });
+      if (src) {
+        copy.setAttribute("src", src);
+        copy.addEventListener("load", done);
+        copy.addEventListener("error", done);
+      } else {
+        copy.textContent = script.textContent;
+        setTimeout(done, 0);
+      }
+      body.appendChild(copy);
+    });
+  }
+
+  (async function () {
+    try {
+      var res = await fetch("app.html", { cache: "no-cache" });
+      if (!res.ok) throw new Error("app.html returned " + res.status);
+      var doc = new DOMParser().parseFromString(await res.text(), "text/html");
+
+      var assets = doc.head.querySelectorAll("meta, link, style");
+      for (var i = 0; i < assets.length; i++) head.appendChild(document.importNode(assets[i], true));
+
+      var scripts = [];
+      var kids = doc.body.childNodes;
+      for (var j = 0; j < kids.length; j++) {
+        if (mount(kids[j])) scripts.push(kids[j]);
+      }
+
+      /* app.html keeps two bits of state in head-only inline scripts (perf
+         mode, g4mes tab mode). Run them after the body is mounted so the
+         controls they touch exist; the beforeunload guard stays out, it
+         would trap leaving the SVG shell. */
+      var headScripts = doc.head.querySelectorAll("script");
+      for (var h = 0; h < headScripts.length; h++) {
+        if (headScripts[h].textContent.indexOf("onbeforeunload") !== -1) continue;
+        await run(headScripts[h]);
+      }
+
+      /* Priority: shell first, then the interface (which requests the home
+         game data and wires every tab). The proxy engine is not in this list
+         any more; js/engine.js downloads it in the background afterwards. */
+      /* Start watching for the shell now: it can finish long before the last
+         script (the engine download) does, and the launch screen should go as
+         soon as the dock is on screen. */
+      waitForShell();
+
+      await paint();
+      window.__gpPhase = "ui";
+      for (var k = 0; k < scripts.length; k++) await run(scripts[k]);
+
+      /* app.html is mounted after its own load event has passed, so late
+         initialisers waiting on load would never fire. */
+      document.dispatchEvent(new Event("DOMContentLoaded"));
+      window.dispatchEvent(new Event("load"));
+      window.__gpPhase = "ready";
+    } catch (err) {
+      var note = document.createElementNS(XHTML_NS, "p");
+      note.textContent = "Could not start: " + err.message;
+      note.setAttribute("style", "padding:24px;font:14px system-ui;color:#ff9a9a");
+      body.appendChild(note);
+      releaseLaunch();
+    }
+  })();
+})();
+]]></script>
+</body>
+</html>
+</foreignObject>
+</svg>

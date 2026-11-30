@@ -1,0 +1,44 @@
+{
+  "version": 3,
+  "updated": "2026-11-30",
+  "sections": [
+    {
+      "title": "Apps",
+      "links": [
+        {
+          "name": "achroma",
+          "url": "https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/svg@main/app.svg",
+          "note": "Games hub, not proxied",
+          "direct": true
+        },
+        {
+          "name": "game.paradise",
+          "url": "https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/I@latest/index.svg",
+          "note": "This site on jsDelivr (@latest)",
+          "direct": true
+        }
+      ]
+    },
+    {
+      "title": "Main",
+      "links": [
+        { "name": "Home", "url": "/", "note": "This site" },
+        { "name": "DuckDuckGo", "url": "https://duckduckgo.com/", "note": "Search" }
+      ]
+    },
+    {
+      "title": "Socials",
+      "links": [
+        { "name": "Discord", "url": "https://discord.com/app", "icon": "https://www.google.com/s2/favicons?sz=64&domain=discord.com" },
+        { "name": "GitHub", "url": "https://github.com/", "icon": "https://www.google.com/s2/favicons?sz=64&domain=github.com" }
+      ]
+    },
+    {
+      "title": "Games",
+      "links": [
+        { "name": "Roblox", "url": "https://roblox.com/", "note": "Opens the bundled app", "icon": "https://www.google.com/s2/favicons?sz=64&domain=roblox.com" },
+        { "name": "Krunker", "url": "https://krunker.io/", "icon": "https://www.google.com/s2/favicons?sz=64&domain=krunker.io" }
+      ]
+    }
+  ]
+}

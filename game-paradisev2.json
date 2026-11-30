@@ -1,0 +1,1256 @@
+{
+  "name": "Game Paradise v2",
+  "stash": "game-paradise",
+  "version": "2026.11.30",
+  "updated": "2026-11-30",
+  "entry": "https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/I@latest/index.svg",
+  "schema": {
+    "name": "display name",
+    "url": "link url (required)",
+    "img": "cover image url",
+    "tags": [
+      "optional",
+      "labels"
+    ],
+    "featured": "true puts it at the top",
+    "direct": "true opens it without the proxy"
+  },
+  "games": [
+    {
+      "name": "achroma",
+      "url": "https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/svg@main/app.svg",
+      "tags": [
+        "hub",
+        "direct"
+      ],
+      "author": "achroma",
+      "featured": true
+    },
+    {
+      "name": "game.paradise",
+      "url": "https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/I@latest/index.svg",
+      "tags": [
+        "site",
+        "direct",
+        "jsdelivr"
+      ],
+      "author": "game-paradise",
+      "featured": true
+    },
+    {
+      "name": "fern-1",
+      "url": "https://ferndc.s3.amazonaws.com/index.html",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-2",
+      "url": "https://ferndc.s3.us-east-1.amazonaws.com/index.html",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-3",
+      "url": "https://ferndc.s3.dualstack.us-east-1.amazonaws.com/index.html",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-4",
+      "url": "https://s3.amazonaws.com/ferndc/index.html",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-5",
+      "url": "https://s3.us-east-1.amazonaws.com/ferndc/index.html",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-6",
+      "url": "https://s3.dualstack.us-east-1.amazonaws.com/ferndc/index.html",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-7",
+      "url": "https://ferndc.s3.amazonaws.com/math.html",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-8",
+      "url": "https://ferndc.s3.us-east-1.amazonaws.com/math.html",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-9",
+      "url": "https://ferndc.s3.dualstack.us-east-1.amazonaws.com/math.html",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-10",
+      "url": "https://s3.amazonaws.com/ferndc/math.html",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-11",
+      "url": "https://s3.us-east-1.amazonaws.com/ferndc/math.html",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-12",
+      "url": "https://s3.dualstack.us-east-1.amazonaws.com/ferndc/math.html",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-13",
+      "url": "https://ferndc.s3.amazonaws.com/index.svg",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-14",
+      "url": "https://ferndc.s3.us-east-1.amazonaws.com/index.svg",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-15",
+      "url": "https://ferndc.s3.dualstack.us-east-1.amazonaws.com/index.svg",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-16",
+      "url": "https://s3.amazonaws.com/ferndc/index.svg",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-17",
+      "url": "https://s3.us-east-1.amazonaws.com/ferndc/index.svg",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-18",
+      "url": "https://s3.dualstack.us-east-1.amazonaws.com/ferndc/index.svg",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "fern-19",
+      "url": "https://gcs.instructure.com/files/62841615/download?inline=1&verifier=a0622353-f575-4e28-8d58-462872e7e602",
+      "tags": [
+        "Fern",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-1",
+      "url": "https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/newtestingstuff@main/practice%20(1).svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-2",
+      "url": "https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/newtestingstuff@main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-3",
+      "url": "https://cdn.jsdelivr.net/gh/Sloth648/caverned-spooky-wraith@main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-4",
+      "url": "https://quantil.jsdelivr.net/gh/Sloth648/caverned-spooky-wraith@main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-5",
+      "url": "https://gcore.jsdelivr.net/gh/Sloth648/caverned-spooky-wraith@main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-6",
+      "url": "https://fastly.jsdelivr.net/gh/Sloth648/caverned-spooky-wraith@main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-7",
+      "url": "https://originfastly.jsdelivr.net/gh/Sloth648/caverned-spooky-wraith@main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-8",
+      "url": "https://testingcf.jsdelivr.net/gh/Sloth648/caverned-spooky-wraith@main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-9",
+      "url": "https://jsdelivr.b-cdn.net/gh/Sloth648/caverned-spooky-wraith@main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-10",
+      "url": "https://jsd.onmicrosoft.cn/gh/Sloth648/caverned-spooky-wraith@main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-11",
+      "url": "https://cdn.staticdelivr.com/gh/Sloth648/caverned-spooky-wraith/main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-12",
+      "url": "https://cdn.jsdmirror.com/gh/Sloth648/caverned-spooky-wraith@main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-13",
+      "url": "https://cdn.statically.io/gh/Sloth648/caverned-spooky-wraith/main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-14",
+      "url": "https://esm.sh/gh/Sloth648/caverned-spooky-wraith@main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-15",
+      "url": "https://esm.sh/gh/Sloth648/caverned-spooky-wraith@main/a2.svg?raw",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-16",
+      "url": "https://raw.esm.sh/gh/Sloth648/caverned-spooky-wraith@main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-17",
+      "url": "https://raw.githack.com/Sloth648/caverned-spooky-wraith/main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-18",
+      "url": "https://rawcdn.githack.com/Sloth648/caverned-spooky-wraith/main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-19",
+      "url": "https://raw.githubusercontent.com/Sloth648/caverned-spooky-wraith/main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-20",
+      "url": "https://githubraw.com/Sloth648/caverned-spooky-wraith/main/a2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-21",
+      "url": "https://cdn.jsdelivr.net/gh/CaptainCSS/gm-nath-v2-i1bj9@main/v0001/gm-nath-v2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-22",
+      "url": "https://cdn.jsdelivr.net/gh/CaptainCSS/gm-nath-v2-i1bj9@e07fa2915c49bf01baa025286191f9a731e1a1e6/v0001/gm-nath-v2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-23",
+      "url": "https://cdn.jsdelivr.net/gh/CaptainCSS/gm-nath-v2-i1bj9@e07fa29/v0038/gm-nath-v2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-24",
+      "url": "https://cdn.jsdelivr.net/gh/CaptainCSS/gm-nath-v2-i1bj9@570fe96b0ba8b42efd789290312ebcbb1db1f981/v0001/gm-nath-v2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v2-25",
+      "url": "https://cdn.jsdelivr.net/gh/CaptainCSS/gm-nath-v2-i1bj9@570fe96/v0107/gm-nath-v2.svg",
+      "tags": [
+        "Gn-Math V2",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-1",
+      "url": "https://s3.amazonaws.com/prageru-server/mathematics.html",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-2",
+      "url": "https://unpkg.com/snoopylearning@1.0.0/index.svg",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-3",
+      "url": "https://unpkg.com/snoopylearning@1.0.0/index.html",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-4",
+      "url": "https://fastly.jsdelivr.net/npm/snoopylearning@1.0.0/index.svg",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-5",
+      "url": "https://esm.sh/snoopylearning@1.0.0/index.html",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-6",
+      "url": "https://cdn.jsdelivr.net/npm/snoopylearning@1.0.0/index.svg",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-7",
+      "url": "https://fastly.jsdelivr.net/npm/snoopylearning@1.0.0/index.svg",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-8",
+      "url": "https://gcore.jsdelivr.net/npm/snoopylearning@1.0.0/index.svg",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-9",
+      "url": "https://originfastly.jsdelivr.net/npm/snoopylearning@1.0.0/index.svg",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-10",
+      "url": "https://unpkg.com/snoopylearning@1.0.0/index.svg",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-11",
+      "url": "https://cdn.statically.io/gh/daxcodesalt/x3@main/securly.com/classlink.com/FreeBusinessEducation-Logo-Square.svg",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-12",
+      "url": "https://www.sololearn.com/en/compiler-playground/W6oaP0W77da1",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-13",
+      "url": "https://797902fe-b3d7-4ad2-9527-1e67cf1372d1.filesusr.com/html/1ce7bc_50f948dc314c4525966a767f300ffa00.html",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-14",
+      "url": "https://snoopydbb-wixsite-com.filesusr.com/html/1ce7bc_ee1a218e32897c5f18855c7a5f85c451.html",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-15",
+      "url": "https://script.google.com/macros/s/AKfycbxISGMiKeaFqOx3Z9T8AB0tz-tiyteerO1DkaoB1FFaG-ghRJ_PtrHYEPWd0QrgvrY7Cg/exec",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-16",
+      "url": "https://jsdelivr.b-cdn.net/gh/stockable/sites@main/gnmath.svg",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-17",
+      "url": "https://cdn.app.pickcode.io/1576b19e-d064-4265-b450-ac03e1c33aa5/teacher-clipart.svg?Expires=9676536897&Key-Pair-Id=KVOI4NCRRGW3S&Signature=MOuwUB2atqI5gcRv3x2B6Q665pt7tka2j3PKL4nFIpsyuGkaIcqJjRwG2288-u3L-1wVvnqpuGNjvkn5el7nKeJD17c8215i0KGsGfwcTKELbXwkndDHi1TttgEox4mwkwn4Enk175vcHBo1ySjUmH~Ji9GpQKxNo3go7xJHwIyTyqWBpnOGjdK~~WwDkGvRGUHtQkEe~K~COL5GnGFzhqlut1KkSKaJiHwbCapBMTe2SCu6iQJ5CI8C5SKIJK07BVJ8ock2M0ZAhCWhgwllgXb96DgqLflLh9YqdJ120BX6C6sAWxKpIIaitSRrwWDsG7~AC7IGiLh2BUJwNP-usA__",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-18",
+      "url": "https://cdn.app.pickcode.io/9b07f65a-8e90-452c-a67b-93bfa416a3b4/coding-computer-img.svg?Expires=9676537076&Key-Pair-Id=KVOI4NCRRGW3S&Signature=kNXozpUCJtGKzzuWe~nYyxzQVrNMEX1UFsXWJpXJwjz8dvjQeSzr-k9IGTdbHgZZ~PJE45bQ2xYLY-BZwh3T3j~Y26uJ6Rf3sn27-l6eiMFAZ8NwXRuqHWL4HHO-0SLB4bINcikexhrUbRFfTdjId2ISz1goeZ5lDpycqclErbXl2nVnJ81b8rIU-rVJ6ND1j5nI7EDaemYH6mw2S88H745WXD5OTzs~652miUQqZk7WmZCK~DxoFKU37xczaEcSVAU~DqJrfH~JxvtSVWcSuM2-r-Pdq43sGdAvxxCtSOWT0z85JDTUAK3I~BqfEly~G4DeqfJCyJK7q~PNoplo7A__",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-19",
+      "url": "https://cdn.app.pickcode.io/f4781757-cd58-4c66-b087-5e938ad1fb79/free-business-educational.svg?Expires=9676537122&Key-Pair-Id=KVOI4NCRRGW3S&Signature=0G6QRjp0QpPQMnIArpmrZK8xjw97KCMUtLOXgkpKrsZd3ATj4fIts1xstO7ugiCD63tXgbP8CXxlTLXIM5t5WdA0NiolSgp8MrcIN2KS~BuYAhRh0H8Fh5giZ2PILUaWkpG5YJYeBXIT5PmrDWPwVqyzMzPIycQ-SJCqBRSKsDh4uZPzG6DuHj-0JiCN20mW0kgKmtkdGnBisH5ZHgmMU8GHCCj12rxCioWWm6xlrV9WaD4AaAnq6FMf5YVOCq3KRwbEW8c1lc5T7twYa5MiO0Dyo5BJboNrMlXAL3GXeQLMlvpWevXHVHZEeOTOc939piwOkH0i-hVuiA-sL72epw__",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-20",
+      "url": "https://cdn.inksoft.com/images/clipart/svg/16872/7db7409b-fac1-49ed-91e3-4b6b8139/coding-computer-img.svg",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-21",
+      "url": "https://cdn.inksoft.com/images/clipart/svg/16872/28b28a09-38cc-43a1-b799-aee044d1/teacher-clipart.svg",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-22",
+      "url": "https://sdc-file-service-bucket.s3.amazonaws.com/uploads/cldT-HyzanvpB4VoWn7B0-free-business-educational.svg",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-23",
+      "url": "https://sdc-file-service-bucket.s3.amazonaws.com/uploads/fILnkvNjMY8yXFKK0I9Vt-coding-computer-img.svg",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "gn-math-v1-more-stability-24",
+      "url": "https://sdc-file-service-bucket.s3.amazonaws.com/uploads/bqn2rjRBygFkP4x3dv3c--teacher-clipart.svg",
+      "tags": [
+        "GN-Math V1 (More Stability)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-1",
+      "url": "https://cdn.jsdelivr.net/npm/classroomduck/index.svg",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-2",
+      "url": "https://storage.googleapis.com/mathlessons/duckmath.svg",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-3",
+      "url": "https://duck-math.freetls.fastly.net/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-4",
+      "url": "https://duck.mytutors.top/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-5",
+      "url": "https://clever-hub22.learningatschool.website/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-6",
+      "url": "https://silver-spark62.learningatschool.website/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-7",
+      "url": "https://cdn.jsdelivr.net/gh/freezenovasrl/cdn/duckmath.svg",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-8",
+      "url": "https://assets.editor.p5js.org/69f34707e1b8c4295655b517/6e528b37-2c24-457c-b1de-8b0964eacd2f.svg",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-9",
+      "url": "https://assets.editor.p5js.org/69f34707e1b8c4295655b517/e3a9881e-d76a-41f5-94bf-6df6bcea5ec2.svg",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-10",
+      "url": "https://duckable.lovable.app/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-11",
+      "url": "https://duck.classroomcommunity.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-12",
+      "url": "https://duck.classroom-community.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-13",
+      "url": "https://duck.classroom.onl/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-14",
+      "url": "https://classroom.community/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-15",
+      "url": "https://gratis.ro/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-16",
+      "url": "https://xn--80afogilddr4i.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-17",
+      "url": "https://xn--c1ajz8b.io/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-18",
+      "url": "https://xn--c1ajz8b.org/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-19",
+      "url": "https://unblockedgamesfreezenova.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-20",
+      "url": "https://duck.classroomgeometry.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-21",
+      "url": "https://gamesforpi.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-22",
+      "url": "https://duck.gameacademy.ro/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-23",
+      "url": "https://povesti.ro/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-24",
+      "url": "https://steam.gift/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-25",
+      "url": "https://edysgames.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-26",
+      "url": "https://creatii.ro/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-27",
+      "url": "https://friv-2023.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-28",
+      "url": "https://duck.freezenova.ai/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-29",
+      "url": "https://freezenova.ro/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-30",
+      "url": "https://gametube.io/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-31",
+      "url": "https://freegames.onl/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-32",
+      "url": "https://freemathstudy.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-33",
+      "url": "https://duck.freezenova.chat/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-34",
+      "url": "https://duck.forcez.io/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-35",
+      "url": "https://play.duckmath.games/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-36",
+      "url": "https://duckmathgames.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-37",
+      "url": "https://duck.adoluxgames.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-38",
+      "url": "https://duck.freezenova.blog/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-39",
+      "url": "https://jocuripentrucopii.ro/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-40",
+      "url": "https://lich.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-41",
+      "url": "https://onlinegames.ro/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-42",
+      "url": "https://car-simulator.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-43",
+      "url": "https://cargames.io/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-44",
+      "url": "https://mapsguesser.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-45",
+      "url": "https://survev.top/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-46",
+      "url": "https://duck.scienceunblocked.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-47",
+      "url": "https://freezenova.net/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-48",
+      "url": "https://duck.revenuegames.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-49",
+      "url": "https://mathlessons.b-cdn.net/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-50",
+      "url": "https://adogames.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-51",
+      "url": "https://classroom.totallyscience.app/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-52",
+      "url": "https://freezenova.eu/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-53",
+      "url": "https://skynet.games/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-54",
+      "url": "https://unpkg.com/classroomduck/index.html",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-55",
+      "url": "https://unpkg.com/classroomduck/index.svg",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-56",
+      "url": "https://esm.sh/classroomduck/index.html",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-57",
+      "url": "https://esm.sh/classroomduck/index.svg",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-58",
+      "url": "https://fastly.jsdelivr.net/npm/classroomduck/index.svg",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-59",
+      "url": "https://study.jok.ro/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-60",
+      "url": "https://duck.biologycontest.com/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "duckmath-61",
+      "url": "https://duck.bestmath.top/",
+      "tags": [
+        "DuckMath",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "breeze-my-goat-1",
+      "url": "https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/Breeze@main/index.svg",
+      "tags": [
+        "Breeze my goat",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "breeze-my-goat-2",
+      "url": "https://cdn.jsdelivr.net/gh/breezeontop/svg@main/index.svg",
+      "tags": [
+        "Breeze my goat",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "breeze-my-goat-3",
+      "url": "https://fastly.jsdelivr.net/gh/Zalecishavocwasmttaken/Breeze@main/index.svg",
+      "tags": [
+        "Breeze my goat",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "breeze-my-goat-4",
+      "url": "https://fastly.jsdelivr.net/gh/Zalecishavocwasmttaken/Breeze@main/index.svg",
+      "tags": [
+        "Breeze my goat",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "xylora-1",
+      "url": "https://cdn.jsdelivr.net/gh/donoEla/daily-linkdrops@main/Xylora%20(1).svg",
+      "tags": [
+        "Xylora",
+        "direct"
+      ],
+      "author": "game-paradise"
+    },
+    {
+      "name": "dogeub-working-1",
+      "url": "https://unpkg.com/unblocking@1.0.15/index.html",
+      "tags": [
+        "DogeUb (working)",
+        "direct"
+      ],
+      "author": "game-paradise"
+    }
+  ]
+}

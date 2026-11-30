@@ -1,0 +1,25 @@
+Game Paradise v2
+
+Upload: unzip this file so its CONTENTS sit at the root of the host
+(index.svg, index.html, config.js, js/, roblox/, ...). Do not keep this
+zip's folder as an extra level.
+
+Entry point: https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/I@latest/index.svg
+
+jsDelivr: put these files at the root of the Zalecishavocwasmttaken/I repo
+(branch main or a tag). Share the entry URL above.
+index.html is text/plain on jsDelivr, which is why the .svg is the entry
+and why index.svg is a copy of app.svg.
+
+Updates: bump the tag (or push to the branch) and purge the cache:
+  https://purge.jsdelivr.net/gh/Zalecishavocwasmttaken/I@latest/
+
+If latest does not resolve yet, tag a release named latest in the repo;
+until then use @main. index.html still works on hosts that send text/html.
+
+Same files: https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/I@latest/index.html
+
+The engine needs a service worker. On jsDelivr the worker is served from
+the same folder as the page, so it registers with a scope of that folder.
+A ref that redirects (for example a moving @latest tag on some mirrors)
+breaks worker registration; a branch or an immutable release tag does not.
