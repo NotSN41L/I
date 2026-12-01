@@ -1,0 +1,29 @@
+Game Paradise v2 on jsDelivr
+============================
+Nothing that was already here was edited. Three files were added:
+
+  index.svg    the page. app.svg plus a small bootstrap, and one line that makes the app wait
+               for the service worker. jsDelivr sends .html as text/plain but .svg as
+               image/svg+xml, so the SVG is what opens as a real page (same trick as ro26).
+  sw.jsd.js    the service worker. sw.js can't run on jsDelivr (it imports /config.js from the host
+               root and claims scope "/"), so this does the same job from its own folder: routes the
+               Scramjet prefix, applies the same block/ad rules, adds the COOP/COEP headers that
+               _headers would normally add, and serves .html pages as HTML.
+  JSDELIVR.txt this note.
+
+Deploy: upload the folder's contents unchanged to the root of a branch, then open
+  https://cdn.jsdelivr.net/gh/<user>/<repo>@<branch>/index.svg
+
+First visit: the worker installs, then the page reloads ONCE so it arrives cross-origin isolated.
+That is expected. If you update the files: purge jsDelivr's cache
+(https://www.jsdelivr.com/tools/purge), then in DevTools -> Application -> Service Workers click
+Unregister (or Clear site data) and hard reload.
+
+Update (v2.1)
+-------------
+  i.svg            short link. Opens the site inside a full-page frame automatically, no prompt.
+                   It loads index.svg from the same folder, so it works wherever you upload it:
+                   https://cdn.jsdelivr.net/gh/<user>/<repo>@<branch>/i.svg
+  game-paradise.json  Game Paradise tab list. Add  "iframe": true  to any entry to open that
+                   address inside the game viewer (same way Roblox opens).
+  links.json       Links panel entries. Every link opens in about:blank.

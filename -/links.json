@@ -1,0 +1,642 @@
+{
+  "version": 3,
+  "updated": "2026-11-30",
+  "sections": [
+    {
+      "title": "Main",
+      "links": [
+        {
+          "name": "Home",
+          "url": "./index.svg",
+          "note": "This site"
+        },
+        {
+          "name": "DuckDuckGo",
+          "url": "https://duckduckgo.com/",
+          "note": "Search"
+        }
+      ]
+    },
+    {
+      "title": "Socials",
+      "links": [
+        {
+          "name": "Discord",
+          "url": "https://discord.com/app",
+          "icon": "https://www.google.com/s2/favicons?sz=64&domain=discord.com"
+        },
+        {
+          "name": "GitHub",
+          "url": "https://github.com/",
+          "icon": "https://www.google.com/s2/favicons?sz=64&domain=github.com"
+        }
+      ]
+    },
+    {
+      "title": "Games",
+      "links": [
+        {
+          "name": "Roblox",
+          "url": "https://cdn.jsdelivr.net/gh/NotSN41L/newtestingstuff@main/ro26-roblox-clone-fixed-v2/index.svg",
+          "note": "Opens in about:blank",
+          "icon": "https://www.google.com/s2/favicons?sz=64&domain=roblox.com"
+        },
+        {
+          "name": "Krunker",
+          "url": "https://krunker.io/",
+          "icon": "https://www.google.com/s2/favicons?sz=64&domain=krunker.io"
+        }
+      ]
+    },
+    {
+      "title": "Fern",
+      "links": [
+        {
+          "name": "fern-1",
+          "url": "https://ferndc.s3.amazonaws.com/index.html"
+        },
+        {
+          "name": "fern-2",
+          "url": "https://ferndc.s3.us-east-1.amazonaws.com/index.html"
+        },
+        {
+          "name": "fern-3",
+          "url": "https://ferndc.s3.dualstack.us-east-1.amazonaws.com/index.html"
+        },
+        {
+          "name": "fern-4",
+          "url": "https://s3.amazonaws.com/ferndc/index.html"
+        },
+        {
+          "name": "fern-5",
+          "url": "https://s3.us-east-1.amazonaws.com/ferndc/index.html"
+        },
+        {
+          "name": "fern-6",
+          "url": "https://s3.dualstack.us-east-1.amazonaws.com/ferndc/index.html"
+        },
+        {
+          "name": "fern-7",
+          "url": "https://ferndc.s3.amazonaws.com/math.html"
+        },
+        {
+          "name": "fern-8",
+          "url": "https://ferndc.s3.us-east-1.amazonaws.com/math.html"
+        },
+        {
+          "name": "fern-9",
+          "url": "https://ferndc.s3.dualstack.us-east-1.amazonaws.com/math.html"
+        },
+        {
+          "name": "fern-10",
+          "url": "https://s3.amazonaws.com/ferndc/math.html"
+        },
+        {
+          "name": "fern-11",
+          "url": "https://s3.us-east-1.amazonaws.com/ferndc/math.html"
+        },
+        {
+          "name": "fern-12",
+          "url": "https://s3.dualstack.us-east-1.amazonaws.com/ferndc/math.html"
+        },
+        {
+          "name": "fern-13",
+          "url": "https://ferndc.s3.amazonaws.com/index.svg"
+        },
+        {
+          "name": "fern-14",
+          "url": "https://ferndc.s3.us-east-1.amazonaws.com/index.svg"
+        },
+        {
+          "name": "fern-15",
+          "url": "https://ferndc.s3.dualstack.us-east-1.amazonaws.com/index.svg"
+        },
+        {
+          "name": "fern-16",
+          "url": "https://s3.amazonaws.com/ferndc/index.svg"
+        },
+        {
+          "name": "fern-17",
+          "url": "https://s3.us-east-1.amazonaws.com/ferndc/index.svg"
+        },
+        {
+          "name": "fern-18",
+          "url": "https://s3.dualstack.us-east-1.amazonaws.com/ferndc/index.svg"
+        },
+        {
+          "name": "fern-19",
+          "url": "https://gcs.instructure.com/files/62841615/download?inline=1&verifier=a0622353-f575-4e28-8d58-462872e7e602",
+          "note": "NEW"
+        }
+      ]
+    },
+    {
+      "title": "Gn-Math V2",
+      "links": [
+        {
+          "name": "gn-math-v2-1",
+          "url": "https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/newtestingstuff@main/practice%20(1).svg",
+          "note": "NEW"
+        },
+        {
+          "name": "gn-math-v2-2",
+          "url": "https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/newtestingstuff@main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-3",
+          "url": "https://cdn.jsdelivr.net/gh/Sloth648/caverned-spooky-wraith@main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-4",
+          "url": "https://quantil.jsdelivr.net/gh/Sloth648/caverned-spooky-wraith@main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-5",
+          "url": "https://gcore.jsdelivr.net/gh/Sloth648/caverned-spooky-wraith@main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-6",
+          "url": "https://fastly.jsdelivr.net/gh/Sloth648/caverned-spooky-wraith@main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-7",
+          "url": "https://originfastly.jsdelivr.net/gh/Sloth648/caverned-spooky-wraith@main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-8",
+          "url": "https://testingcf.jsdelivr.net/gh/Sloth648/caverned-spooky-wraith@main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-9",
+          "url": "https://jsdelivr.b-cdn.net/gh/Sloth648/caverned-spooky-wraith@main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-10",
+          "url": "https://jsd.onmicrosoft.cn/gh/Sloth648/caverned-spooky-wraith@main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-11",
+          "url": "https://cdn.staticdelivr.com/gh/Sloth648/caverned-spooky-wraith/main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-12",
+          "url": "https://cdn.jsdmirror.com/gh/Sloth648/caverned-spooky-wraith@main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-13",
+          "url": "https://cdn.statically.io/gh/Sloth648/caverned-spooky-wraith/main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-14",
+          "url": "https://esm.sh/gh/Sloth648/caverned-spooky-wraith@main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-15",
+          "url": "https://esm.sh/gh/Sloth648/caverned-spooky-wraith@main/a2.svg?raw"
+        },
+        {
+          "name": "gn-math-v2-16",
+          "url": "https://raw.esm.sh/gh/Sloth648/caverned-spooky-wraith@main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-17",
+          "url": "https://raw.githack.com/Sloth648/caverned-spooky-wraith/main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-18",
+          "url": "https://rawcdn.githack.com/Sloth648/caverned-spooky-wraith/main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-19",
+          "url": "https://raw.githubusercontent.com/Sloth648/caverned-spooky-wraith/main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-20",
+          "url": "https://githubraw.com/Sloth648/caverned-spooky-wraith/main/a2.svg"
+        },
+        {
+          "name": "gn-math-v2-21",
+          "url": "https://cdn.jsdelivr.net/gh/CaptainCSS/gm-nath-v2-i1bj9@main/v0001/gm-nath-v2.svg"
+        },
+        {
+          "name": "gn-math-v2-22",
+          "url": "https://cdn.jsdelivr.net/gh/CaptainCSS/gm-nath-v2-i1bj9@e07fa2915c49bf01baa025286191f9a731e1a1e6/v0001/gm-nath-v2.svg"
+        },
+        {
+          "name": "gn-math-v2-23",
+          "url": "https://cdn.jsdelivr.net/gh/CaptainCSS/gm-nath-v2-i1bj9@e07fa29/v0038/gm-nath-v2.svg"
+        },
+        {
+          "name": "gn-math-v2-24",
+          "url": "https://cdn.jsdelivr.net/gh/CaptainCSS/gm-nath-v2-i1bj9@570fe96b0ba8b42efd789290312ebcbb1db1f981/v0001/gm-nath-v2.svg"
+        },
+        {
+          "name": "gn-math-v2-25",
+          "url": "https://cdn.jsdelivr.net/gh/CaptainCSS/gm-nath-v2-i1bj9@570fe96/v0107/gm-nath-v2.svg"
+        }
+      ]
+    },
+    {
+      "title": "GN-Math V1 (More Stability)",
+      "links": [
+        {
+          "name": "gn-math-v1-more-stability-1",
+          "url": "https://s3.amazonaws.com/prageru-server/mathematics.html",
+          "note": "NEW"
+        },
+        {
+          "name": "gn-math-v1-more-stability-2",
+          "url": "https://unpkg.com/snoopylearning@1.0.0/index.svg"
+        },
+        {
+          "name": "gn-math-v1-more-stability-3",
+          "url": "https://unpkg.com/snoopylearning@1.0.0/index.html"
+        },
+        {
+          "name": "gn-math-v1-more-stability-4",
+          "url": "https://fastly.jsdelivr.net/npm/snoopylearning@1.0.0/index.svg"
+        },
+        {
+          "name": "gn-math-v1-more-stability-5",
+          "url": "https://esm.sh/snoopylearning@1.0.0/index.html"
+        },
+        {
+          "name": "gn-math-v1-more-stability-6",
+          "url": "https://cdn.jsdelivr.net/npm/snoopylearning@1.0.0/index.svg"
+        },
+        {
+          "name": "gn-math-v1-more-stability-7",
+          "url": "https://fastly.jsdelivr.net/npm/snoopylearning@1.0.0/index.svg"
+        },
+        {
+          "name": "gn-math-v1-more-stability-8",
+          "url": "https://gcore.jsdelivr.net/npm/snoopylearning@1.0.0/index.svg"
+        },
+        {
+          "name": "gn-math-v1-more-stability-9",
+          "url": "https://originfastly.jsdelivr.net/npm/snoopylearning@1.0.0/index.svg"
+        },
+        {
+          "name": "gn-math-v1-more-stability-10",
+          "url": "https://unpkg.com/snoopylearning@1.0.0/index.svg"
+        },
+        {
+          "name": "gn-math-v1-more-stability-11",
+          "url": "https://cdn.statically.io/gh/daxcodesalt/x3@main/securly.com/classlink.com/FreeBusinessEducation-Logo-Square.svg"
+        },
+        {
+          "name": "gn-math-v1-more-stability-12",
+          "url": "https://www.sololearn.com/en/compiler-playground/W6oaP0W77da1"
+        },
+        {
+          "name": "gn-math-v1-more-stability-13",
+          "url": "https://797902fe-b3d7-4ad2-9527-1e67cf1372d1.filesusr.com/html/1ce7bc_50f948dc314c4525966a767f300ffa00.html"
+        },
+        {
+          "name": "gn-math-v1-more-stability-14",
+          "url": "https://snoopydbb-wixsite-com.filesusr.com/html/1ce7bc_ee1a218e32897c5f18855c7a5f85c451.html"
+        },
+        {
+          "name": "gn-math-v1-more-stability-15",
+          "url": "https://script.google.com/macros/s/AKfycbxISGMiKeaFqOx3Z9T8AB0tz-tiyteerO1DkaoB1FFaG-ghRJ_PtrHYEPWd0QrgvrY7Cg/exec"
+        },
+        {
+          "name": "gn-math-v1-more-stability-16",
+          "url": "https://jsdelivr.b-cdn.net/gh/stockable/sites@main/gnmath.svg"
+        },
+        {
+          "name": "gn-math-v1-more-stability-17",
+          "url": "https://cdn.app.pickcode.io/1576b19e-d064-4265-b450-ac03e1c33aa5/teacher-clipart.svg?Expires=9676536897&Key-Pair-Id=KVOI4NCRRGW3S&Signature=MOuwUB2atqI5gcRv3x2B6Q665pt7tka2j3PKL4nFIpsyuGkaIcqJjRwG2288-u3L-1wVvnqpuGNjvkn5el7nKeJD17c8215i0KGsGfwcTKELbXwkndDHi1TttgEox4mwkwn4Enk175vcHBo1ySjUmH~Ji9GpQKxNo3go7xJHwIyTyqWBpnOGjdK~~WwDkGvRGUHtQkEe~K~COL5GnGFzhqlut1KkSKaJiHwbCapBMTe2SCu6iQJ5CI8C5SKIJK07BVJ8ock2M0ZAhCWhgwllgXb96DgqLflLh9YqdJ120BX6C6sAWxKpIIaitSRrwWDsG7~AC7IGiLh2BUJwNP-usA__",
+          "note": "NEW"
+        },
+        {
+          "name": "gn-math-v1-more-stability-18",
+          "url": "https://cdn.app.pickcode.io/9b07f65a-8e90-452c-a67b-93bfa416a3b4/coding-computer-img.svg?Expires=9676537076&Key-Pair-Id=KVOI4NCRRGW3S&Signature=kNXozpUCJtGKzzuWe~nYyxzQVrNMEX1UFsXWJpXJwjz8dvjQeSzr-k9IGTdbHgZZ~PJE45bQ2xYLY-BZwh3T3j~Y26uJ6Rf3sn27-l6eiMFAZ8NwXRuqHWL4HHO-0SLB4bINcikexhrUbRFfTdjId2ISz1goeZ5lDpycqclErbXl2nVnJ81b8rIU-rVJ6ND1j5nI7EDaemYH6mw2S88H745WXD5OTzs~652miUQqZk7WmZCK~DxoFKU37xczaEcSVAU~DqJrfH~JxvtSVWcSuM2-r-Pdq43sGdAvxxCtSOWT0z85JDTUAK3I~BqfEly~G4DeqfJCyJK7q~PNoplo7A__",
+          "note": "NEW"
+        },
+        {
+          "name": "gn-math-v1-more-stability-19",
+          "url": "https://cdn.app.pickcode.io/f4781757-cd58-4c66-b087-5e938ad1fb79/free-business-educational.svg?Expires=9676537122&Key-Pair-Id=KVOI4NCRRGW3S&Signature=0G6QRjp0QpPQMnIArpmrZK8xjw97KCMUtLOXgkpKrsZd3ATj4fIts1xstO7ugiCD63tXgbP8CXxlTLXIM5t5WdA0NiolSgp8MrcIN2KS~BuYAhRh0H8Fh5giZ2PILUaWkpG5YJYeBXIT5PmrDWPwVqyzMzPIycQ-SJCqBRSKsDh4uZPzG6DuHj-0JiCN20mW0kgKmtkdGnBisH5ZHgmMU8GHCCj12rxCioWWm6xlrV9WaD4AaAnq6FMf5YVOCq3KRwbEW8c1lc5T7twYa5MiO0Dyo5BJboNrMlXAL3GXeQLMlvpWevXHVHZEeOTOc939piwOkH0i-hVuiA-sL72epw__",
+          "note": "NEW"
+        },
+        {
+          "name": "gn-math-v1-more-stability-20",
+          "url": "https://cdn.inksoft.com/images/clipart/svg/16872/7db7409b-fac1-49ed-91e3-4b6b8139/coding-computer-img.svg",
+          "note": "NEW"
+        },
+        {
+          "name": "gn-math-v1-more-stability-21",
+          "url": "https://cdn.inksoft.com/images/clipart/svg/16872/28b28a09-38cc-43a1-b799-aee044d1/teacher-clipart.svg",
+          "note": "NEW"
+        },
+        {
+          "name": "gn-math-v1-more-stability-22",
+          "url": "https://sdc-file-service-bucket.s3.amazonaws.com/uploads/cldT-HyzanvpB4VoWn7B0-free-business-educational.svg",
+          "note": "NEW"
+        },
+        {
+          "name": "gn-math-v1-more-stability-23",
+          "url": "https://sdc-file-service-bucket.s3.amazonaws.com/uploads/fILnkvNjMY8yXFKK0I9Vt-coding-computer-img.svg",
+          "note": "NEW"
+        },
+        {
+          "name": "gn-math-v1-more-stability-24",
+          "url": "https://sdc-file-service-bucket.s3.amazonaws.com/uploads/bqn2rjRBygFkP4x3dv3c--teacher-clipart.svg",
+          "note": "NEW"
+        }
+      ]
+    },
+    {
+      "title": "DuckMath",
+      "links": [
+        {
+          "name": "duckmath-1",
+          "url": "https://cdn.jsdelivr.net/npm/classroomduck/index.svg"
+        },
+        {
+          "name": "duckmath-2",
+          "url": "https://storage.googleapis.com/mathlessons/duckmath.svg"
+        },
+        {
+          "name": "duckmath-3",
+          "url": "https://duck-math.freetls.fastly.net/"
+        },
+        {
+          "name": "duckmath-4",
+          "url": "https://duck.mytutors.top/",
+          "note": "NEW"
+        },
+        {
+          "name": "duckmath-5",
+          "url": "https://clever-hub22.learningatschool.website/",
+          "note": "NEW"
+        },
+        {
+          "name": "duckmath-6",
+          "url": "https://silver-spark62.learningatschool.website/",
+          "note": "NEW"
+        },
+        {
+          "name": "duckmath-7",
+          "url": "https://cdn.jsdelivr.net/gh/freezenovasrl/cdn/duckmath.svg"
+        },
+        {
+          "name": "duckmath-8",
+          "url": "https://assets.editor.p5js.org/69f34707e1b8c4295655b517/6e528b37-2c24-457c-b1de-8b0964eacd2f.svg"
+        },
+        {
+          "name": "duckmath-9",
+          "url": "https://assets.editor.p5js.org/69f34707e1b8c4295655b517/e3a9881e-d76a-41f5-94bf-6df6bcea5ec2.svg"
+        },
+        {
+          "name": "duckmath-10",
+          "url": "https://duckable.lovable.app/"
+        },
+        {
+          "name": "duckmath-11",
+          "url": "https://duck.classroomcommunity.com/"
+        },
+        {
+          "name": "duckmath-12",
+          "url": "https://duck.classroom-community.com/"
+        },
+        {
+          "name": "duckmath-13",
+          "url": "https://duck.classroom.onl/"
+        },
+        {
+          "name": "duckmath-14",
+          "url": "https://classroom.community/"
+        },
+        {
+          "name": "duckmath-15",
+          "url": "https://gratis.ro/"
+        },
+        {
+          "name": "duckmath-16",
+          "url": "https://xn--80afogilddr4i.com/"
+        },
+        {
+          "name": "duckmath-17",
+          "url": "https://xn--c1ajz8b.io/"
+        },
+        {
+          "name": "duckmath-18",
+          "url": "https://xn--c1ajz8b.org/"
+        },
+        {
+          "name": "duckmath-19",
+          "url": "https://unblockedgamesfreezenova.com/"
+        },
+        {
+          "name": "duckmath-20",
+          "url": "https://duck.classroomgeometry.com/"
+        },
+        {
+          "name": "duckmath-21",
+          "url": "https://gamesforpi.com/"
+        },
+        {
+          "name": "duckmath-22",
+          "url": "https://duck.gameacademy.ro/"
+        },
+        {
+          "name": "duckmath-23",
+          "url": "https://povesti.ro/"
+        },
+        {
+          "name": "duckmath-24",
+          "url": "https://steam.gift/"
+        },
+        {
+          "name": "duckmath-25",
+          "url": "https://edysgames.com/"
+        },
+        {
+          "name": "duckmath-26",
+          "url": "https://creatii.ro/"
+        },
+        {
+          "name": "duckmath-27",
+          "url": "https://friv-2023.com/"
+        },
+        {
+          "name": "duckmath-28",
+          "url": "https://duck.freezenova.ai/"
+        },
+        {
+          "name": "duckmath-29",
+          "url": "https://freezenova.ro/"
+        },
+        {
+          "name": "duckmath-30",
+          "url": "https://gametube.io/"
+        },
+        {
+          "name": "duckmath-31",
+          "url": "https://freegames.onl/"
+        },
+        {
+          "name": "duckmath-32",
+          "url": "https://freemathstudy.com/"
+        },
+        {
+          "name": "duckmath-33",
+          "url": "https://duck.freezenova.chat/"
+        },
+        {
+          "name": "duckmath-34",
+          "url": "https://duck.forcez.io/"
+        },
+        {
+          "name": "duckmath-35",
+          "url": "https://play.duckmath.games/"
+        },
+        {
+          "name": "duckmath-36",
+          "url": "https://duckmathgames.com/"
+        },
+        {
+          "name": "duckmath-37",
+          "url": "https://duck.adoluxgames.com/"
+        },
+        {
+          "name": "duckmath-38",
+          "url": "https://duck.freezenova.blog/"
+        },
+        {
+          "name": "duckmath-39",
+          "url": "https://jocuripentrucopii.ro/"
+        },
+        {
+          "name": "duckmath-40",
+          "url": "https://lich.com/"
+        },
+        {
+          "name": "duckmath-41",
+          "url": "https://onlinegames.ro/"
+        },
+        {
+          "name": "duckmath-42",
+          "url": "https://car-simulator.com/"
+        },
+        {
+          "name": "duckmath-43",
+          "url": "https://cargames.io/"
+        },
+        {
+          "name": "duckmath-44",
+          "url": "https://mapsguesser.com/"
+        },
+        {
+          "name": "duckmath-45",
+          "url": "https://survev.top/"
+        },
+        {
+          "name": "duckmath-46",
+          "url": "https://duck.scienceunblocked.com/"
+        },
+        {
+          "name": "duckmath-47",
+          "url": "https://freezenova.net/"
+        },
+        {
+          "name": "duckmath-48",
+          "url": "https://duck.revenuegames.com/"
+        },
+        {
+          "name": "duckmath-49",
+          "url": "https://mathlessons.b-cdn.net/"
+        },
+        {
+          "name": "duckmath-50",
+          "url": "https://adogames.com/"
+        },
+        {
+          "name": "duckmath-51",
+          "url": "https://classroom.totallyscience.app/"
+        },
+        {
+          "name": "duckmath-52",
+          "url": "https://freezenova.eu/"
+        },
+        {
+          "name": "duckmath-53",
+          "url": "https://skynet.games/"
+        },
+        {
+          "name": "duckmath-54",
+          "url": "https://unpkg.com/classroomduck/index.html"
+        },
+        {
+          "name": "duckmath-55",
+          "url": "https://unpkg.com/classroomduck/index.svg"
+        },
+        {
+          "name": "duckmath-56",
+          "url": "https://esm.sh/classroomduck/index.html"
+        },
+        {
+          "name": "duckmath-57",
+          "url": "https://esm.sh/classroomduck/index.svg"
+        },
+        {
+          "name": "duckmath-58",
+          "url": "https://fastly.jsdelivr.net/npm/classroomduck/index.svg"
+        },
+        {
+          "name": "duckmath-59",
+          "url": "https://study.jok.ro/"
+        },
+        {
+          "name": "duckmath-60",
+          "url": "https://duck.biologycontest.com/"
+        },
+        {
+          "name": "duckmath-61",
+          "url": "https://duck.bestmath.top/"
+        }
+      ]
+    },
+    {
+      "title": "Breeze my goat",
+      "links": [
+        {
+          "name": "breeze-my-goat-1",
+          "url": "https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/Breeze@main/index.svg"
+        },
+        {
+          "name": "breeze-my-goat-2",
+          "url": "https://cdn.jsdelivr.net/gh/breezeontop/svg@main/index.svg"
+        },
+        {
+          "name": "breeze-my-goat-3",
+          "url": "https://fastly.jsdelivr.net/gh/Zalecishavocwasmttaken/Breeze@main/index.svg"
+        },
+        {
+          "name": "breeze-my-goat-4",
+          "url": "https://fastly.jsdelivr.net/gh/Zalecishavocwasmttaken/Breeze@main/index.svg"
+        }
+      ]
+    },
+    {
+      "title": "Xylora",
+      "links": [
+        {
+          "name": "xylora-1",
+          "url": "https://cdn.jsdelivr.net/gh/donoEla/daily-linkdrops@main/Xylora%20(1).svg"
+        }
+      ]
+    },
+    {
+      "title": "DogeUb (working)",
+      "links": [
+        {
+          "name": "dogeub-working-1",
+          "url": "https://unpkg.com/unblocking@1.0.15/index.html",
+          "note": "NEW"
+        }
+      ]
+    }
+  ]
+}
