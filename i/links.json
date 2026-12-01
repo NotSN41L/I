@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "updated": "2026-11-30",
+  "sections": [
+    {
+      "title": "Main",
+      "links": [
+        {
+          "name": "Home",
+          "url": "./index.svg",
+          "note": "This site"
+        },
+        {
+          "name": "DuckDuckGo",
+          "url": "https://duckduckgo.com/",
+          "note": "Search"
+        }
+      ]
+    },
+    {
+      "title": "Socials",
+      "links": [
+        {
+          "name": "Discord",
+          "url": "https://discord.com/app",
+          "icon": "https://www.google.com/s2/favicons?sz=64&domain=discord.com"
+        },
+        {
+          "name": "GitHub",
+          "url": "https://github.com/",
+          "icon": "https://www.google.com/s2/favicons?sz=64&domain=github.com"
+        }
+      ]
+    },
+    {
+      "title": "Games",
+      "links": [
+        {
+          "name": "Roblox",
+          "url": "https://cdn.jsdelivr.net/gh/NotSN41L/newtestingstuff@main/ro26-roblox-clone-fixed-v2/index.svg",
+          "note": "Opens in about:blank",
+          "icon": "https://www.google.com/s2/favicons?sz=64&domain=roblox.com"
+        },
+        {
+          "name": "Krunker",
+          "url": "https://krunker.io/",
+          "icon": "https://www.google.com/s2/favicons?sz=64&domain=krunker.io"
+        }
+      ]
+    }
+  ]
+}
