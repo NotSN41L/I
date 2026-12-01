@@ -1,0 +1,21 @@
+/*
+  Cross-Origin-Isolation: the proxy engine uses SharedArrayBuffer, which the
+  browser only exposes when the page is cross-origin isolated.
+  Cloudflare Pages, Netlify and similar hosts read this file for headers.
+*/
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+  Cross-Origin-Resource-Policy: cross-origin
+
+/app.svg
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+
+/app.html
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+
+/js/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
