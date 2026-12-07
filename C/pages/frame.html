@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#0f0f13;overflow:hidden}
+  #page{border:0;width:100%;height:100%;display:block;background:#fff}
+  #load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0f0f13;color:#cfcfd8;font:13px/1.4 system-ui,"Segoe UI",sans-serif;transition:opacity .25s}
+  #load.done{opacity:0;pointer-events:none}
+  #load .ring{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.18);border-top-color:#7ee2ff;animation:spin .8s linear infinite}
+  #load b{font-weight:600;color:#f2f2f5}
+  @keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<iframe id="page" allow="autoplay; fullscreen; encrypted-media; clipboard-write; geolocation; microphone"></iframe>
+<div id="load"><div class="ring"></div><span>Opening <b id="host">the page</b></span></div>
+<script>
+/* A page from the web, inside an app window.
+ *
+ * The address to open arrives as ?url=. Everything is loaded through
+ * window.top.GP2 - the desktop's Scramjet + Wisp engine, the same one the
+ * browser tab uses - so the site is fetched and rewritten by the proxy and
+ * sites that refuse to be framed by another origin (Duck.ai sends
+ * X-Frame-Options: SAMEORIGIN) still work here.
+ *
+ * If the engine is not there at all, the address is loaded directly.
+ */
+(function () {
+  "use strict";
+
+  var frame = document.getElementById("page");
+  var host = document.getElementById("host");
+  var load = document.getElementById("load");
+
+  var target = "";
+  try {
+    target = new URLSearchParams(location.search).get("url") || "";
+  } catch (error) {
+    target = "";
+  }
+
+  if (target) {
+    try {
+      host.textContent = new URL(target).hostname.replace(/^www\./, "");
+      document.title = host.textContent;
+    } catch (error) {
+      host.textContent = target;
+    }
+  }
+
+  function done() {
+    load.classList.add("done");
+  }
+
+  var tries = 0;
+  var RETRIES = 3;
+  var loaded = false;
+
+  /* The transport underneath the proxy is a shared relay; when it is having a
+     moment it answers with its own error page instead of the site. That page is
+     readable (it is on this origin), so a failure is recognisable and worth
+     another go rather than leaving an empty window. */
+  function failed() {
+    var doc = null;
+    try {
+      doc = frame.contentDocument;
+    } catch (error) {
+      return false;
+    }
+    if (!doc || !doc.body) return false;
+    return doc.body.innerText.indexOf("Service Worker Error") !== -1;
+  }
+
+  function attempt() {
+    tries += 1;
+    loaded = false;
+    Promise.resolve(api.loadPage(frame, target)).then(function (ok) {
+      if (!ok) throw new Error("not loaded");
+    }).catch(function () {
+      if (tries < RETRIES) setTimeout(attempt, 2500);
+      else direct();
+    });
+  }
+
+  frame.addEventListener("load", function () {
+    loaded = true;
+    if (failed() && tries < RETRIES) {
+      load.classList.remove("done");
+      setTimeout(attempt, 2500);
+      return;
+    }
+    done();
+  });
+
+  setTimeout(function () {
+    if (!loaded && tries < RETRIES) attempt();
+    else done();
+  }, 15000);
+
+  var api = null;
+  try {
+    api = window.top && window.top.GP2;
+  } catch (error) {
+    api = null;
+  }
+
+  function direct() {
+    if (!api) {
+      frame.src = target;
+      return;
+    }
+    load.classList.add("done");
+    frame.src = target;
+  }
+
+  if (!target) return;
+
+  if (!api || typeof api.loadPage !== "function") {
+    direct();
+    return;
+  }
+
+  attempt();
+})();
+</script>
+</body>
+</html>

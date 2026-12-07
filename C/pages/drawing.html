@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drawing</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#f6f6f8}
+  #wrap{display:flex;flex-direction:column;height:100%}
+  #bar{flex:none;height:26px;display:flex;align-items:center;gap:10px;padding:0 10px;background:#1c1b22;color:#cfcfd8;font:11.5px/1 system-ui,"Segoe UI",sans-serif;user-select:none}
+  #bar .dot{width:7px;height:7px;border-radius:50%;background:#4ade80}
+  #bar b{font-weight:600;color:#f2f2f5}
+  #bar span{color:#9a9aa6}
+  #bar .sp{flex:1}
+  #bar button{height:18px;padding:0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#f2f2f5;font:inherit;cursor:pointer}
+  #bar button:hover{border-color:#7ee2ff;color:#7ee2ff}
+  #page{flex:1;border:0;width:100%;display:block;background:#fff}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="bar">
+    <span class="dot"></span>
+    <b>Kleki</b>
+    <span>Paint tool</span>
+    <span class="sp"></span>
+    <span id="note">Direct load — no proxy</span>
+    <button id="switch" title="Open Kleki through the same proxy the browser uses">Load through proxy</button>
+  </div>
+  <iframe id="page" allow="clipboard-write; fullscreen; encrypted-media"></iframe>
+</div>
+<script>
+/* Drawing: Kleki, straight from kleki.com, as a plain iframe - no proxy.
+ *
+ * Kleki answers with "content-security-policy: frame-ancestors 'self'", which
+ * means its own site is the only place allowed to frame it. A browser enforces
+ * that, so a direct frame from this desktop is refused and the canvas stays
+ * blank. The button in the bar loads it through the desktop's proxy instead
+ * (window.top.GP2, the engine the browser tab uses), which fetches the site and
+ * serves it from this origin. It stays off until it is pressed.
+ */
+(function () {
+  "use strict";
+
+  var SOURCE = "https://kleki.com/";
+  var frame = document.getElementById("page");
+  var note = document.getElementById("note");
+  var button = document.getElementById("switch");
+  var proxied = false;
+
+  function direct() {
+    proxied = false;
+    note.textContent = "Direct load — no proxy";
+    button.textContent = "Load through proxy";
+    frame.src = SOURCE;
+  }
+
+  function through() {
+    var api = null;
+    try {
+      api = window.top && window.top.GP2;
+    } catch (error) {
+      api = null;
+    }
+    if (!api || typeof api.loadPage !== "function") {
+      note.textContent = "No proxy engine here";
+      return;
+    }
+    proxied = true;
+    note.textContent = "Proxied";
+    button.textContent = "Direct load";
+    Promise.resolve(api.loadPage(frame, SOURCE)).catch(direct);
+  }
+
+  button.addEventListener("click", function () {
+    if (proxied) direct();
+    else through();
+  });
+
+  direct();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Firefox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="firefox.css">
+</head>
+<body>
+<div id="app">
+  <div id="chrome">
+    <div id="tabs">
+      <button class="ib" id="sidebarBtn" title="Sidebar"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M5.5 3v10"/></svg></button>
+      <span id="tabList"></span>
+      <button class="ib" id="newTab" title="Open new tab (Ctrl+T)"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button>
+      <span class="sp"></span>
+      <button class="ib" id="allTabs" title="List all tabs"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="8" rx="2"/><path d="M5 13.5h6"/></svg></button>
+      <button class="ib" id="winMin" title="Minimise"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button>
+      <button class="ib" id="winMax" title="Maximise"><svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/></svg></button>
+      <button class="ib" id="winClose" title="Close"><svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+    </div>
+    <div id="nav">
+      <button class="ib" id="sb2" title="Sidebar"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M5.5 3v10"/></svg></button>
+      <button class="ib" id="back" title="Back (Alt+Left)"><svg viewBox="0 0 16 16"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
+      <button class="ib" id="fwd" title="Forward (Alt+Right)"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      <button class="ib" id="reload" title="Reload (Ctrl+R)"><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5v3h-3"/></svg></button>
+      <div id="urlwrap">
+        <button id="eng" title="Search engine"><span class="eicon"><img id="engIcon" alt=""></span><svg class="c" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg></button>
+        <input id="url" placeholder="Search with DuckDuckGo or enter address" spellcheck="false" autocomplete="off">
+        <button class="ib" id="star" style="width:28px;height:28px" title="Bookmark this page (Ctrl+D)"><svg viewBox="0 0 16 16"><path d="M8 1.8l1.9 4 4.3.5-3.2 3 .9 4.3L8 11.4l-3.9 2.2.9-4.3-3.2-3 4.3-.5z"/></svg></button>
+        <div class="pop2" id="sugg"></div>
+      </div>
+      <button id="vpn" title="Proxy for this window"><b>✓</b>Proxy</button>
+      <button class="ib" id="account" title="Account"><svg viewBox="0 0 16 16" style="width:20px;height:20px"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="6.5" r="2.3"/><path d="M3.8 12.6c1-2 2.4-2.8 4.2-2.8s3.2.8 4.2 2.8"/></svg></button>
+      <button class="ib" id="extensions" title="Extensions and themes"><svg viewBox="0 0 16 16" style="width:19px;height:19px"><path d="M6 3h3v2a1.5 1.5 0 1 0 0 3h0v2.5H6.5a1.5 1.5 0 1 1-3 0V8h2a1.5 1.5 0 1 0 0-3H3V3z" transform="translate(1 1)"/></svg></button>
+      <button class="ib" id="hamb" title="Open application menu"><svg viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg></button>
+    </div>
+    <div id="bm"></div>
+  </div>
+
+  <div id="stage">
+    <div id="side" class="side">
+      <div class="side-tabs">
+        <button class="on" data-side="bookmarks">Bookmarks</button>
+        <button data-side="history">History</button>
+      </div>
+      <div class="side-body" id="sideBody"></div>
+    </div>
+    <div id="view">
+      <div id="findbar">
+        <input id="findInput" placeholder="Find in page" spellcheck="false">
+        <span id="findCount">0/0</span>
+        <button id="findPrev" title="Previous">▲</button>
+        <button id="findNext" title="Next">▼</button>
+        <button id="findClose" title="Close">✕</button>
+      </div>
+    </div>
+    <div id="devtools">
+      <div class="dt-bar">
+        <div class="dt-tabs">
+          <button class="on" data-dt="inspector">Inspector</button>
+          <button data-dt="console">Console</button>
+          <button data-dt="debugger">Debugger</button>
+          <button data-dt="network">Network</button>
+        </div>
+        <button id="dtClose" title="Close (Ctrl+Shift+I)">✕</button>
+      </div>
+      <div class="dt-pane" id="dtInspector">
+        <div class="dt-tree" id="dtTree"></div>
+        <div class="dt-split"></div>
+        <div class="dt-side">
+          <div class="dt-head">Styles</div>
+          <div id="dtStyles" class="dt-list"></div>
+          <div class="dt-head">Layout</div>
+          <div id="dtLayout" class="dt-box"></div>
+        </div>
+      </div>
+      <div class="dt-pane" id="dtConsole" hidden>
+        <div class="dt-log" id="dtLog"></div>
+        <div class="dt-input"><span>›</span><input id="dtEval" placeholder="Run JavaScript in this page" spellcheck="false"></div>
+      </div>
+      <div class="dt-pane" id="dtDebugger" hidden>
+        <div class="dt-list" id="dtScripts"></div>
+        <pre id="dtSource"></pre>
+      </div>
+      <div class="dt-pane" id="dtNetwork" hidden>
+        <div class="dt-net-head"><span>Name</span><span>Type</span><span>Size</span><span>Time</span></div>
+        <div class="dt-list" id="dtNet"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="menu">
+  <div class="sync"><div class="fx"><img src="../assets/icons/firefox.svg" alt=""></div><div><div>Sync your data everywhere</div><a id="syncSign">Sign in</a></div><button class="cl" id="syncClose">✕</button></div>
+  <button class="mi arrow" data-a="profile">Create a New Profile</button><div class="sep p"></div>
+  <button class="mi" data-a="newtab">New Tab<em>Ctrl+T</em></button>
+  <button class="mi" data-a="newwin">New Window<em>Ctrl+N</em></button>
+  <button class="mi" data-a="private">New Private Window<em>Ctrl+Shift+P</em></button><div class="sep"></div>
+  <button class="mi arrow" data-a="history">History</button>
+  <button class="mi arrow" data-a="bmlist">Bookmarks</button>
+  <button class="mi arrow" data-a="tabslist">Tab groups</button>
+  <button class="mi" data-a="downloads">Downloads<em>Ctrl+J</em></button>
+  <button class="mi" data-a="passwords">Passwords</button>
+  <button class="mi" data-a="extensions">Extensions and Themes<em>Ctrl+Shift+A</em></button><div class="sep"></div>
+  <button class="mi" data-a="print">Print...<em>Ctrl+P</em></button>
+  <button class="mi" data-a="save">Save Page As...<em>Ctrl+S</em></button>
+  <button class="mi" data-a="translate">Translate Page...</button>
+  <button class="mi" data-a="find">Find in Page...<em>Ctrl+F</em></button>
+  <div class="zoom"><span>Zoom</span><button data-z="-1">−</button><b id="zv">100%</b><button data-z="1">+</button><button data-a="full">⤢</button></div><div class="sep"></div>
+  <button class="mi" data-a="settings">Settings</button>
+  <button class="mi arrow" data-a="moretools">More Tools</button>
+  <button class="mi arrow" data-a="help">Help and Report</button><div class="sep"></div>
+  <button class="mi" data-a="share">Share Firefox<em>↗</em></button>
+</div>
+
+<div class="pop2" id="bmpop">
+  <h4>Bookmark added</h4>
+  <label>Name</label><input id="bmName">
+  <label>URL</label><input id="bmUrl">
+  <div class="row"><button class="btn" id="bmRemove">Remove</button><button class="btn pr" id="bmSave">Save</button></div>
+</div>
+<div class="pop2" id="panel">
+  <h4 id="panelTitle"></h4>
+  <div id="panelBody"></div>
+</div>
+<div class="pop2" id="ctx"></div>
+<div id="toast"></div>
+
+<template id="ntTpl">
+  <div class="logo"><img class="fflogo" src="../assets/icons/firefox.svg" alt=""><span>Firefox</span></div>
+  <div class="sb"><span class="eicon"><img class="ntEng" alt=""></span><input class="nts" placeholder="Search with DuckDuckGo" spellcheck="false"></div>
+  <div class="tiles"></div>
+  <div class="pop"><h2>Popular Today <span class="plus">+</span></h2><div class="cards"></div></div>
+</template>
+
+<script src="firefox.js"></script>
+</body>
+</html>

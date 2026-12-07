@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Player</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#000;overflow:hidden}
+  iframe{border:0;width:100%;height:100%;display:block;background:#000}
+</style>
+</head>
+<body>
+<iframe id="player" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
+<script>
+/* The player frame for the Movies module, on its own page.
+ *
+ * It is a page of its own for one reason: the module bundles its own Scramjet
+ * engine, which rewrites any "~/sj/" address on a frame in the module document
+ * to its own relay host. This document is a separate realm, so nothing there
+ * reaches it, and the address below stays on the desktop's proxy.
+ *
+ * The address to play arrives as ?url=. Every frame is loaded through the same
+ * engine the browser tab uses - window.top.GP2, js/gp.js - and the engine's own
+ * per-session address is what the frame is given.
+ */
+(function () {
+  "use strict";
+
+  var frame = document.getElementById("player");
+  var target = "";
+  try {
+    target = new URLSearchParams(location.search).get("url") || "";
+  } catch (error) {
+    target = "";
+  }
+
+  function direct() {
+    frame.src = target;
+  }
+
+  if (!target) return;
+
+  var api = null;
+  try {
+    api = window.top && window.top.GP2;
+  } catch (error) {
+    api = null;
+  }
+
+  if (!api || typeof api.loadPage !== "function") {
+    direct();
+    return;
+  }
+
+  Promise.resolve(api.loadPage(frame, target)).then(function (ok) {
+    if (!ok) direct();
+  }).catch(direct);
+})();
+</script>
+</body>
+</html>
