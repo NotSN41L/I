@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="./">
+<script>
+/* Grove's anime app talks to its own origin (/api/anime/...). jsDelivr has no such
+   server, so send those calls to the Scholar Grove API, which answers any origin
+   with the same JSON. Paths and payloads are untouched. */
+(function () {
+  var API = "https://sky-ndedu.cfd";
+  try {
+    var chosen = new URLSearchParams(location.search).get("api");
+    if (/^https:\/\/[a-z0-9.-]+$/i.test(chosen || "")) API = chosen;
+  } catch (e) {}
+  var PREFIX = "/api/anime";
+  function fix(url) {
+    if (typeof url !== "string") return url;
+    var abs = url.indexOf(location.origin) === 0 ? url.slice(location.origin.length) : url;
+    return abs.indexOf(PREFIX) === 0 ? API + abs : url;
+  }
+  var nativeFetch = window.fetch;
+  if (nativeFetch) {
+    window.fetch = function (input, init) {
+      if (typeof input === "string") return nativeFetch.call(this, fix(input), init);
+      if (input && input.url && fix(input.url) !== input.url) return nativeFetch.call(this, fix(input.url), init);
+      return nativeFetch.call(this, input, init);
+    };
+  }
+  var open = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    var args = Array.prototype.slice.call(arguments);
+    args[1] = fix(url);
+    return open.apply(this, args);
+  };
+  function rewriteString(value) {
+    if (typeof value !== "string" || value.indexOf(PREFIX) === -1) return value;
+    return value.split(API + PREFIX).join(PREFIX).split(PREFIX).join(API + PREFIX);
+  }
+  ["HTMLMediaElement", "HTMLSourceElement", "HTMLImageElement", "HTMLIFrameElement"].forEach(function (name) {
+    var ctor = window[name];
+    if (!ctor || !ctor.prototype) return;
+    var desc = Object.getOwnPropertyDescriptor(ctor.prototype, "src");
+    if (!desc || !desc.set) return;
+    Object.defineProperty(ctor.prototype, "src", {
+      configurable: true,
+      enumerable: desc.enumerable,
+      get: desc.get,
+      set: function (value) { desc.set.call(this, fix(value)); }
+    });
+  });
+  var setAttribute = Element.prototype.setAttribute;
+  Element.prototype.setAttribute = function (name, value) {
+    return setAttribute.call(this, name, rewriteString(value));
+  };
+  var setProperty = CSSStyleDeclaration.prototype.setProperty;
+  CSSStyleDeclaration.prototype.setProperty = function (name, value, priority) {
+    return setProperty.call(this, name, rewriteString(value), priority);
+  };
+  function rewrite(root) {
+    var list = (root || document).querySelectorAll('img[src^="' + PREFIX + '"], [style*="' + PREFIX + '"]');
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var src = el.getAttribute("src");
+      if (src && src.indexOf(PREFIX) === 0) el.setAttribute("src", API + src);
+      var style = el.getAttribute("style");
+      if (style && style.indexOf(PREFIX) !== -1) el.setAttribute("style", style.split(PREFIX).join(API + PREFIX));
+    }
+  }
+  new MutationObserver(function (records) {
+    for (var i = 0; i < records.length; i++) {
+      for (var j = 0; j < records[i].addedNodes.length; j++) {
+        if (records[i].addedNodes[j].nodeType === 1) rewrite(records[i].addedNodes[j]);
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () { rewrite(document); });
+})();
+</script>
+
+<script>(function(){var T='Scholar Grove — Practice, Lessons & Study Tools';function s(){try{var e=document.querySelector('title');if(!e){e=document.createElement('title');(document.head||document.documentElement).appendChild(e);}if(e.textContent!==T)e.textContent=T;}catch(_){}}try{Object.defineProperty(Document.prototype,'title',{configurable:true,get:function(){return T;},set:function(){s();}});}catch(_){}s();try{document.addEventListener('readystatechange',s);document.addEventListener('DOMContentLoaded',s);}catch(_){}try{var m=new MutationObserver(s);m.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){try{m.disconnect();}catch(_){}},8000);}catch(_){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scholar Grove — Practice, Lessons &amp; Study Tools</title>
+
+<link href="core/skeleton.css?v=1" rel="stylesheet">
+
+
+
+<script src="core/data-sync.js?v=4"></script>
+
+
+
+
+
+
+
+<meta name="description" content="Scholar Grove offers free practice, lessons, and study tools for K-12 and college students across math, reading, writing, science, and test prep."><meta name="keywords" content="study, practice, lessons, math, reading, writing, science, social studies, test prep, SAT, ACT, K-12, homework help, flashcards, worksheets"><script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Scholar Grove","description":"Free practice, lessons, and study tools for K-12 and college students."}</script><script>
+/* Local Grove anime loader: every file this app needs ships next to it, so there is
+   no CDN probe, no reload loop and no dependency on grove-cdn at runtime. */
+(function () {
+  var base = new URL("./", location.href).pathname.replace(/\/$/, "");
+  window.__SERUM_ASSETBASE = base;
+  var CSS = ["assets/remixicon/remixicon.css", "m-anime.85008ecb2e.css"];
+  var JS = ["anime-vendor/hls.min.js", "m-anime.6a44f16315.js", "core/smartpop.js", "m-anime.a79e27c63b.js"];
+  CSS.forEach(function (path) {
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = base + "/" + path;
+    document.head.appendChild(link);
+  });
+  function run() {
+    JS.forEach(function (path) {
+      var el = document.createElement("script");
+      el.src = base + "/" + path;
+      el.async = false;
+      document.head.appendChild(el);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run, { once: true });
+  else run();
+})();
+</script></head>
+<body><div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><h1>Scholar Grove — Practice and Lessons for Every Student</h1><p>Scholar Grove is a free study library for students, teachers, and lifelong learners, with structured lessons and practice across every core subject.</p><h2>Subjects</h2><p>Mathematics, algebra, geometry, calculus, statistics, biology, chemistry, physics, English, reading comprehension, writing, grammar, literature, social studies, history, geography, Spanish, and computer science.</p><h2>Grade Levels</h2><p>Leveled lessons for elementary (K-5), middle school (6-8), high school (9-12), and college, each with reading passages, comprehension questions, and guided practice.</p><h2>Test Prep</h2><p>Dedicated practice for the SAT, ACT, AP exams, state assessments, TOEFL, and IELTS, with rubric-scored sample responses.</p><h2>Study Tools</h2><p>Interactive quizzes, flashcards, a focus timer, vocabulary builders, printable worksheets, and progress tracking for self-paced learning.</p></div>
+<div class="topbar">
+    <div class="brand" onclick="goHome()"><img class="brand-ic" src="assets/icons/anime.svg" alt=""> Anime</div>
+    <div class="nav">
+        <button id="nav-home" class="on" onclick="goHome()">Home</button>
+        <button id="nav-popular" onclick="goBrowse('POPULARITY_DESC','Popular')">Popular</button>
+        <button id="nav-recent" onclick="goRecent()">New</button>
+    </div>
+    <div class="search"><i class="ri-search-line"></i><input id="q" placeholder="Search anime…" autocomplete="off"></div>
+</div>
+
+<div id="view"></div>
+
+
+</body>
+</html>

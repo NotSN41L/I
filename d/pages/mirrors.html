@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="grove/">
+<script>
+/* Grove's modules call /api/... on their own origin. jsDelivr has no such
+   server, so those calls go to the Scholar Grove API, which answers any
+   origin. Paths and payloads are untouched. */
+(function () {
+  var API = "https://sky-ndedu.cfd";
+  try {
+    var chosen = new URLSearchParams(location.search).get("api");
+    if (/^https:\/\/[a-z0-9.-]+$/i.test(chosen || "")) API = chosen;
+  } catch (e) {}
+  function fix(url) {
+    if (typeof url !== "string") return url;
+    var abs = url.indexOf(location.origin) === 0 ? url.slice(location.origin.length) : url;
+    return abs.indexOf("/api/") === 0 ? API + abs : url;
+  }
+  var nativeFetch = window.fetch;
+  if (nativeFetch) {
+    window.fetch = function (input, init) {
+      if (typeof input === "string") return nativeFetch.call(this, fix(input), init);
+      if (input && input.url && fix(input.url) !== input.url) return nativeFetch.call(this, fix(input.url), init);
+      return nativeFetch.call(this, input, init);
+    };
+  }
+  var open = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    var args = Array.prototype.slice.call(arguments);
+    args[1] = fix(url);
+    return open.apply(this, args);
+  };
+  function rewrite(value) {
+    if (typeof value !== "string" || value.indexOf("/api/") === -1) return value;
+    return value.split(API + "/api/").join("/api/").split("/api/").join(API + "/api/");
+  }
+  ["HTMLMediaElement", "HTMLSourceElement", "HTMLImageElement", "HTMLIFrameElement"].forEach(function (name) {
+    var ctor = window[name];
+    if (!ctor || !ctor.prototype) return;
+    var desc = Object.getOwnPropertyDescriptor(ctor.prototype, "src");
+    if (!desc || !desc.set) return;
+    Object.defineProperty(ctor.prototype, "src", {
+      configurable: true, enumerable: desc.enumerable, get: desc.get,
+      set: function (value) { desc.set.call(this, fix(value)); }
+    });
+  });
+  var setAttribute = Element.prototype.setAttribute;
+  Element.prototype.setAttribute = function (name, value) {
+    return setAttribute.call(this, name, rewrite(value));
+  };
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mirrors</title>
+<script>
+(function () {
+  var base = document.baseURI.replace(/\/$/, "");
+  window.__SERUM_ASSETBASE = base;
+  var CSS = ["core/skeleton.css","assets/remixicon/remixicon.css","m-mirrors.bc97f9ccd5.css"];
+  var JS = ["m-mirrors.0935d91ed8.js","m-mirrors.14c0de0cbe.js"];
+  CSS.forEach(function (p) {
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = base + "/" + p;
+    document.head.appendChild(link);
+  });
+  function run() {
+    JS.forEach(function (p) {
+      var el = document.createElement("script");
+      el.src = base + "/" + p;
+      el.async = false;
+      document.head.appendChild(el);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run, { once: true });
+  else run();
+})();
+</script>
+</head>
+<body>
+<div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><h1>Scholar Grove — Practice and Lessons for Every Student</h1><p>Scholar Grove is a free study library for students, teachers, and lifelong learners, with structured lessons and practice across every core subject.</p><h2>Subjects</h2><p>Mathematics, algebra, geometry, calculus, statistics, biology, chemistry, physics, English, reading comprehension, writing, grammar, literature, social studies, history, geography, Spanish, and computer science.</p><h2>Grade Levels</h2><p>Leveled lessons for elementary (K-5), middle school (6-8), high school (9-12), and college, each with reading passages, comprehension questions, and guided practice.</p><h2>Test Prep</h2><p>Dedicated practice for the SAT, ACT, AP exams, state assessments, TOEFL, and IELTS, with rubric-scored sample responses.</p><h2>Study Tools</h2><p>Interactive quizzes, flashcards, a focus timer, vocabulary builders, printable worksheets, and progress tracking for self-paced learning.</p></div>
+<div class="app">
+    <nav class="nav">
+        <div class="nav-brand"><i class="ri-shield-check-fill"></i><span>Quick Access</span></div>
+        <button class="nav-item on" data-pane="home"><i class="ri-home-5-line"></i><span>Home</span></button>
+        <button class="nav-item" data-pane="get"><i class="ri-links-line"></i><span>Get a mirror</span></button>
+        <button class="nav-item" data-pane="cdn"><i class="ri-flashlight-line"></i><span>CDN mirrors</span></button>
+        <button class="nav-item" data-pane="saved"><i class="ri-bookmark-line"></i><span>Saved links</span></button>
+    </nav>
+
+    <main class="main">
+        
+        <section class="pane on" id="pane-home">
+            <h1 class="ptitle">Access at a glance</h1>
+            <div class="status">
+                <div class="shield"><i class="ri-shield-check-fill" id="st-icon"></i></div>
+                <div>
+                    <h2 id="st-title">You're covered</h2>
+                    <p id="st-sub">Backup mirrors are online if <b class="js-host"></b> ever stops loading.</p>
+                </div>
+            </div>
+            <div class="sec">Overview</div>
+            <div class="tiles">
+                <button class="tile" data-goto="get">
+                    <div class="th"><i class="ri-shuffle-line"></i><span>Get a mirror</span></div>
+                    <div class="tv" id="mtotal2">0</div>
+                    <div class="ts"><i class="ri-checkbox-circle-fill"></i>mirrors online</div>
+                </button>
+                <button class="tile" data-goto="get">
+                    <div class="th"><i class="ri-timer-line"></i><span>Daily limit</span></div>
+                    <div class="tv" id="mleft2">0</div>
+                    <div class="ts"><i class="ri-checkbox-circle-fill"></i>reveals left today</div>
+                </button>
+                <button class="tile" data-goto="saved">
+                    <div class="th"><i class="ri-bookmark-line"></i><span>Saved links</span></div>
+                    <div class="tv" id="msaved">0</div>
+                    <div class="ts"><i class="ri-checkbox-circle-fill"></i>stored on this device</div>
+                </button>
+                <button class="tile" data-goto="get">
+                    <div class="th"><i class="ri-information-line"></i><span>How it works</span></div>
+                    <div class="tv" style="font-size:14px;font-weight:600;line-height:1.4">Grab &amp; save a link</div>
+                    <div class="ts" style="color:var(--faint)">open it when blocked</div>
+                </button>
+            </div>
+        </section>
+
+        <section class="pane" id="pane-get">
+            <h1 class="ptitle">Get a mirror</h1>
+            <p class="lead">Backup links to this page. Save one somewhere handy, and open it whenever <b class="js-host"></b> stops loading.</p>
+            <div class="panel">
+                <button class="btn" id="reveal"><i class="ri-shuffle-line"></i> Get a mirror link</button>
+                <div class="statrow">
+                    <div class="s"><div class="n" id="mtotal">0</div><div class="l">mirrors online</div></div>
+                    <div class="s"><div class="n" id="mleft">0</div><div class="l">reveals left today</div></div>
+                </div>
+                <div class="result" id="result">
+                    <div class="rl">Your mirror link</div>
+                    <div class="linkrow">
+                        <div class="url" id="rurl"></div>
+                        <button class="iconbtn" id="rcopy" title="Copy"><i class="ri-file-copy-line"></i></button>
+                        <button class="iconbtn" id="ropen" title="Open"><i class="ri-external-link-line"></i></button>
+                    </div>
+                    <div class="hint" id="rhint">Save this somewhere you can find it later.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pane" id="pane-cdn">
+            <h1 class="ptitle">CDN mirrors</h1>
+            <p class="lead">Backup links served through a global <b>CDN</b>, so they stay fast and reachable even when our other domains get blocked. Reveal a batch, save the ones you want, and open any of them if <b class="js-host"></b> stops loading.</p>
+            <div class="panel">
+                <button class="btn" id="cdn-reveal"><i class="ri-flashlight-line"></i> Reveal CDN links</button>
+                <div class="statrow">
+                    <div class="s"><div class="n" id="cdn-total">0</div><div class="l">CDN mirrors online</div></div>
+                    <div class="s"><div class="n" id="cdn-left">0</div><div class="l">reveals left today</div></div>
+                </div>
+                <div class="saved-list" id="cdn-list" style="margin-top:18px"></div>
+            </div>
+        </section>
+
+        <section class="pane" id="pane-saved">
+            <div class="saved-h">
+                <h1 class="ptitle" style="margin:0">Saved links</h1>
+                <button class="clr" id="clr">Clear all</button>
+            </div>
+            <div class="saved-list" id="saved"></div>
+        </section>
+    </main>
+</div>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,2196 @@
+/* ==========================================================================
+   Game Paradise Desktop - appearance
+   --------------------------------------------------------------------------
+   This file owns the whole look of the desktop layer: the wallpaper and
+   shortcuts, window chrome, the taskbar, the dock, the right rail, the app
+   launcher, the Steam library and the built-in utilities.
+
+   Nothing here is required by js/desktop.js. Restyle freely: the window
+   manager only sets left/top/width/height, the is-max / is-min / is-focused
+   classes and CSS custom properties. Keep the class names and the layout
+   rules (position, overflow) and the rest can be replaced wholesale.
+
+   Every rule is scoped to html.gp-os, which js/desktop.js adds once the
+   desktop boots. Without that class this file does nothing at all, so the
+   original site is untouched if the desktop fails to start.
+   ========================================================================== */
+
+html.gp-os {
+  --gp-taskbar-h: 46px;
+  --gp-dock-gap: 10px;
+  --gp-window-radius: 16px;
+  --gp-window-bg: #0d1017;
+  --gp-window-bar: linear-gradient(180deg, #1a1f2b, #131822);
+  --gp-window-line: rgba(255, 255, 255, 0.09);
+  --gp-window-shadow: 0 28px 70px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.45);
+  --gp-text: #e9ecf4;
+  --gp-text-dim: rgba(233, 236, 244, 0.62);
+  --gp-text-faint: rgba(233, 236, 244, 0.38);
+  --gp-accent: var(--accent, #ff6a00);
+  --gp-accent-rgb: var(--accent-rgb, 255, 106, 0);
+  --gp-glass: rgba(14, 17, 25, 0.74);
+  --gp-glass-strong: rgba(10, 12, 18, 0.92);
+  --gp-line: rgba(255, 255, 255, 0.08);
+  --gp-radius: 12px;
+}
+
+/* The page becomes an application surface: it never scrolls behind windows. */
+html.gp-os body {
+  overflow: hidden;
+}
+
+/* Panels live in windows now; the old scrolling column is retired. */
+html.gp-os #content-area {
+  display: none !important;
+}
+
+html.gp-os #floating-logo {
+  display: none !important;
+}
+
+/* The background canvas and custom wallpaper stay visible through the
+   desktop, so the existing particles keep working as the wallpaper. */
+html.gp-os #particles-bg,
+html.gp-os #bg-canvas {
+  z-index: 0;
+}
+
+/* ==========================================================================
+   1. Desktop surface and shortcuts
+   ========================================================================== */
+
+#gp-os {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  display: none;
+}
+
+html.gp-os #gp-os {
+  display: block;
+}
+
+#gp-os > * {
+  pointer-events: auto;
+}
+
+#gp-desktop {
+  position: absolute;
+  inset: 0;
+  padding: 26px 24px calc(var(--gp-taskbar-h) + 74px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(6, min-content);
+  grid-auto-columns: 92px;
+  gap: 6px 4px;
+  align-content: start;
+  justify-content: start;
+  overflow: hidden;
+  /* The surface itself must not swallow clicks: the site's own header chips
+     (notifications, sync) sit behind it and stay clickable on the desktop. */
+  pointer-events: none;
+}
+
+#gp-desktop .gp-desk-icon {
+  pointer-events: auto;
+}
+
+/* The site's own top bar belongs to the wallpaper now, so window controls
+   are never covered by it. It is still clickable on a bare desktop. */
+html.gp-os #gp-topbar {
+  z-index: 3 !important;
+}
+
+.gp-desk-icon {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--gp-text);
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 3px 9px;
+  border-radius: 12px;
+  cursor: default;
+  user-select: none;
+  text-align: center;
+  transition: background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.gp-desk-icon:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.gp-desk-icon:focus-visible {
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+.gp-desk-icon.is-selected {
+  background: rgba(var(--gp-accent-rgb), 0.2);
+  box-shadow: inset 0 0 0 1px rgba(var(--gp-accent-rgb), 0.55);
+}
+
+.gp-desk-icon .gp-desk-glyph {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+}
+
+.gp-desk-icon .gp-desk-glyph img {
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+  display: block;
+}
+
+.gp-desk-icon .gp-desk-glyph svg {
+  width: 25px;
+  height: 25px;
+  display: block;
+}
+
+.gp-desk-icon .gp-desk-name {
+  font-size: 10.5px;
+  line-height: 1.25;
+  letter-spacing: 0.015em;
+  color: #f3f5fa;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  max-width: 88px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+.gp-desk-icon[data-kind="action"] .gp-desk-glyph {
+  background: linear-gradient(160deg, rgba(var(--gp-accent-rgb), 0.35), rgba(255, 255, 255, 0.04));
+}
+
+/* Marquee selection rectangle (drawn by the pointer) */
+#gp-desk-marquee {
+  position: fixed;
+  z-index: 5;
+  border: 1px solid rgba(var(--gp-accent-rgb), 0.8);
+  background: rgba(var(--gp-accent-rgb), 0.14);
+  border-radius: 3px;
+  pointer-events: none;
+  display: none;
+}
+
+/* ==========================================================================
+   2. Windows
+   ========================================================================== */
+
+#gp-windows {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.gp-win {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 300px;
+  min-height: 220px;
+  background: var(--gp-window-bg);
+  border: 1px solid var(--gp-window-line);
+  border-radius: var(--gp-window-radius);
+  box-shadow: var(--gp-window-shadow);
+  overflow: hidden;
+  pointer-events: auto;
+  animation: gpWinIn 0.16s ease both;
+  contain: layout style;
+}
+
+@keyframes gpWinIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.gp-nomotion .gp-win {
+  animation: none !important;
+}
+
+.gp-win.is-focused {
+  border-color: rgba(var(--gp-accent-rgb), 0.42);
+  box-shadow: var(--gp-window-shadow), 0 0 0 1px rgba(var(--gp-accent-rgb), 0.32);
+}
+
+.gp-win.is-max {
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: calc(100% - var(--gp-taskbar-h)) !important;
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+}
+
+/* A game owns the whole body of its window. */
+.gp-win-body > .gp-game-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+/* ---------------------------------------------------------------------------
+   A game window
+   ---------------------------------------------------------------------------
+   The plain console kind: a short dark bar with the game's name on the left
+   and minimise / maximise / close on the right, the game filling everything
+   below it. No icon, no extra buttons. */
+
+.gp-win.is-game {
+  border-radius: 8px;
+}
+
+.gp-win.is-game .gp-win-bar {
+  height: 32px;
+  padding: 0 5px 0 10px;
+  gap: 4px;
+}
+
+.gp-win.is-game .gp-win-icon {
+  display: none;
+}
+
+.gp-win.is-game .gp-win-title {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.gp-win.is-game .gp-win-btn {
+  width: 30px;
+  height: 24px;
+  border-radius: 5px;
+}
+
+.gp-win.is-game .gp-win-body {
+  overflow: hidden;
+}
+
+/* Maximised, a game uses the whole screen: the taskbar stays on top of it,
+   exactly as in the reference shots. */
+.gp-win.is-game.is-max {
+  height: 100% !important;
+  border-radius: 0;
+  border: 0;
+}
+
+.gp-win.is-min,
+.gp-win.is-closed {
+  display: none;
+}
+
+.gp-win.is-dragging {
+  transition: none;
+  cursor: grabbing;
+}
+
+/* Title bar */
+.gp-win-bar {
+  flex: 0 0 auto;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 6px 0 12px;
+  background: var(--gp-window-bar);
+  border-bottom: 1px solid var(--gp-window-line);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.gp-win.is-max .gp-win-bar {
+  cursor: default;
+}
+
+.gp-win-icon {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gp-win-icon img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+}
+
+.gp-win-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  color: var(--gp-accent);
+}
+
+.gp-win-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #eef1f7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gp-win-sub {
+  font-size: 10.5px;
+  color: var(--gp-text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-left: 2px;
+}
+
+.gp-win-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+
+.gp-win-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(233, 236, 244, 0.72);
+  width: 34px;
+  height: 28px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.gp-win-btn svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  fill: none;
+}
+
+.gp-win-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.gp-win-btn[data-win="close"]:hover {
+  background: #e5484d;
+  color: #fff;
+}
+
+/* Window body holds the app's panel */
+.gp-win-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background: #0b0e14;
+  position: relative;
+  overscroll-behavior: contain;
+}
+
+.gp-win-body::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.gp-win-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* A panel moved out of the old column: it always fills its window. */
+.gp-win-body > .tab-content {
+  display: block !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 20px 22px 26px !important;
+  animation: none !important;
+  box-sizing: border-box;
+}
+
+.gp-win-body > #home {
+  padding: 24px 28px 34px !important;
+}
+
+.gp-win-body > #settings {
+  padding-top: 22px !important;
+}
+
+.gp-win-body > #community,
+.gp-win-body > #tools {
+  padding: 0 !important;
+}
+
+.gp-win-body > #g4mes {
+  padding: 12px 22px 26px !important;
+}
+
+html.gp-os .gp-win-body > #browser {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column;
+  padding: 14px 16px 16px !important;
+}
+
+.gp-win-body #web-browser {
+  flex: 1 1 auto;
+  height: auto !important;
+  min-height: 260px !important;
+  border-radius: 10px;
+}
+
+.gp-win-body #g4mes .tf-title {
+  display: none;
+}
+
+.gp-win-body #settings .settings-section:first-child {
+  margin-top: 0;
+}
+
+/* Resize grips */
+.gp-win-grip {
+  position: absolute;
+  z-index: 3;
+  background: transparent;
+}
+
+.gp-win-grip[data-dir="e"] { top: 8px; right: 0; width: 7px; bottom: 8px; cursor: ew-resize; }
+.gp-win-grip[data-dir="w"] { top: 8px; left: 0; width: 7px; bottom: 8px; cursor: ew-resize; }
+.gp-win-grip[data-dir="s"] { left: 8px; right: 8px; bottom: 0; height: 7px; cursor: ns-resize; }
+.gp-win-grip[data-dir="n"] { left: 8px; right: 8px; top: 0; height: 5px; cursor: ns-resize; }
+.gp-win-grip[data-dir="se"] { right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; }
+.gp-win-grip[data-dir="sw"] { left: 0; bottom: 0; width: 16px; height: 16px; cursor: nesw-resize; }
+.gp-win-grip[data-dir="ne"] { right: 0; top: 0; width: 14px; height: 14px; cursor: nesw-resize; }
+.gp-win-grip[data-dir="nw"] { left: 0; top: 0; width: 14px; height: 14px; cursor: nwse-resize; }
+
+.gp-win.is-max .gp-win-grip {
+  display: none;
+}
+
+/* Snap preview shown while dragging a window to an edge. */
+#gp-snap {
+  position: fixed;
+  z-index: 19;
+  border: 1px solid rgba(var(--gp-accent-rgb), 0.75);
+  background: rgba(var(--gp-accent-rgb), 0.12);
+  border-radius: 10px;
+  pointer-events: none;
+  display: none;
+  transition: all 0.12s ease;
+}
+
+/* ==========================================================================
+   3. Taskbar
+   ========================================================================== */
+
+#gp-taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--gp-taskbar-h);
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  background: rgba(9, 11, 16, 0.9);
+  border-top: 1px solid var(--gp-line);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  color: var(--gp-text);
+  box-sizing: border-box;
+  font-family: "ApplePixel", system-ui, sans-serif;
+}
+
+#gp-task-start {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--gp-text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px 0 6px;
+  border-radius: 9px;
+  cursor: pointer;
+  font: 600 12px "ApplePixel", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  flex: 0 0 auto;
+  transition: background 0.15s ease;
+}
+
+#gp-task-start:hover,
+#gp-task-start.is-open {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#gp-task-start .gp-start-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(150deg, var(--gp-accent), rgba(var(--gp-accent-rgb), 0.5));
+  box-shadow: 0 2px 10px rgba(var(--gp-accent-rgb), 0.35);
+  font-size: 10px;
+  font-weight: 800;
+  color: #0a0c11;
+  letter-spacing: -0.02em;
+}
+
+#gp-task-list {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+#gp-task-list::-webkit-scrollbar {
+  height: 0;
+}
+
+.gp-task {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--gp-text-dim);
+  height: 32px;
+  max-width: 200px;
+  min-width: 38px;
+  padding: 0 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  flex: 0 1 auto;
+  font: 500 11.5px "ApplePixel", system-ui, sans-serif;
+  transition: background 0.14s ease, color 0.14s ease;
+  position: relative;
+}
+
+.gp-task:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.gp-task.is-active {
+  background: rgba(var(--gp-accent-rgb), 0.18);
+  border-color: rgba(var(--gp-accent-rgb), 0.4);
+  color: #fff;
+}
+
+.gp-task.is-active::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gp-accent);
+}
+
+.gp-task img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.gp-task svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  color: currentColor;
+}
+
+.gp-task .gp-task-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#gp-task-tray {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.gp-tray-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--gp-text-dim);
+  height: 32px;
+  min-width: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: 500 11.5px "ApplePixel", system-ui, sans-serif;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.gp-tray-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.gp-tray-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  color: rgba(233, 236, 244, 0.86);
+}
+
+.gp-tray-btn:hover svg {
+  color: #fff;
+}
+
+#gp-tray-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  line-height: 1.15;
+  padding: 0 8px;
+  cursor: default;
+  color: #eef1f7;
+  font: 600 11.5px "ApplePixel", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+#gp-tray-clock .gp-tray-date {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--gp-text-faint);
+  letter-spacing: 0.03em;
+}
+
+#gp-tray-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3ecf8e;
+  box-shadow: 0 0 8px rgba(62, 207, 142, 0.8);
+  flex: 0 0 auto;
+}
+
+#gp-tray-status.is-off {
+  background: #e5484d;
+  box-shadow: 0 0 8px rgba(229, 72, 77, 0.7);
+}
+
+/* ==========================================================================
+   4. Dock (the existing #sidebar, re-skinned)
+   ========================================================================== */
+
+html.gp-os #sidebar:not(.left-sidebar):not(.right-sidebar) {
+  bottom: calc(var(--gp-taskbar-h) + var(--gp-dock-gap)) !important;
+  transition: transform 0.26s cubic-bezier(0.22, 0.9, 0.3, 1), opacity 0.2s ease !important;
+  z-index: 118;
+}
+
+html.gp-os #sidebar.gp-dock-away:not(.left-sidebar):not(.right-sidebar) {
+  /* The bottom dock is width:100% at left:0, so the hide is vertical only:
+     adding translateX(-50%) here would slide it half a screen to the left. */
+  transform: translateY(calc(100% + var(--gp-taskbar-h) + 26px)) !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.gp-os #sidebar.gp-dock-mini:not(.left-sidebar):not(.right-sidebar) {
+  --gp-dock-scale: 0.9;
+}
+
+html.gp-os #sidebar .gp-dock-logo {
+  cursor: pointer;
+  border: 0;
+  font: inherit;
+}
+
+/* Dock sizes, chosen in Desktop Settings. */
+html.gp-dock-compact #sidebar:not(.left-sidebar):not(.right-sidebar) .sidebar-btn {
+  min-width: 38px !important;
+  padding: 5px 4px 4px !important;
+}
+
+html.gp-dock-compact #sidebar:not(.left-sidebar):not(.right-sidebar) .sidebar-btn .icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+html.gp-dock-large #sidebar:not(.left-sidebar):not(.right-sidebar) .sidebar-btn {
+  min-width: 58px !important;
+  padding: 9px 8px 8px !important;
+}
+
+html.gp-dock-large #sidebar:not(.left-sidebar):not(.right-sidebar) .sidebar-btn .icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+html.gp-dock-large #sidebar:not(.left-sidebar):not(.right-sidebar) .gp-dock-logo {
+  width: 36px;
+  height: 36px;
+}
+
+html.gp-os #sidebar .gp-dock-logo:focus-visible {
+  outline: 2px solid rgba(var(--gp-accent-rgb), 0.7);
+  outline-offset: 2px;
+}
+
+/* The invisible strip at the bottom edge that brings the dock back. */
+#gp-dock-peek {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--gp-taskbar-h);
+  height: 12px;
+  z-index: 119;
+  display: none;
+}
+
+html.gp-os #gp-dock-peek {
+  display: block;
+}
+
+/* ==========================================================================
+   5. Right-hand rotating rail
+   ========================================================================== */
+
+#gp-rail {
+  position: fixed;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 117;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 6px;
+  border-radius: 999px;
+  background: rgba(10, 12, 18, 0.72);
+  border: 1px solid var(--gp-line);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html.gp-os.gp-rail-on #gp-rail {
+  display: flex;
+}
+
+html.gp-rail-away #gp-rail {
+  transform: translate(150%, -50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#gp-rail .gp-rail-cap {
+  width: 28px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gp-text-faint);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  user-select: none;
+}
+
+#gp-rail {
+  transition: transform 0.32s cubic-bezier(0.22, 0.9, 0.3, 1), opacity 0.22s ease;
+}
+
+#gp-rail .gp-rail-view {
+  height: var(--gp-rail-h, 230px);
+  overflow: hidden;
+  border-radius: 999px;
+  width: 44px;
+  position: relative;
+}
+
+#gp-rail .gp-rail-track {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.5s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+
+.gp-rail-item {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.42;
+  transform: scale(0.84);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.gp-rail-item img {
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.gp-rail-item svg {
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.gp-rail-item.is-center {
+  opacity: 1;
+  transform: scale(1);
+  background: rgba(var(--gp-accent-rgb), 0.16);
+  border-color: rgba(var(--gp-accent-rgb), 0.42);
+  box-shadow: 0 4px 16px rgba(var(--gp-accent-rgb), 0.22);
+}
+
+.gp-rail-item:hover {
+  opacity: 0.9;
+}
+
+#gp-rail .gp-rail-toggle {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--gp-text-faint);
+  width: 30px;
+  height: 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 9px;
+  line-height: 1;
+}
+
+#gp-rail .gp-rail-toggle:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html.gp-rail-collapsed #gp-rail .gp-rail-view,
+html.gp-rail-collapsed #gp-rail .gp-rail-cap {
+  display: none;
+}
+
+/* ==========================================================================
+   6. App launcher
+   ========================================================================== */
+
+#gp-launcher {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  padding: 62px clamp(18px, 7vw, 120px) 40px;
+  background: rgba(5, 7, 11, 0.72);
+  backdrop-filter: blur(20px) saturate(1.15);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  box-sizing: border-box;
+  color: var(--gp-text);
+  font-family: "ApplePixel", system-ui, sans-serif;
+}
+
+#gp-launcher.is-open {
+  display: flex;
+  animation: gpFadeIn 0.18s ease both;
+}
+
+@keyframes gpFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.gp-launcher-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 0 0 auto;
+}
+
+.gp-launcher-head h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0.01em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.gp-launcher-search {
+  flex: 1 1 auto;
+  position: relative;
+  max-width: 520px;
+}
+
+.gp-launcher-search input {
+  width: 100%;
+  height: 42px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font: 500 13px "ApplePixel", system-ui, sans-serif;
+  padding: 0 14px 0 38px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.gp-launcher-search input::placeholder {
+  color: rgba(233, 236, 244, 0.4);
+}
+
+.gp-launcher-search input:focus {
+  border-color: rgba(var(--gp-accent-rgb), 0.6);
+  box-shadow: 0 0 0 3px rgba(var(--gp-accent-rgb), 0.16);
+}
+
+.gp-launcher-search .gp-search-glyph {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: var(--gp-text-faint);
+  pointer-events: none;
+}
+
+.gp-launcher-close {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--gp-text-dim);
+  border-radius: 9px;
+  height: 36px;
+  padding: 0 14px;
+  cursor: pointer;
+  font: 600 11.5px "ApplePixel", system-ui, sans-serif;
+  flex: 0 0 auto;
+}
+
+.gp-launcher-close:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: #fff;
+}
+
+#gp-launcher-body {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding-right: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.gp-launcher-section h3 {
+  margin: 0 0 8px;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gp-text-faint);
+  font-weight: 600;
+}
+
+.gp-launcher-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+  gap: 8px;
+}
+
+.gp-launcher-tile {
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: var(--gp-text);
+  cursor: pointer;
+  font: inherit;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+}
+
+.gp-launcher-tile:hover,
+.gp-launcher-tile:focus-visible {
+  background: rgba(var(--gp-accent-rgb), 0.14);
+  border-color: rgba(var(--gp-accent-rgb), 0.42);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.gp-launcher-tile .gp-tile-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.gp-launcher-tile .gp-tile-icon img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.gp-launcher-tile .gp-tile-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.gp-launcher-tile .gp-tile-text {
+  min-width: 0;
+}
+
+.gp-launcher-tile .gp-tile-text b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gp-launcher-tile .gp-tile-text span {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--gp-text-dim);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.gp-launcher-empty {
+  padding: 26px 4px;
+  color: var(--gp-text-faint);
+  font-size: 12px;
+}
+
+.gp-launcher-foot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--gp-text-faint);
+}
+
+.gp-launcher-foot kbd {
+  font: 600 10px "ApplePixel", monospace;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 5px;
+  color: var(--gp-text-dim);
+}
+
+/* ==========================================================================
+   7. Shared controls used inside windows
+   ========================================================================== */
+
+.gp-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.055);
+  color: #eef1f7;
+  border-radius: 9px;
+  padding: 8px 13px;
+  font: 600 11.5px "ApplePixel", system-ui, sans-serif;
+  letter-spacing: 0.015em;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+  white-space: nowrap;
+}
+
+.gp-btn:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.gp-btn.gp-primary {
+  background: linear-gradient(160deg, rgba(var(--gp-accent-rgb), 0.9), rgba(var(--gp-accent-rgb), 0.62));
+  border-color: rgba(var(--gp-accent-rgb), 0.6);
+  color: #100a05;
+}
+
+.gp-btn.gp-primary:hover {
+  filter: brightness(1.08);
+}
+
+.gp-btn.gp-danger:hover {
+  background: rgba(229, 72, 77, 0.85);
+  border-color: rgba(229, 72, 77, 0.9);
+  color: #fff;
+}
+
+.gp-input,
+.gp-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 9px;
+  color: #eef1f7;
+  font: 500 12.5px "ApplePixel", system-ui, sans-serif;
+  padding: 9px 11px;
+  outline: none;
+}
+
+.gp-input:focus,
+.gp-textarea:focus {
+  border-color: rgba(var(--gp-accent-rgb), 0.55);
+  box-shadow: 0 0 0 3px rgba(var(--gp-accent-rgb), 0.13);
+}
+
+select.gp-input {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   8. Built-in utilities
+   ========================================================================== */
+
+.gp-util {
+  padding: 20px 22px 26px;
+  min-height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--gp-text);
+  font-family: "ApplePixel", system-ui, sans-serif;
+}
+
+.gp-util-head h2 {
+  margin: 0;
+  font-size: 17px;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+
+.gp-util-head p {
+  margin: 5px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--gp-text-dim);
+  max-width: 62ch;
+}
+
+.gp-util-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gp-util-row > .gp-input {
+  flex: 1 1 150px;
+  width: auto;
+}
+
+.gp-util-note {
+  font-size: 10.5px;
+  color: var(--gp-text-faint);
+}
+
+.gp-util textarea.gp-textarea {
+  flex: 1 1 auto;
+  min-height: 220px;
+  resize: none;
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+/* Notes */
+#gp-notes-list {
+  max-width: 200px;
+}
+
+/* Calculator */
+.gp-calc {
+  gap: 10px;
+}
+
+.gp-calc-display {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 10px 14px;
+  text-align: right;
+  min-height: 74px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.gp-calc-expr {
+  font-size: 11px;
+  color: var(--gp-text-faint);
+  min-height: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gp-calc-out {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gp-calc-grid {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 7px;
+  min-height: 260px;
+}
+
+.gp-calc-key {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.055);
+  color: #eef1f7;
+  border-radius: 11px;
+  font: 600 15px "ApplePixel", system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.06s ease;
+  min-height: 42px;
+}
+
+.gp-calc-key:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.gp-calc-key:active {
+  transform: scale(0.97);
+}
+
+.gp-calc-key.is-op {
+  color: var(--gp-accent);
+  background: rgba(var(--gp-accent-rgb), 0.12);
+}
+
+.gp-calc-key.is-eq {
+  background: linear-gradient(160deg, rgba(var(--gp-accent-rgb), 0.95), rgba(var(--gp-accent-rgb), 0.65));
+  color: #120b05;
+  border-color: rgba(var(--gp-accent-rgb), 0.5);
+}
+
+.gp-calc-key.is-wide {
+  grid-column: span 2;
+}
+
+/* Clock */
+.gp-clock-face {
+  background: radial-gradient(600px 220px at 30% 0%, rgba(var(--gp-accent-rgb), 0.16), transparent 70%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+
+.gp-clock-time {
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #fff;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.gp-clock-date {
+  font-size: 12px;
+  color: var(--gp-text-dim);
+  margin-top: 6px;
+  letter-spacing: 0.04em;
+}
+
+.gp-clock-utc {
+  font-size: 11px;
+  color: var(--gp-text-faint);
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gp-watch-out {
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* Files */
+.gp-files-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.gp-files-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gp-accent), rgba(var(--gp-accent-rgb), 0.5));
+}
+
+#gp-files-list {
+  flex: 1 1 auto;
+  min-height: 200px;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.gp-file-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  font-size: 11.5px;
+}
+
+.gp-file-row:last-child {
+  border-bottom: 0;
+}
+
+.gp-file-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.gp-file-row.is-active {
+  background: rgba(var(--gp-accent-rgb), 0.14);
+}
+
+.gp-file-row .gp-file-name {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #e7eaf2;
+}
+
+.gp-file-row .gp-file-size {
+  flex: 0 0 auto;
+  color: var(--gp-text-faint);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gp-file-preview {
+  font: 500 11px ui-monospace, "SFMono-Regular", Menlo, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 150px;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 9px;
+  padding: 9px 11px;
+  color: rgba(233, 236, 244, 0.72);
+}
+
+/* About / system info */
+.gp-about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.gp-about-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 11px;
+  padding: 11px 13px;
+}
+
+.gp-about-card b {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gp-text-faint);
+  font-weight: 600;
+}
+
+.gp-about-card span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: #eef1f7;
+  word-break: break-word;
+}
+
+.gp-shortcut-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.gp-shortcut {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  color: var(--gp-text-dim);
+}
+
+.gp-shortcut kbd {
+  flex: 0 0 auto;
+  min-width: 96px;
+  text-align: center;
+  font: 600 10.5px "ApplePixel", monospace;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 2px 6px;
+  color: #e7eaf2;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Desktop settings */
+.gp-set-block {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 13px 14px;
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gp-set-block > h3 {
+  margin: 0;
+  font-size: 12.5px;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+
+.gp-set-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--gp-text-dim);
+}
+
+.gp-set-line label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.gp-set-line .gp-grow {
+  flex: 1 1 auto;
+}
+
+.gp-switch {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  position: relative;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background 0.16s ease;
+  outline: none;
+}
+
+.gp-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #cfd6e4;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.gp-switch:checked {
+  background: rgba(var(--gp-accent-rgb), 0.7);
+  border-color: rgba(var(--gp-accent-rgb), 0.7);
+}
+
+.gp-switch:checked::after {
+  transform: translateX(16px);
+  background: #fff;
+}
+
+.gp-swatches {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.gp-swatch {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16) inset;
+}
+
+.gp-swatch.is-active {
+  border-color: #fff;
+}
+
+.gp-range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1 1 120px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+}
+
+.gp-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gp-accent);
+  cursor: pointer;
+}
+
+.gp-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gp-accent);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   9. Steam
+   ========================================================================== */
+
+.gp-steam {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  background: linear-gradient(180deg, #0f1a24, #0b1118 55%, #090d13);
+  color: #dbe4ee;
+  font-family: "ApplePixel", system-ui, sans-serif;
+}
+
+/* The library scrolls inside Steam, not with the whole window: the rail and
+   the featured shelf stay where they are while the catalogue moves. */
+html.gp-os .gp-win-body > .gp-steam {
+  overflow: hidden;
+}
+
+html.gp-os .gp-win-body > .gp-steam .gp-steam-main {
+  min-height: 0;
+  overflow: auto;
+}
+
+.gp-steam-side {
+  flex: 0 0 190px;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(8, 14, 20, 0.75);
+}
+
+.gp-steam-side .gp-steam-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #cfe3f2;
+}
+
+.gp-steam-side .gp-steam-brand img {
+  width: 20px;
+  height: 20px;
+}
+
+.gp-steam-nav-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(219, 228, 238, 0.62);
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font: 600 11.5px "ApplePixel", system-ui, sans-serif;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.gp-steam-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+
+.gp-steam-nav-btn.is-active {
+  background: linear-gradient(90deg, rgba(102, 192, 244, 0.22), rgba(102, 192, 244, 0.04));
+  color: #dff1ff;
+  box-shadow: inset 2px 0 0 #66c0f4;
+}
+
+.gp-steam-side .gp-steam-side-note {
+  margin-top: auto;
+  font-size: 10px;
+  line-height: 1.45;
+  color: rgba(219, 228, 238, 0.4);
+  padding: 8px 6px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.gp-steam-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 16px 18px 28px;
+  overflow: auto;
+}
+
+.gp-steam-hero {
+  position: relative;
+  border-radius: 13px;
+  overflow: hidden;
+  min-height: 224px;
+  display: flex;
+  align-items: flex-end;
+  background: #0a1520 center/cover no-repeat;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.gp-steam-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(6, 12, 18, 0.95) 6%, rgba(6, 12, 18, 0.55) 48%, rgba(6, 12, 18, 0.15) 100%),
+    linear-gradient(0deg, rgba(6, 12, 18, 0.9), transparent 60%);
+}
+
+.gp-steam-hero-body {
+  position: relative;
+  z-index: 1;
+  padding: 18px 20px;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gp-steam-hero-body .gp-hero-kicker {
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8fd0f5;
+}
+
+.gp-steam-hero-body h2 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.gp-steam-hero-body p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: rgba(224, 236, 247, 0.82);
+  max-width: 56ch;
+}
+
+.gp-steam-hero-tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.gp-steam-hero-tags span {
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(230, 240, 250, 0.8);
+}
+
+.gp-steam-hero-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.gp-steam-play {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 18px;
+  background: linear-gradient(180deg, #75c945, #4c9a2a);
+  color: #071002;
+  font: 700 12px "ApplePixel", system-ui, sans-serif;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(90, 180, 60, 0.32);
+}
+
+.gp-steam-play:hover {
+  filter: brightness(1.08);
+}
+
+.gp-steam-section {
+  margin-top: 18px;
+}
+
+.gp-steam-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.gp-steam-section-head h3 {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #cfe3f2;
+}
+
+.gp-steam-section-head span {
+  font-size: 10.5px;
+  color: rgba(219, 228, 238, 0.45);
+}
+
+.gp-steam-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(206px, 1fr));
+  gap: 10px;
+}
+
+.gp-steam-card {
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 9px;
+  overflow: hidden;
+  cursor: pointer;
+  color: #dbe4ee;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  font: inherit;
+}
+
+.gp-steam-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(102, 192, 244, 0.45);
+  background: rgba(102, 192, 244, 0.08);
+}
+
+.gp-steam-card .gp-steam-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  background: #0a1520;
+}
+
+.gp-steam-card .gp-steam-card-body {
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gp-steam-card b {
+  font-size: 12px;
+  color: #f1f7fd;
+  line-height: 1.25;
+}
+
+.gp-steam-card span {
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: rgba(219, 228, 238, 0.55);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gp-steam-card .gp-steam-meta {
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(143, 208, 245, 0.75);
+}
+
+.gp-steam-lib {
+  margin-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 14px;
+}
+
+.gp-steam-lib .gp-steam-lib-note {
+  font-size: 10.5px;
+  color: rgba(219, 228, 238, 0.45);
+  margin: 0 0 10px;
+}
+
+/* The site's own games panel inside the Steam window */
+.gp-steam .tab-content {
+  padding: 0 !important;
+  background: transparent;
+}
+
+.gp-steam .g4mes-categories {
+  justify-content: flex-start;
+}
+
+.gp-steam .g4mes-card {
+  border-radius: 8px;
+}
+
+.gp-steam .gp-steam-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gp-steam-recent-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid transparent;
+  color: #dbe4ee;
+  cursor: pointer;
+  font: 500 11.5px "ApplePixel", system-ui, sans-serif;
+  text-align: left;
+}
+
+.gp-steam-recent-row:hover {
+  background: rgba(102, 192, 244, 0.12);
+  border-color: rgba(102, 192, 244, 0.3);
+}
+
+.gp-steam-recent-row img {
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+.gp-steam-recent-row .gp-recent-when {
+  margin-left: auto;
+  font-size: 10px;
+  color: rgba(219, 228, 238, 0.4);
+}
+
+/* ==========================================================================
+   10. Small screens
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  html.gp-os {
+    --gp-taskbar-h: 44px;
+  }
+
+  #gp-desktop {
+    grid-template-rows: repeat(5, min-content);
+    grid-auto-columns: 84px;
+    padding: 18px 14px calc(var(--gp-taskbar-h) + 70px);
+  }
+
+  html.gp-os.gp-rail-on #gp-rail {
+    display: none;
+  }
+
+  .gp-steam-side {
+    flex-basis: 148px;
+  }
+
+  .gp-win-sub {
+    display: none;
+  }
+
+  #gp-taskbar {
+    gap: 4px;
+    padding: 0 6px;
+  }
+
+  .gp-task {
+    max-width: 132px;
+  }
+
+  #gp-tray-clock .gp-tray-date {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  #gp-launcher {
+    padding: 40px 14px 26px;
+  }
+
+  .gp-launcher-head {
+    flex-wrap: wrap;
+  }
+
+  .gp-launcher-head h2 {
+    font-size: 17px;
+  }
+
+  .gp-launcher-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gp-win {
+    border-radius: 12px;
+  }
+
+  .gp-steam {
+    flex-direction: column;
+  }
+
+  .gp-steam-side {
+    flex: 0 0 auto;
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 8px;
+  }
+
+  .gp-steam-side .gp-steam-brand,
+  .gp-steam-side .gp-steam-side-note {
+    display: none;
+  }
+
+  .gp-steam-hero-body h2 {
+    font-size: 20px;
+  }
+
+  .gp-win-body > .tab-content {
+    padding: 14px 14px 20px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.gp-os * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Wallpaper gallery (Settings → Appearance) — every wallpaper from the
+   single-file build, painted straight into #custom-bg.
+   --------------------------------------------------------------------------- */
+.gp-wall-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 10px;
+  margin: 12px 0 4px;
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 2px 4px 2px 2px;
+}
+.gp-wall {
+  position: relative;
+  height: 78px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: #16181d center / cover no-repeat;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.gp-wall:hover { border-color: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }
+.gp-wall.is-active { border-color: var(--accent, #ff6a00); box-shadow: 0 0 0 2px rgba(255, 106, 0, 0.28); }
+.gp-wall.is-none {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0.06) 75%, transparent 75%) 0 0 / 12px 12px,
+    #16181d;
+}
+.gp-wall-name {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 5px;
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: #fff;
+  text-align: left;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   A game inside its window: the fetched HTML, plus its loading note.
+   --------------------------------------------------------------------------- */
+.gp-win-body > .gp-game-hold {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #0b0d11;
+}
+.gp-win-body > .gp-game-hold > .gp-game-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.gp-game-note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
+  pointer-events: none;
+  background: rgba(11, 13, 17, 0.92);
+}

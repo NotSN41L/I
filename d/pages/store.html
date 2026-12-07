@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="grove/">
+<script>
+/* Grove's modules call /api/... on their own origin. jsDelivr has no such
+   server, so those calls go to the Scholar Grove API, which answers any
+   origin. Paths and payloads are untouched. */
+(function () {
+  var API = "https://sky-ndedu.cfd";
+  try {
+    var chosen = new URLSearchParams(location.search).get("api");
+    if (/^https:\/\/[a-z0-9.-]+$/i.test(chosen || "")) API = chosen;
+  } catch (e) {}
+  function fix(url) {
+    if (typeof url !== "string") return url;
+    var abs = url.indexOf(location.origin) === 0 ? url.slice(location.origin.length) : url;
+    return abs.indexOf("/api/") === 0 ? API + abs : url;
+  }
+  var nativeFetch = window.fetch;
+  if (nativeFetch) {
+    window.fetch = function (input, init) {
+      if (typeof input === "string") return nativeFetch.call(this, fix(input), init);
+      if (input && input.url && fix(input.url) !== input.url) return nativeFetch.call(this, fix(input.url), init);
+      return nativeFetch.call(this, input, init);
+    };
+  }
+  var open = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    var args = Array.prototype.slice.call(arguments);
+    args[1] = fix(url);
+    return open.apply(this, args);
+  };
+  function rewrite(value) {
+    if (typeof value !== "string" || value.indexOf("/api/") === -1) return value;
+    return value.split(API + "/api/").join("/api/").split("/api/").join(API + "/api/");
+  }
+  ["HTMLMediaElement", "HTMLSourceElement", "HTMLImageElement", "HTMLIFrameElement"].forEach(function (name) {
+    var ctor = window[name];
+    if (!ctor || !ctor.prototype) return;
+    var desc = Object.getOwnPropertyDescriptor(ctor.prototype, "src");
+    if (!desc || !desc.set) return;
+    Object.defineProperty(ctor.prototype, "src", {
+      configurable: true, enumerable: desc.enumerable, get: desc.get,
+      set: function (value) { desc.set.call(this, fix(value)); }
+    });
+  });
+  var setAttribute = Element.prototype.setAttribute;
+  Element.prototype.setAttribute = function (name, value) {
+    return setAttribute.call(this, name, rewrite(value));
+  };
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store</title>
+<script>
+(function () {
+  var base = document.baseURI.replace(/\/$/, "");
+  window.__SERUM_ASSETBASE = base;
+  var CSS = ["core/skeleton.css","assets/remixicon/remixicon.css","m-store.2c4cfaf823.css"];
+  var JS = ["m-store.98461993a9.js"];
+  CSS.forEach(function (p) {
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = base + "/" + p;
+    document.head.appendChild(link);
+  });
+  function run() {
+    JS.forEach(function (p) {
+      var el = document.createElement("script");
+      el.src = base + "/" + p;
+      el.async = false;
+      document.head.appendChild(el);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run, { once: true });
+  else run();
+})();
+</script>
+</head>
+<body>
+<div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><h1>Scholar Grove — Practice and Lessons for Every Student</h1><p>Scholar Grove is a free study library for students, teachers, and lifelong learners, with structured lessons and practice across every core subject.</p><h2>Subjects</h2><p>Mathematics, algebra, geometry, calculus, statistics, biology, chemistry, physics, English, reading comprehension, writing, grammar, literature, social studies, history, geography, Spanish, and computer science.</p><h2>Grade Levels</h2><p>Leveled lessons for elementary (K-5), middle school (6-8), high school (9-12), and college, each with reading passages, comprehension questions, and guided practice.</p><h2>Test Prep</h2><p>Dedicated practice for the SAT, ACT, AP exams, state assessments, TOEFL, and IELTS, with rubric-scored sample responses.</p><h2>Study Tools</h2><p>Interactive quizzes, flashcards, a focus timer, vocabulary builders, printable worksheets, and progress tracking for self-paced learning.</p></div>
+<div class="app">
+    <nav class="rail">
+        
+        <div class="nav-item on" data-view="home"><i class="ri-home-5-line"></i>Home</div>
+        <div class="nav-item" data-view="pers"><i class="ri-shining-2-line"></i>Personalization</div>
+        <div class="nav-item" data-view="wid"><i class="ri-layout-masonry-line"></i>Widgets</div>
+        <div class="nav-item" data-view="library"><i class="ri-download-2-line"></i>Library</div>
+        <div class="rail-sp"></div>
+        <div class="nav-item" data-view="settings"><i class="ri-settings-3-line"></i>Settings</div>
+    </nav>
+
+    <main class="main">
+        <div class="topbar">
+            <div class="search"><i class="ri-search-line"></i><input id="q" placeholder="Search apps, add-ons and more"></div>
+        </div>
+        <div class="content">
+            <div id="homeView">
+            <div class="spot-hero">
+                <div class="spot-copy">
+                    <div class="ey">ADD-ONS</div>
+                    <h1>Make it yours</h1>
+                    <p>Widgets, themes and desktop tweaks that plug straight into the app — and only load once you install them.</p>
+                    <span class="soon-note"><i class="ri-sparkling-line"></i> New add-ons dropping soon</span>
+                </div>
+                <div class="spot-tiles" id="spotTiles"></div>
+            </div>
+
+            <div class="rows">
+                <div class="panel">
+                    <div class="panel-head"><h2>Personalization <i class="ri-arrow-right-s-line"></i></h2></div>
+                    <div class="list" id="listPers"></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head"><h2>Widgets <i class="ri-arrow-right-s-line"></i></h2></div>
+                    <div class="list" id="listWid"></div>
+                </div>
+            </div>
+
+            <div class="gtitle">More to explore</div>
+            <div class="grid" id="grid"></div>
+            </div>
+            <div id="pageView" hidden></div>
+        </div>
+    </main>
+</div>
+
+<div class="detail" id="detail">
+    <div class="sheet">
+        <button class="d-x" id="detailX">&times;</button>
+        <div class="d-hero">
+            <div class="d-hero-in">
+                <div class="d-ic" id="dIc"><i class="ri-apps-2-line"></i></div>
+                <div class="d-meta">
+                    <h1 id="dTitle">Add-on</h1>
+                    <div class="by">Labs</div>
+                    <div class="rt"><span id="dRate">4.5 ★</span><span>·</span><span id="dRatings">— ratings</span><span>·</span><span id="dCat">Add-on</span></div>
+                    <div class="d-actions" id="dActions"></div>
+                </div>
+            </div>
+            <p class="d-desc-short" id="dShort"></p>
+        </div>
+        <div class="d-body">
+            <div class="d-panel"><h2>About</h2><div class="d-desc" id="dDesc"></div></div>
+        </div>
+    </div>
+</div>
+
+
+
+</body>
+</html>

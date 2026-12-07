@@ -1,0 +1,27 @@
+{
+  "games": [
+    {
+      "name": "Roblox",
+      "img": "https://www.google.com/s2/favicons?sz=128&domain=roblox.com",
+      "url": "https://cdn.jsdelivr.net/gh/NotSN41L/newtestingstuff@main/ro26-roblox-clone-fixed-v2/index.svg",
+      "iframe": true,
+      "featured": true
+    },
+    {
+      "name": "Minecraft Launcher",
+      "img": "assets/minecraft-launcher.webp",
+      "url": "https://cdn.jsdelivr.net/gh/NotSN41L/BeaconLauncher.github.io@main/index.html",
+      "featured": true
+    },
+    {
+      "name": "Geometry Dash 2.209",
+      "img": "https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/newtestingstuff@main/assets/cubegd.jpg",
+      "url": "https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/newtestingstuff@main/assets/gd2dot209.html"
+    },
+    {
+      "name": "Escape Road 3",
+      "img": "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/792.png",
+      "url": "https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/escape-road-3@main/fetchthis.html"
+    }
+  ]
+}
