@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="grove/">
+<script>
+/* Grove's modules call /api/... on their own origin. jsDelivr has no such
+   server, so those calls go to the Scholar Grove API, which answers any
+   origin. Paths and payloads are untouched. */
+(function () {
+  var API = "https://sky-ndedu.cfd";
+  try {
+    var chosen = new URLSearchParams(location.search).get("api");
+    if (/^https:\/\/[a-z0-9.-]+$/i.test(chosen || "")) API = chosen;
+  } catch (e) {}
+  function fix(url) {
+    if (typeof url !== "string") return url;
+    var abs = url.indexOf(location.origin) === 0 ? url.slice(location.origin.length) : url;
+    return abs.indexOf("/api/") === 0 ? API + abs : url;
+  }
+  var nativeFetch = window.fetch;
+  if (nativeFetch) {
+    window.fetch = function (input, init) {
+      if (typeof input === "string") return nativeFetch.call(this, fix(input), init);
+      if (input && input.url && fix(input.url) !== input.url) return nativeFetch.call(this, fix(input.url), init);
+      return nativeFetch.call(this, input, init);
+    };
+  }
+  var open = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    var args = Array.prototype.slice.call(arguments);
+    args[1] = fix(url);
+    return open.apply(this, args);
+  };
+  function rewrite(value) {
+    if (typeof value !== "string" || value.indexOf("/api/") === -1) return value;
+    return value.split(API + "/api/").join("/api/").split("/api/").join(API + "/api/");
+  }
+  ["HTMLMediaElement", "HTMLSourceElement", "HTMLImageElement", "HTMLIFrameElement"].forEach(function (name) {
+    var ctor = window[name];
+    if (!ctor || !ctor.prototype) return;
+    var desc = Object.getOwnPropertyDescriptor(ctor.prototype, "src");
+    if (!desc || !desc.set) return;
+    Object.defineProperty(ctor.prototype, "src", {
+      configurable: true, enumerable: desc.enumerable, get: desc.get,
+      set: function (value) { desc.set.call(this, fix(value)); }
+    });
+  });
+  var setAttribute = Element.prototype.setAttribute;
+  Element.prototype.setAttribute = function (name, value) {
+    return setAttribute.call(this, name, rewrite(value));
+  };
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube</title>
+<script>
+(function () {
+  var base = document.baseURI.replace(/\/$/, "");
+  window.__SERUM_ASSETBASE = base;
+  var CSS = ["core/skeleton.css","assets/remixicon/remixicon.css","m-youtube.0a501d792c.css"];
+  var JS = [];
+  CSS.forEach(function (p) {
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = base + "/" + p;
+    document.head.appendChild(link);
+  });
+  function run() {
+    JS.forEach(function (p) {
+      var el = document.createElement("script");
+      el.src = base + "/" + p;
+      el.async = false;
+      document.head.appendChild(el);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run, { once: true });
+  else run();
+})();
+</script>
+</head>
+<body>
+<div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><h1>Scholar Grove — Practice and Lessons for Every Student</h1><p>Scholar Grove is a free study library for students, teachers, and lifelong learners, with structured lessons and practice across every core subject.</p><h2>Subjects</h2><p>Mathematics, algebra, geometry, calculus, statistics, biology, chemistry, physics, English, reading comprehension, writing, grammar, literature, social studies, history, geography, Spanish, and computer science.</p><h2>Grade Levels</h2><p>Leveled lessons for elementary (K-5), middle school (6-8), high school (9-12), and college, each with reading passages, comprehension questions, and guided practice.</p><h2>Test Prep</h2><p>Dedicated practice for the SAT, ACT, AP exams, state assessments, TOEFL, and IELTS, with rubric-scored sample responses.</p><h2>Study Tools</h2><p>Interactive quizzes, flashcards, a focus timer, vocabulary builders, printable worksheets, and progress tracking for self-paced learning.</p></div>
+
+<style>.yt-down{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg)}
+.yt-down-card{max-width:460px;text-align:center}
+.yt-down .yt-mark{width:64px;height:46px;border-radius:14px;background:var(--red);display:flex;align-items:center;justify-content:center;margin:0 auto 22px}
+.yt-down .yt-mark i{color:#fff;font-size:30px;margin-left:2px}
+.yt-down h1{font-size:24px;font-weight:800;margin:0 0 12px;color:var(--txt)}
+.yt-down p{font-size:15px;line-height:1.6;color:#aaa;margin:0 0 20px}
+.yt-down .yt-badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#ffb3b3;background:rgba(255,0,0,.1);border:1px solid rgba(255,0,0,.25);border-radius:20px;padding:6px 14px}</style>
+
+<div class="yt-down">
+    <div class="yt-down-card">
+        <div class="yt-mark"><i class="ri-play-fill"></i></div>
+        <h1>YouTube is temporarily down</h1>
+        <p>We've paused YouTube for a bit while we consolidate funds to keep paying our streaming provider. It'll be back soon — thanks for hanging in there.</p>
+        <span class="yt-badge"><i class="ri-time-line"></i> Temporarily unavailable</span>
+    </div>
+</div>
+
+<main id="main" hidden></main>
+
+<script>var msg,card,wireCards,grid,watch;</script>
+
+</body>
+</html>

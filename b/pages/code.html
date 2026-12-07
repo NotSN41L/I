@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="grove/">
+<script>
+/* Grove's modules call /api/... on their own origin. jsDelivr has no such
+   server, so those calls go to the Scholar Grove API, which answers any
+   origin. Paths and payloads are untouched. */
+(function () {
+  var API = "https://sky-ndedu.cfd";
+  try {
+    var chosen = new URLSearchParams(location.search).get("api");
+    if (/^https:\/\/[a-z0-9.-]+$/i.test(chosen || "")) API = chosen;
+  } catch (e) {}
+  function fix(url) {
+    if (typeof url !== "string") return url;
+    var abs = url.indexOf(location.origin) === 0 ? url.slice(location.origin.length) : url;
+    return abs.indexOf("/api/") === 0 ? API + abs : url;
+  }
+  var nativeFetch = window.fetch;
+  if (nativeFetch) {
+    window.fetch = function (input, init) {
+      if (typeof input === "string") return nativeFetch.call(this, fix(input), init);
+      if (input && input.url && fix(input.url) !== input.url) return nativeFetch.call(this, fix(input.url), init);
+      return nativeFetch.call(this, input, init);
+    };
+  }
+  var open = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    var args = Array.prototype.slice.call(arguments);
+    args[1] = fix(url);
+    return open.apply(this, args);
+  };
+  function rewrite(value) {
+    if (typeof value !== "string" || value.indexOf("/api/") === -1) return value;
+    return value.split(API + "/api/").join("/api/").split("/api/").join(API + "/api/");
+  }
+  ["HTMLMediaElement", "HTMLSourceElement", "HTMLImageElement", "HTMLIFrameElement"].forEach(function (name) {
+    var ctor = window[name];
+    if (!ctor || !ctor.prototype) return;
+    var desc = Object.getOwnPropertyDescriptor(ctor.prototype, "src");
+    if (!desc || !desc.set) return;
+    Object.defineProperty(ctor.prototype, "src", {
+      configurable: true, enumerable: desc.enumerable, get: desc.get,
+      set: function (value) { desc.set.call(this, fix(value)); }
+    });
+  });
+  var setAttribute = Element.prototype.setAttribute;
+  Element.prototype.setAttribute = function (name, value) {
+    return setAttribute.call(this, name, rewrite(value));
+  };
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code</title>
+<script>
+(function () {
+  var base = document.baseURI.replace(/\/$/, "");
+  window.__SERUM_ASSETBASE = base;
+  var CSS = ["core/skeleton.css","assets/remixicon/remixicon.css","code-vendor/codemirror.min.css","code-vendor/theme/material-darker.min.css","m-code.ae93d226e0.css"];
+  var JS = ["core/fs.js","code-vendor/codemirror.min.js","code-vendor/mode/xml.min.js","code-vendor/mode/javascript.min.js","code-vendor/mode/css.min.js","code-vendor/mode/htmlmixed.min.js","code-vendor/mode/python.min.js","code-vendor/mode/clike.min.js","code-vendor/mode/markdown.min.js","code-vendor/mode/shell.min.js","code-vendor/mode/yaml.min.js","code-vendor/addon/closebrackets.min.js","code-vendor/addon/matchbrackets.min.js","code-vendor/addon/active-line.min.js","code-vendor/addon/comment.min.js","m-code.4efb600dee.js"];
+  CSS.forEach(function (p) {
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = base + "/" + p;
+    document.head.appendChild(link);
+  });
+  function run() {
+    JS.forEach(function (p) {
+      var el = document.createElement("script");
+      el.src = base + "/" + p;
+      el.async = false;
+      document.head.appendChild(el);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run, { once: true });
+  else run();
+})();
+</script>
+</head>
+<body>
+<div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><h1>Scholar Grove — Practice and Lessons for Every Student</h1><p>Scholar Grove is a free study library for students, teachers, and lifelong learners, with structured lessons and practice across every core subject.</p><h2>Subjects</h2><p>Mathematics, algebra, geometry, calculus, statistics, biology, chemistry, physics, English, reading comprehension, writing, grammar, literature, social studies, history, geography, Spanish, and computer science.</p><h2>Grade Levels</h2><p>Leveled lessons for elementary (K-5), middle school (6-8), high school (9-12), and college, each with reading passages, comprehension questions, and guided practice.</p><h2>Test Prep</h2><p>Dedicated practice for the SAT, ACT, AP exams, state assessments, TOEFL, and IELTS, with rubric-scored sample responses.</p><h2>Study Tools</h2><p>Interactive quizzes, flashcards, a focus timer, vocabulary builders, printable worksheets, and progress tracking for self-paced learning.</p></div>
+<div class="app">
+    <div class="side">
+        <div class="side-hd">
+            <span class="ttl">Explorer</span>
+            <button id="newfile" title="New file"><i class="ri-file-add-line"></i></button>
+            <button id="refresh" title="Refresh"><i class="ri-refresh-line"></i></button>
+        </div>
+        <div class="tree" id="tree"></div>
+    </div>
+    <div class="main">
+        <div class="bar">
+            <div class="fname" id="fname"><span class="dot"></span><span class="txt">No file open</span></div>
+            <span class="grow"></span>
+            <span class="lang" id="lang">—</span>
+            <button class="act" id="save"><i class="ri-save-3-line"></i>Save</button>
+            <button class="act run" id="run"><i class="ri-play-fill"></i>Run</button>
+        </div>
+        <div class="edwrap">
+            <textarea id="editor"></textarea>
+            <div class="welcome" id="welcome"><i class="ri-code-s-slash-line"></i><div>Open a file from the explorer</div></div>
+        </div>
+        <div class="output" id="output">
+            <div class="out-head">
+                <button class="tab on" id="tab-console" data-tab="console">Console</button>
+                <button class="tab" id="tab-preview" data-tab="preview">Preview</button>
+                <span class="grow"></span>
+                <button class="ob" id="out-clear"><i class="ri-delete-bin-line"></i>Clear</button>
+                <button class="ob" id="out-close"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="out-body">
+                <div class="console on" id="console"></div>
+                <iframe class="preview" id="preview" sandbox="allow-scripts allow-forms allow-popups allow-modals"></iframe>
+            </div>
+        </div>
+        <div id="runner-host" style="display:none"></div>
+        <div class="statusbar">
+            <span id="path">—</span>
+            <span class="grow"></span>
+            <span id="pos">Ln 1, Col 1</span>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

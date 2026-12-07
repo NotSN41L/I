@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "about": "Every entry here is a real HTML document in this folder. js/desktop.js reads this file after apps.json and, for each id, replaces that app so its window shows the page instead of a built-in module. Add an app by dropping a .html file here and one entry below; nothing in app.html has to change.",
+  "layout": {
+    "desktop": [
+      "netflix",
+      "crunchyroll",
+      "youtube",
+      "music",
+      "ai",
+      "code",
+      "terminal",
+      "store",
+      "mirrors",
+      "lib",
+      "notes",
+      "notepad",
+      "calculator",
+      "drawing",
+      "soundboard"
+    ]
+  },
+  "apps": [
+    {
+      "id": "firefox",
+      "title": "Firefox",
+      "subtitle": "Browser",
+      "page": "pages/firefox.html",
+      "accent": "#ff7139",
+      "window": {
+        "width": 1160,
+        "height": 760
+      }
+    },
+    {
+      "id": "netflix",
+      "title": "Netflix",
+      "subtitle": "Films and series",
+      "page": "pages/grove/modules/movies/index.html",
+      "accent": "#e50914",
+      "window": {
+        "width": 1220,
+        "height": 800
+      }
+    },
+    {
+      "id": "crunchyroll",
+      "title": "Crunchyroll",
+      "subtitle": "Anime",
+      "page": "pages/grove/modules/anime/index.html",
+      "accent": "#f47521",
+      "window": {
+        "width": 1220,
+        "height": 800
+      }
+    },
+    {
+      "id": "youtube",
+      "title": "YouTube",
+      "subtitle": "Videos",
+      "page": "pages/youtube.html",
+      "accent": "#ff0033",
+      "window": {
+        "width": 1100,
+        "height": 760
+      }
+    },
+    {
+      "id": "music",
+      "title": "Music",
+      "subtitle": "Player",
+      "page": "pages/grove/modules/music/index.html",
+      "accent": "#1ed760",
+      "window": {
+        "width": 1120,
+        "height": 760
+      }
+    },
+    {
+      "id": "spotify",
+      "title": "Spotify",
+      "subtitle": "Music",
+      "page": "pages/grove/modules/music/index.html",
+      "accent": "#1db954",
+      "window": {
+        "width": 1180,
+        "height": 780
+      }
+    },
+    {
+      "id": "ai",
+      "title": "AI",
+      "subtitle": "Duck.ai",
+      "page": "pages/frame.html?url=https%3A%2F%2Fduck.ai%2F",
+      "accent": "#D97757",
+      "window": {
+        "width": 1000,
+        "height": 760
+      },
+      "icon": {
+        "type": "paths",
+        "viewBox": "0 0 24 24",
+        "paths": [
+          {
+            "d": "M20.998 10.949H24v3.102h-3v3.028h-1.487V20H18v-2.921h-1.487V20H15v-2.921H9V20H7.488v-2.921H6V20H4.487v-2.921H3V14.05H0V10.95h3V5h17.998v5.949zM6 10.949h1.488V8.102H6v2.847zm10.51 0H18V8.102h-1.49v2.847z",
+            "fill": "#D97757"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code",
+      "title": "Code",
+      "subtitle": "Editor",
+      "page": "pages/code.html",
+      "accent": "#7dd3fc",
+      "window": {
+        "width": 1180,
+        "height": 780
+      }
+    },
+    {
+      "id": "terminal",
+      "title": "Terminal",
+      "subtitle": "Shell",
+      "page": "pages/terminal.html",
+      "accent": "#8ef0a8",
+      "window": {
+        "width": 940,
+        "height": 620
+      }
+    },
+    {
+      "id": "store",
+      "title": "Store",
+      "subtitle": "Apps",
+      "page": "pages/store.html",
+      "accent": "#a78bfa",
+      "window": {
+        "width": 1120,
+        "height": 760
+      }
+    },
+    {
+      "id": "mirrors",
+      "title": "Mirrors",
+      "subtitle": "Sites",
+      "page": "pages/mirrors.html",
+      "accent": "#38bdf8",
+      "window": {
+        "width": 1120,
+        "height": 740
+      }
+    },
+    {
+      "id": "lib",
+      "title": "Library",
+      "subtitle": "Books",
+      "page": "pages/lib.html",
+      "accent": "#f59e0b",
+      "window": {
+        "width": 1120,
+        "height": 760
+      },
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M4 5h4v14H4zM10 5h4v14h-4zM16 5l4 1-3 13-4-1z"
+      }
+    },
+    {
+      "id": "notes",
+      "title": "Notes",
+      "subtitle": "Notebook",
+      "page": "pages/notes.html",
+      "accent": "#8b7cff",
+      "window": {
+        "width": 1080,
+        "height": 740
+      },
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"
+      }
+    },
+    {
+      "id": "notepad",
+      "title": "Notepad",
+      "subtitle": "Editor",
+      "page": "pages/notepad.html",
+      "accent": "#90E59A",
+      "window": {
+        "width": 980,
+        "height": 700
+      },
+      "icon": {
+        "type": "paths",
+        "viewBox": "0 0 24 24",
+        "paths": [
+          {
+            "d": "M14.443 2.285c-.305.005-.6.06-.853.248-.256.168-.546.32-.723.578a6.273 6.273 0 00-.71 2.463c-1.009-.413-2.08-.716-3.177-.676a8.602 8.602 0 00-1.93.604c-1.26.657-2.058 1.943-2.53 3.246a6.84 6.84 0 00-.604 1.805c-.107.568-.322 1.115-.357 1.695-.002.394.029.788.023 1.182-.422.263-.926.245-1.398.328-.34-.008-.67-.18-1.014-.07-.36.172-.75.269-1.111.437-.087.51-.166 1.225.457 1.424 1.064-.002 2.132.002 3.195.021.192.98.38 1.99.898 2.86.613.987 1.213 2.025 2.147 2.75.888.593 2.02.617 3.039.441.387-.043.656-.35 1.004-.492.212-.126.527-.156.607-.428.698-1.13.163-2.531-.47-3.56-.403-.707-1.275-.853-2.018-.82-.436.065-.712.44-1.063.667-.388.235-.761.735-.468 1.186.251.473.561 1.107 1.193 1.074.399-.046.932-.136 1.106-.553.077-.505-.519-.748-.92-.838.019.247.045.494.07.743-.207-.143-.415-.28-.625-.418.128-.667.87-.65 1.38-.854.52.81 1.068 1.852.645 2.815-.489.612-1.37.535-2.054.375-.894-.137-1.487-.933-1.881-1.682-.594-1.035-1.323-2.145-1.196-3.387.417-.021.834-.02 1.25.004.398.094.752.438 1.182.27.922-.252 1.881-.1 2.822-.11.74-.052 1.484-.062 2.225-.031.268.073.411.4.72.38.358.12.558-.246.827-.4a17.954 17.954 0 011.79.002c.283.494.706 1.022 1.31 1.092.734.027 1.356-.493 1.753-1.064.52.117 1.082.282 1.586.021 1.095-.464 2.3-.464 3.43-.785v-.322c-.907-.61-2.027-.441-3.043-.695-.775-.133-1.562-.012-2.34-.022-.345-.236-.683-.509-1.119-.537-.134.059-.27.113-.404.168.356.04.728.12.994.38-.336-.02-.684-.004-1.002-.126-.428.157-.835.4-.902.894-.182-.255.083-.493.189-.72-.24-.507-.826-.768-.994-1.315a.289.289 0 01.48-.008c.234.345.426.715.573 1.104.217.013.435.027.654.045v-.25c-.109.045-.216.09-.322.142-.189-.412-.351-.837-.485-1.271.258.062.506.155.766.207 1.176-.184 2.439-.412 3.36-1.232.194-.2.542-.37.484-.698-.057-.474-.402-.841-.573-1.277.267-.101.535-.2.793-.32.918-.899 1.377-2.185 1.477-3.448-.092-.673-.282-1.413-.803-1.886-.95-.48-2.07-.324-3.035.025-.437.174-.76.527-1.123.813-.296-.066-.477-.41-.672-.633-.375-.64-.89-1.235-1.596-1.51-.293-.011-.608-.055-.914-.05z",
+            "fill": "#90E59A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "calculator",
+      "title": "Calculator",
+      "subtitle": "Quick maths",
+      "page": "pages/calculator.html",
+      "accent": "#34d399",
+      "window": {
+        "width": 760,
+        "height": 640
+      },
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M6.5 2.5L17.5 2.5L19 4L19 20L17.5 21.5L6.5 21.5L5 20L5 4L6.5 2.5Z M9.05 5.5L14.95 5.5L16 6.55L16 7.95L14.95 9L9.05 9L8 7.95L8 6.55L9.05 5.5Z M8 13.5L9 13.5 M11.5 13.5L12.5 13.5 M15 13.5L16 13.5 M8 17.5L9 17.5 M11.5 17.5L12.5 17.5 M15 17.5L16 17.5"
+      }
+    },
+    {
+      "id": "drawing",
+      "title": "Drawing",
+      "subtitle": "Paint",
+      "page": "pages/drawing.html",
+      "accent": "#38bdf8",
+      "window": {
+        "width": 1120,
+        "height": 780
+      }
+    },
+    {
+      "id": "soundboard",
+      "title": "Soundboard",
+      "subtitle": "Instants",
+      "page": "pages/frame.html?url=https%3A%2F%2Fwww.myinstants.com%2Fen%2Findex%2Fus%2F",
+      "accent": "#f9a8d4",
+      "window": {
+        "width": 1100,
+        "height": 760
+      }
+    }
+  ]
+}

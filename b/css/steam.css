@@ -1,0 +1,521 @@
+/* ---------------------------------------------------------------------------
+   Steam library (js/steam.js)
+
+   Dark client chrome, portrait capsules, genre chips and a store-page style
+   detail pane. Everything is scoped under .gs so the rest of the desktop is
+   untouched.
+   ------------------------------------------------------------------------ */
+
+/* Home screen row: the peak rotation fades between sets, and a game with no
+   cover gets a coloured tile with its initials instead of a broken image. */
+#home-g4mes-row {
+  transition: opacity 0.18s ease;
+}
+
+#home-g4mes-row.gp-peak-swap {
+  opacity: 0.15;
+}
+
+#home-g4mes-row .g4mes-btn.gp-peak-fallback {
+  display: flex;
+  min-height: 150px;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 30% 20%, hsla(var(--gp-peak-hue, 210), 78%, 58%, 0.9), transparent 62%),
+    linear-gradient(160deg, hsl(var(--gp-peak-hue, 210), 42%, 32%), #101a24 80%);
+}
+
+#home-g4mes-row .gp-peak-initials {
+  position: relative;
+  z-index: 1;
+  font: 700 22px "ApplePixel", system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Inside the Steam window the hero is a banner, not a page section. */
+.gp-steam #gp-steam-hero {
+  min-height: 150px;
+}
+
+/* Keep the hero from eating the window: two lines of blurb is enough above
+   the library grid. */
+.gp-steam #gp-steam-hero-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gp-steam #gp-steam-hero .gp-steam-hero-body {
+  padding: 14px 16px;
+}
+
+.gp-steam #gp-steam-hero h2 {
+  font-size: 20px;
+}
+
+.gs-root {
+  --gs-bg: #16202d;
+  --gs-panel: #1b2838;
+  --gs-line: rgba(255, 255, 255, 0.08);
+  --gs-text: #c6d4df;
+  --gs-dim: #8ba0b2;
+  --gs-accent: #66c0f4;
+  position: relative;
+  min-height: 260px;
+}
+
+.gs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--gs-text);
+  font-size: 12px;
+}
+
+/* toolbar ----------------------------------------------------------------- */
+
+.gs-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gs-search {
+  flex: 1 1 200px;
+  min-width: 150px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  background: #316282;
+  color: #fff;
+  font: 500 12px "ApplePixel", system-ui, sans-serif;
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.gs-search::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.gs-search:focus {
+  background: #3a7497;
+  border-color: rgba(102, 192, 244, 0.6);
+}
+
+.gs-sort {
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  background: #2a3f55;
+  color: var(--gs-text);
+  font: 500 11.5px "ApplePixel", system-ui, sans-serif;
+  outline: none;
+  cursor: pointer;
+}
+
+/* chips ------------------------------------------------------------------- */
+
+.gs-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.gs-chips::-webkit-scrollbar {
+  height: 5px;
+}
+
+.gs-chips::-webkit-scrollbar-thumb {
+  background: rgba(102, 192, 244, 0.3);
+  border-radius: 3px;
+}
+
+.gs-chip {
+  appearance: none;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--gs-dim);
+  border-radius: 3px;
+  padding: 5px 10px;
+  font: 600 10.5px "ApplePixel", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.gs-chip:hover {
+  background: rgba(102, 192, 244, 0.16);
+  color: #e6f4ff;
+}
+
+.gs-chip.is-active {
+  background: linear-gradient(90deg, rgba(102, 192, 244, 0.42), rgba(102, 192, 244, 0.18));
+  color: #f2faff;
+  border-color: rgba(102, 192, 244, 0.55);
+}
+
+.gs-chip-tag {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  background: transparent;
+}
+
+.gs-chip-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: var(--gs-line);
+}
+
+.gs-count {
+  color: var(--gs-dim);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+/* grid -------------------------------------------------------------------- */
+
+.gs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 14px 12px;
+}
+
+.gs-card {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 6px;
+  color: var(--gs-text);
+  font: inherit;
+}
+
+.gs-cover {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #0e1721;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.gs-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gs-cover.is-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 22px "ApplePixel", system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.82);
+  background:
+    radial-gradient(circle at 30% 20%, hsla(var(--gs-hue, 210), 78%, 58%, 0.85), transparent 62%),
+    linear-gradient(160deg, hsl(var(--gs-hue, 210), 42%, 30%), #101a24 78%);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.gs-card:hover .gs-cover,
+.gs-card:focus-visible .gs-cover {
+  transform: translateY(-3px);
+  border-color: rgba(102, 192, 244, 0.6);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(102, 192, 244, 0.35);
+}
+
+.gs-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gs-card-info b {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #e8f1f8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gs-card-info span {
+  font-size: 10px;
+  color: var(--gs-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gs-grid-tight {
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+}
+
+/* more -------------------------------------------------------------------- */
+
+.gs-more {
+  display: none;
+  padding: 6px 0 10px;
+  text-align: center;
+}
+
+.gs-more-btn {
+  appearance: none;
+  border: 1px solid rgba(102, 192, 244, 0.35);
+  background: rgba(102, 192, 244, 0.12);
+  color: #d9efff;
+  border-radius: 4px;
+  padding: 9px 22px;
+  font: 600 11.5px "ApplePixel", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.gs-more-btn:hover {
+  background: rgba(102, 192, 244, 0.22);
+}
+
+/* detail ------------------------------------------------------------------ */
+
+.gs-detail {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: auto;
+  background: #16202d;
+  animation: gs-in 0.14s ease-out;
+}
+
+@keyframes gs-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.gs-detail-head {
+  position: relative;
+  min-height: 210px;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px 20px 18px;
+  background-color: #0d1620;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.gs-detail-head::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(11, 18, 26, 0.94) 8%, rgba(11, 18, 26, 0.6) 52%, rgba(11, 18, 26, 0.2) 100%),
+    linear-gradient(0deg, rgba(22, 32, 45, 1) 2%, rgba(22, 32, 45, 0.1) 55%);
+}
+
+.gs-back {
+  appearance: none;
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 16, 23, 0.6);
+  color: #dceaf6;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font: 600 10.5px "ApplePixel", system-ui, sans-serif;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.gs-back:hover {
+  background: rgba(102, 192, 244, 0.2);
+  border-color: rgba(102, 192, 244, 0.5);
+}
+
+.gs-detail-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 760px;
+  padding: 4px 20px 26px;
+}
+
+.gs-detail-kicker {
+  font: 700 10px "ApplePixel", system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gs-accent);
+}
+
+.gs-detail-title {
+  margin: 0;
+  font: 700 26px/1.1 "ApplePixel", system-ui, sans-serif;
+  color: #f2f8ff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.gs-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gs-tag {
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3px 8px;
+  font-size: 10px;
+  color: #b9cddc;
+}
+
+.gs-tag-genre {
+  background: rgba(102, 192, 244, 0.16);
+  border-color: rgba(102, 192, 244, 0.4);
+  color: #d5efff;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.gs-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 4px 0 2px;
+}
+
+.gs-play {
+  appearance: none;
+  border: 0;
+  border-radius: 3px;
+  padding: 10px 30px;
+  font: 700 12.5px "ApplePixel", system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  color: #eaf6ea;
+  cursor: pointer;
+  background: linear-gradient(180deg, #75b022, #588a1b);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.gs-play:hover {
+  background: linear-gradient(180deg, #8ac928, #66a01f);
+}
+
+.gs-ghost {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cfe2f0;
+  border-radius: 3px;
+  padding: 9px 14px;
+  font: 600 11px "ApplePixel", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.gs-ghost:hover {
+  background: rgba(102, 192, 244, 0.18);
+  border-color: rgba(102, 192, 244, 0.45);
+}
+
+.gs-ghost:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.gs-detail-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #aec3d4;
+  max-width: 68ch;
+}
+
+.gs-detail-source {
+  margin: 0;
+  font-size: 10px;
+  color: rgba(174, 195, 212, 0.55);
+  letter-spacing: 0.03em;
+}
+
+.gs-detail-more {
+  padding: 4px 20px 30px;
+  border-top: 1px solid var(--gs-line);
+}
+
+.gs-detail-more h3 {
+  margin: 16px 0 10px;
+  font: 700 11px "ApplePixel", system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gs-dim);
+}
+
+/* the detail pane covers the whole Steam window */
+html.gp-os .gp-win-body > .gp-steam {
+  position: relative;
+}
+
+html.gp-os .gp-win-body > .gp-steam .gp-steam-main {
+  position: relative;
+}
+
+html.gp-os .gp-win-body > .gp-steam .gp-steam-lib .gs-root {
+  padding-bottom: 6px;
+}
+
+/* The Steam window can be dragged narrow; keep the rail and toolbar usable. */
+.gp-steam .gp-steam-side {
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .gs-grid {
+    grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+    gap: 10px 8px;
+  }
+
+  .gs-detail-title {
+    font-size: 20px;
+  }
+
+  .gs-detail-head {
+    min-height: 160px;
+  }
+}

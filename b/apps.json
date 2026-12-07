@@ -1,0 +1,1422 @@
+{
+  "schema": 1,
+  "product": "Game Paradise",
+  "edition": "Desktop",
+  "version": "3.11.2",
+  "updated": "2026-12-07",
+  "intro": {
+    "enabled": true,
+    "duration": 2400,
+    "title": "Game Paradise",
+    "subtitle": "Desktop"
+  },
+  "about": "Game Paradise Desktop turns the v2 interface into an operating-system style workspace: every panel is a real window with a title bar, one auto-hiding bar holds every pinned app and every running window, a single button on the right edge rotates through the streaming apps, and the desktop itself is yours to arrange. Nothing here replaces the existing engine, proxy, chat or game viewer - the desktop is a window manager layered over the same panels, so every feature keeps working the way it did.",
+  "readme": [
+    "All user interface markup lives in app.html. This file is data only: it describes which apps exist, how they are labelled, what each one does, and where it appears.",
+    "js/desktop.js owns the shell: window management, the single bar, pins, the rotating right button, the launcher, the Steam library and the desktop shortcuts.",
+    "js/gp-apps.js owns the apps that live inside a window (Netflix, Crunchyroll, YouTube, Music, AI, Code, Terminal, Store, Mirrors, Library, Task Manager). Each one is a function that builds its own UI.",
+    "css/desktop.css styles the shell; css/gp-apps.css styles the apps. Restyle either file to change the look; nothing in the window manager depends on specific colours.",
+    "Apps with \"tab\" reuse an existing panel from app.html by element id. Apps with \"utility\" are built from the markup in #gp-utility-<name>. Apps with \"module\" are built by js/gp-apps.js. Apps with \"action\" call an existing function instead of opening a window."
+  ],
+  "defaults": {
+    "window": {
+      "width": 980,
+      "height": 660,
+      "minWidth": 420,
+      "minHeight": 300,
+      "cascade": 28
+    },
+    "bar": {
+      "autoHide": false,
+      "hideDelayMs": 900,
+      "peekPx": 6,
+      "pinned": [
+        "home",
+        "steam",
+        "firefox",
+        "discord",
+        "netflix",
+        "crunchyroll",
+        "youtube",
+        "spotify",
+        "ai"
+      ]
+    },
+    "taskbar": {
+      "clock": true,
+      "seconds": false,
+      "showDesktopButton": true,
+      "trayStatus": true
+    },
+    "rail": {
+      "enabled": true,
+      "side": "right",
+      "rotateMs": 1000,
+      "ids": [
+        "crunchyroll",
+        "netflix",
+        "roblox"
+      ]
+    },
+    "appearance": {
+      "accent": "#ff6a00",
+      "wallpaper": "",
+      "dim": 0.18,
+      "filter": "none",
+      "filterAmount": 35,
+      "motion": true,
+      "radius": 16,
+      "density": "comfortable"
+    },
+    "session": {
+      "restoreWindows": false,
+      "openOnStart": "home"
+    }
+  },
+  "layout": {
+    "desktop": [
+      "steam",
+      "firefox",
+      "discord",
+      "netflix",
+      "crunchyroll",
+      "youtube",
+      "news",
+      "blender",
+      "music",
+      "ai",
+      "code",
+      "terminal",
+      "store",
+      "mirrors",
+      "lib",
+      "notes",
+      "calculator",
+      "clock",
+      "files",
+      "taskmanager",
+      "settings",
+      "tools",
+      "about"
+    ],
+    "dock": [
+      "home",
+      "steam",
+      "firefox",
+      "discord",
+      "netflix",
+      "crunchyroll",
+      "youtube",
+      "spotify",
+      "ai"
+    ],
+    "launcherSections": [
+      {
+        "id": "play",
+        "title": "Play",
+        "apps": [
+          "steam",
+          "netflix",
+          "drawing",
+          "crunchyroll",
+          "youtube",
+          "spotify",
+          "music",
+          "roblox",
+          "soundboard",
+          "blender"
+        ]
+      },
+      {
+        "id": "work",
+        "title": "Work",
+        "apps": [
+          "firefox",
+          "discord",
+          "ai",
+          "code",
+          "terminal",
+          "notes",
+          "files",
+          "calculator",
+          "clock",
+          "lib",
+          "mirrors",
+          "news"
+        ]
+      },
+      {
+        "id": "system",
+        "title": "System",
+        "apps": [
+          "home",
+          "taskmanager",
+          "store",
+          "tools",
+          "account",
+          "settings",
+          "console",
+          "localdata",
+          "requests",
+          "proxy",
+          "audio",
+          "links",
+          "about"
+        ]
+      }
+    ]
+  },
+  "mirrors": [
+    {
+      "name": "jsDelivr (main)",
+      "url": "https://cdn.jsdelivr.net/gh/NotSN41L/newtestingstuff@main/index.svg",
+      "note": "The build this file ships with."
+    },
+    {
+      "name": "jsDelivr (app.svg)",
+      "url": "https://cdn.jsdelivr.net/gh/NotSN41L/newtestingstuff@main/app.svg",
+      "note": "Skips the boot frame, opens the desktop directly."
+    },
+    {
+      "name": "jsDelivr (i.svg)",
+      "url": "https://cdn.jsdelivr.net/gh/NotSN41L/newtestingstuff@main/i.svg",
+      "note": "Short link that frames the site for you."
+    },
+    {
+      "name": "VidZee player",
+      "url": "https://player.vidzee.wtf/",
+      "note": "The player Netflix and Crunchyroll load titles in."
+    }
+  ],
+  "apps": [
+    {
+      "id": "home",
+      "title": "Home",
+      "subtitle": "Start page",
+      "description": "The Game Paradise start page: search, quick links, the clock, the period countdown and the featured games row. It is the same page as before, now running inside a window you can move, resize and minimise.",
+      "category": "System",
+      "kind": "tab",
+      "tab": "home",
+      "window": {
+        "width": 1080,
+        "height": 720
+      },
+      "dock": true,
+      "desktop": false,
+      "rail": false,
+      "accent": "#ff6a00",
+      "tips": [
+        "Settings > Desktop can make Home the app that opens at start-up."
+      ]
+    },
+    {
+      "id": "steam",
+      "title": "Steam",
+      "subtitle": "Game library",
+      "description": "A Steam-style library over the existing game collection: a featured shelf with covers, art and descriptions, your recent games, and the full searchable library with every stash the site already loads. Every game can be pinned to the desktop or the bar.",
+      "category": "Play",
+      "kind": "tab",
+      "tab": "g4mes",
+      "icon": {
+        "type": "image",
+        "src": "assets/icons/steam.svg"
+      },
+      "window": {
+        "width": 1180,
+        "height": 760
+      },
+      "dock": true,
+      "desktop": true,
+      "rail": false,
+      "accent": "#66c0f4",
+      "tips": [
+        "Search filters the whole library.",
+        "Use the pin button on a card to keep a game on the desktop or the bar."
+      ]
+    },
+    {
+      "id": "firefox",
+      "title": "Firefox",
+      "subtitle": "Browser",
+      "description": "The proxied browser, presented as Firefox: a Firefox tab strip and toolbar, the address bar, history, bookmarks and the start page. Pages go through the same Scramjet and Wisp engine as before, so the transport and the blocked lists are unchanged.",
+      "category": "Work",
+      "kind": "tab",
+      "tab": "browser",
+      "icon": {
+        "type": "image",
+        "src": "assets/icons/firefox.svg"
+      },
+      "window": {
+        "width": 1160,
+        "height": 760
+      },
+      "dock": true,
+      "desktop": true,
+      "rail": false,
+      "accent": "#ff7139",
+      "tips": [
+        "Type an address in the toolbar to open it here."
+      ]
+    },
+    {
+      "id": "drawing",
+      "title": "Drawing",
+      "subtitle": "Paint",
+      "description": "Kleki's paint tool in its own window: brushes, layers, undo, import and export, exactly as the site draws it. Loaded straight from kleki.com as a plain iframe.",
+      "category": "Play",
+      "kind": "module",
+      "module": "drawing",
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M4 20h4.2L19 9.2l-4.2-4.2L4 15.8zM14.8 5l4.2 4.2",
+        "style": "stroke"
+      },
+      "window": {
+        "width": 1120,
+        "height": 780
+      },
+      "dock": true,
+      "desktop": true,
+      "rail": false,
+      "accent": "#38bdf8",
+      "tips": [
+        "Kleki only allows being framed by its own site, so the bar has a Load through proxy button if the canvas stays blank."
+      ]
+    },
+    {
+      "id": "discord",
+      "title": "Discord",
+      "subtitle": "Chat",
+      "description": "The community client, with servers, channels, direct messages, voice, emoji and notifications. It keeps its own rail and composer inside the window, and mentions still slide in as desktop notifications.",
+      "category": "Work",
+      "kind": "tab",
+      "tab": "community",
+      "icon": {
+        "type": "image",
+        "src": "assets/icons/discord.svg"
+      },
+      "window": {
+        "width": 1220,
+        "height": 780
+      },
+      "dock": true,
+      "desktop": true,
+      "rail": false,
+      "accent": "#5865f2",
+      "tips": [
+        "Click your avatar in the app to switch accounts or edit your profile."
+      ]
+    },
+    {
+      "id": "netflix",
+      "title": "Netflix",
+      "subtitle": "Films and series",
+      "description": "A Netflix-style catalogue that plays through the VidZee embed. Browse rows of films and series, open anything in the player, and switch the source from the dropdown in the top-right corner. Nothing is stored on this device; the player streams from the embed.",
+      "category": "Play",
+      "kind": "module",
+      "module": "movies",
+      "window": {
+        "width": 1200,
+        "height": 780
+      },
+      "dock": true,
+      "desktop": true,
+      "rail": true,
+      "accent": "#e50914",
+      "tips": [
+        "The dropdown top-right switches between VidZee, VidLink and vidsrc.",
+        "Paste any TMDB id in the search box to open that title."
+      ],
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M6 3h4.6L15 16.2V3h3v18h-4.4L9 7.6V21H6z",
+        "style": "fill"
+      }
+    },
+    {
+      "id": "crunchyroll",
+      "title": "Crunchyroll",
+      "subtitle": "Anime",
+      "description": "An anime catalogue in Crunchyroll orange. Pick a series, choose the season and episode from the top-right dropdowns, and it plays in the embed. Every title also has a link that opens the real Crunchyroll through the proxied Firefox window.",
+      "category": "Play",
+      "kind": "module",
+      "module": "anime",
+      "window": {
+        "width": 1200,
+        "height": 780
+      },
+      "dock": true,
+      "desktop": true,
+      "rail": true,
+      "accent": "#f47521",
+      "tips": [
+        "Season and episode are the two dropdowns in the top-right.",
+        "Open on Crunchyroll sends the title to the proxied browser."
+      ],
+      "icon": {
+        "type": "paths",
+        "viewBox": "0 0 24 24",
+        "paths": [
+          {
+            "d": "M2.909 13.436C2.914 7.61 7.642 2.893 13.468 2.898c5.576.005 10.137 4.339 10.51 9.819q.021-.351.022-.706C24.007 5.385 18.64.006 12.012 0S.007 5.36 0 11.988 5.36 23.994 11.988 24q.412 0 .815-.027c-5.526-.338-9.9-4.928-9.894-10.538Zm16.284.155a4.1 4.1 0 0 1-4.095-4.103 4.1 4.1 0 0 1 2.712-3.855 8.95 8.95 0 0 0-4.187-1.037 9.007 9.007 0 1 0 8.997 9.016q-.001-.847-.15-1.651a4.1 4.1 0 0 1-3.278 1.63Z",
+            "fill": "#FF5E00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "spotify",
+      "title": "Spotify",
+      "subtitle": "Music",
+      "description": "Opens Spotify in the proxied browser.",
+      "category": "Play",
+      "kind": "action",
+      "action": "spotify",
+      "dock": true,
+      "desktop": false,
+      "rail": false,
+      "accent": "#1db954",
+      "icon": {
+        "type": "paths",
+        "viewBox": "0 0 24 24",
+        "paths": [
+          {
+            "d": "M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z",
+            "fill": "#1db954"
+          }
+        ]
+      }
+    },
+    {
+      "id": "youtube",
+      "title": "YouTube",
+      "subtitle": "Videos",
+      "description": "A YouTube window: paste a link or an id and it plays in the embedded player, or search and send the search to the proxied browser. Channel shortcuts open straight to the browser.",
+      "category": "Play",
+      "kind": "module",
+      "module": "youtube",
+      "window": {
+        "width": 1080,
+        "height": 720
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#ff0033",
+      "tips": [
+        "Paste a full watch link; the id is picked out for you."
+      ],
+      "icon": {
+        "type": "paths",
+        "viewBox": "0 0 256 180",
+        "preserveAspectRatio": "xMidYMid",
+        "paths": [
+          {
+            "d": "M250.346 28.075A32.18 32.18 0 0 0 227.69 5.418C207.824 0 127.87 0 127.87 0S47.912.164 28.046 5.582A32.18 32.18 0 0 0 5.39 28.24c-6.009 35.298-8.34 89.084.165 122.97a32.18 32.18 0 0 0 22.656 22.657c19.866 5.418 99.822 5.418 99.822 5.418s79.955 0 99.82-5.418a32.18 32.18 0 0 0 22.657-22.657c6.338-35.348 8.291-89.1-.164-123.134Z",
+            "fill": "red"
+          },
+          {
+            "d": "m102.421 128.06 66.328-38.418-66.328-38.418z",
+            "fill": "#FFF"
+          }
+        ]
+      }
+    },
+    {
+      "id": "music",
+      "title": "Music",
+      "subtitle": "Player",
+      "description": "A playlist player. Add any direct audio link (mp3, ogg, m4a) or use the built-in sample tracks, then shuffle, repeat and skip. The playlist and the volume are kept in this browser.",
+      "category": "Play",
+      "kind": "module",
+      "module": "music",
+      "window": {
+        "width": 900,
+        "height": 660
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#1db954",
+      "tips": [
+        "Direct audio links only; a YouTube page will not play in an audio tag."
+      ],
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
+        "style": "stroke"
+      }
+    },
+    {
+      "id": "ai",
+      "title": "AI",
+      "subtitle": "Duck.ai",
+      "description": "DuckDuckGo's AI chat, duck.ai, in its own window. The site is loaded through the same proxy as the browser, which is what lets a page that refuses to be framed (X-Frame-Options: SAMEORIGIN) open here at all, and the conversation stays with DuckDuckGo.",
+      "category": "Work",
+      "kind": "module",
+      "module": "ai",
+      "window": {
+        "width": 1000,
+        "height": 760
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#a78bfa",
+      "tips": [
+        "Pages load through the desktop's proxy, the same engine the browser tab uses."
+      ],
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM18.2 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z",
+        "style": "fill"
+      }
+    },
+    {
+      "id": "code",
+      "title": "Code",
+      "subtitle": "Editor and preview",
+      "description": "A three-pane editor for HTML, CSS and JavaScript with a live preview, snippets saved in this browser and a download button. It is the smallest useful version of a code playground.",
+      "category": "Work",
+      "kind": "module",
+      "module": "code",
+      "window": {
+        "width": 1100,
+        "height": 720
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#22d3ee",
+      "tips": [
+        "Ctrl+Enter runs the preview."
+      ],
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M9 6 3 12l6 6M15 6l6 6-6 6",
+        "style": "stroke"
+      }
+    },
+    {
+      "id": "terminal",
+      "title": "Terminal",
+      "subtitle": "Commands",
+      "description": "A small terminal over a virtual file system kept in this browser. Type help for the command list; it can also open apps, play games, pin things and change the accent colour.",
+      "category": "System",
+      "kind": "module",
+      "module": "terminal",
+      "window": {
+        "width": 900,
+        "height": 560
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#4ade80",
+      "tips": [
+        "help lists every command.",
+        "Tab completes app names after open."
+      ],
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M4 5h16v14H4zM7.5 10l2.5 2.5-2.5 2.5M13.5 15H17",
+        "style": "stroke"
+      }
+    },
+    {
+      "id": "store",
+      "title": "Store",
+      "subtitle": "Apps and pins",
+      "description": "Every app in the system with an install switch: installed apps show up in the launcher, on the desktop and in the bar. Each card also pins the app to the bar or the desktop directly. The dropdown top-right filters by category.",
+      "category": "System",
+      "kind": "module",
+      "module": "store",
+      "window": {
+        "width": 1040,
+        "height": 720
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#38bdf8",
+      "tips": [
+        "Uninstalling hides an app; nothing is deleted."
+      ],
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M4.5 9h15v10a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19zM4.5 9 6.8 4h10.4l2.3 5M9.5 20.5v-5.5h5v5.5",
+        "style": "stroke"
+      }
+    },
+    {
+      "id": "mirrors",
+      "title": "Mirrors",
+      "subtitle": "Working links",
+      "description": "The mirror list from apps.json: every known address for this build, with copy and open buttons, plus the VidZee player.",
+      "category": "System",
+      "kind": "module",
+      "module": "mirrors",
+      "window": {
+        "width": 880,
+        "height": 620
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#fbbf24",
+      "tips": [
+        "Edit the mirrors array in apps.json to change this page."
+      ],
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M12 3.5v17M7.5 7 3.5 12l4 5M16.5 7l4 5-4 5",
+        "style": "stroke"
+      }
+    },
+    {
+      "id": "lib",
+      "title": "Library",
+      "subtitle": "Reading list",
+      "description": "A reading list for documents, PDFs and links. Add an address, open it in the built-in viewer, mark what you have read and keep a note against each entry.",
+      "category": "Work",
+      "kind": "module",
+      "module": "lib",
+      "window": {
+        "width": 1000,
+        "height": 700
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#f472b6",
+      "tips": [
+        "PDFs render in the viewer; other pages open in the proxied browser."
+      ],
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M5 4.5h10.5A2.5 2.5 0 0 1 18 7v13H8a3 3 0 0 1-3-3zM8 4.5V17M11 8h4",
+        "style": "stroke"
+      }
+    },
+    {
+      "id": "roblox",
+      "title": "Roblox",
+      "subtitle": "Platform",
+      "description": "Shorthand for the Roblox build in the Steam library: opens Steam and starts the same client the Roblox shortcut has always started.",
+      "category": "Play",
+      "kind": "action",
+      "action": "roblox",
+      "dock": false,
+      "desktop": false,
+      "rail": true,
+      "accent": "#e2231a",
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M5.2 3 3 18.8 18.8 21 21 5.2 5.2 3zm6.1 7.2 1.5-.3.3 1.5-1.5.3-.3-1.5z",
+        "style": "fill"
+      }
+    },
+    {
+      "id": "taskmanager",
+      "title": "Task Manager",
+      "subtitle": "Running apps",
+      "description": "Everything that is running: each window with its app, uptime, memory estimate and state, plus buttons to focus, minimise or end it. Below that, system numbers for the shell, storage and frames per second, and a switch for the auto-hiding bar.",
+      "category": "System",
+      "kind": "module",
+      "module": "taskmanager",
+      "window": {
+        "width": 940,
+        "height": 660
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#94a3b8",
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z",
+        "style": "stroke"
+      },
+      "tips": [
+        "End task closes the window for good; minimise keeps it running."
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "Tools",
+      "subtitle": "Utilities",
+      "description": "The site's tool drawer: quick links, small web tools, the console shortcut and local data.",
+      "category": "Work",
+      "kind": "tab",
+      "tab": "tools",
+      "window": {
+        "width": 1020,
+        "height": 680
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#5ad1a8",
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M14.5 3.5 20.5 9.5 18 12l-2-2-7.6 7.6a3 3 0 0 1-4.2-4.2L11.8 6l-2-2z",
+        "style": "stroke"
+      }
+    },
+    {
+      "id": "links",
+      "title": "Links",
+      "subtitle": "Bookmarks",
+      "description": "The curated link shelf: sections of sites kept by the project, each opening in a clean tab with no address trail. This one is an action rather than a window, because the panel is designed to sit over everything.",
+      "category": "System",
+      "kind": "action",
+      "action": "links",
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#f4c95d",
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "m21.4 11-9.2 9.2a6 6 0 0 1-8.5-8.5l8.6-8.6A4 4 0 1 1 18 8.8l-8.6 8.6a2 2 0 0 1-2.8-2.8l8.5-8.5",
+        "style": "stroke"
+      }
+    },
+    {
+      "id": "account",
+      "title": "Account",
+      "subtitle": "Profile",
+      "description": "Your Game Paradise profile: name, avatar, nameplate, bio, sync settings, devices and sign-out. Account data stays in this browser unless you turn on sync.",
+      "category": "System",
+      "kind": "tab",
+      "tab": "account",
+      "window": {
+        "width": 960,
+        "height": 700
+      },
+      "dock": false,
+      "desktop": false,
+      "rail": false,
+      "accent": "#a78bfa"
+    },
+    {
+      "id": "settings",
+      "title": "Settings",
+      "subtitle": "Everything",
+      "description": "One settings window: accent colour, wallpaper, image filter, window opacity, the taskbar, motion and resets, plus the site's own settings.",
+      "category": "System",
+      "kind": "tab",
+      "tab": "settings",
+      "window": {
+        "width": 1020,
+        "height": 720
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#9aa4b2"
+    },
+    {
+      "id": "notes",
+      "title": "Notes",
+      "subtitle": "Scratchpad",
+      "description": "A simple notebook that keeps several notes in this browser. Type, switch notes from the list, and everything is saved as you type, so closing the window never loses work.",
+      "category": "Work",
+      "kind": "utility",
+      "utility": "notes",
+      "window": {
+        "width": 660,
+        "height": 540
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#ffd166",
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M6 3h9l4 4v14H6zM15 3v4h4M9 11h6M9 15h6M9 7h3",
+        "style": "stroke"
+      }
+    },
+    {
+      "id": "calculator",
+      "title": "Calculator",
+      "subtitle": "Quick maths",
+      "description": "A keyboard-friendly calculator with a running expression, percentages, sign flip and clear. It is deliberately small so it can sit next to another window.",
+      "category": "Work",
+      "kind": "utility",
+      "utility": "calculator",
+      "window": {
+        "width": 360,
+        "height": 500,
+        "minWidth": 300,
+        "minHeight": 420
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#7dd3fc",
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M5 3h14v18H5zM8 7h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01M8 18h2M12 18h2M16 18h.01",
+        "style": "stroke"
+      }
+    },
+    {
+      "id": "clock",
+      "title": "Clock",
+      "subtitle": "Time and stopwatch",
+      "description": "The time, today's date, UTC for comparison, and a stopwatch with start, stop and reset.",
+      "category": "Work",
+      "kind": "utility",
+      "utility": "clock",
+      "window": {
+        "width": 440,
+        "height": 470
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#fca5a5",
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
+        "style": "stroke"
+      }
+    },
+    {
+      "id": "files",
+      "title": "Files",
+      "subtitle": "Local storage",
+      "description": "A file manager for everything this site keeps in your browser: settings, notes, favourites, caches and accounts. See how much space each entry uses, preview it, delete one entry or export the lot as JSON.",
+      "category": "System",
+      "kind": "utility",
+      "utility": "files",
+      "window": {
+        "width": 820,
+        "height": 600
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#c4b5fd",
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M3 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+        "style": "stroke"
+      }
+    },
+    {
+      "id": "about",
+      "title": "System Info",
+      "subtitle": "About this build",
+      "description": "What is running: the site version, whether the page is cross-origin isolated, the service worker state, the proxy engine, the number of storage entries and a short list of keyboard shortcuts for the desktop.",
+      "category": "System",
+      "kind": "utility",
+      "utility": "about",
+      "window": {
+        "width": 680,
+        "height": 620
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#93c5fd",
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8h.01M11 12h1v5h1",
+        "style": "stroke"
+      }
+    },
+    {
+      "id": "soundboard",
+      "title": "Soundboard",
+      "subtitle": "MyInstants",
+      "description": "MyInstants soundboard in its own window, loaded through the same proxy as the browser. Every button plays its instant, and the site's own pages and search work inside the window.",
+      "category": "Play",
+      "kind": "tab",
+      "tab": "soundboard",
+      "window": {
+        "width": 1100,
+        "height": 760
+      },
+      "dock": false,
+      "desktop": false,
+      "rail": false,
+      "accent": "#f9a8d4",
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+        "style": "stroke"
+      }
+    },
+    {
+      "id": "audio",
+      "title": "Audio",
+      "subtitle": "Music player",
+      "description": "The home-page music player with its own volume, the track picker and the startup music preference.",
+      "category": "Play",
+      "kind": "tab",
+      "tab": "audio",
+      "window": {
+        "width": 700,
+        "height": 560
+      },
+      "dock": false,
+      "desktop": false,
+      "rail": false,
+      "accent": "#a3e635",
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
+        "style": "stroke"
+      }
+    },
+    {
+      "id": "console",
+      "title": "Console",
+      "subtitle": "Request log",
+      "description": "The in-page console and request log. Available from the launcher or Tools for when something needs debugging.",
+      "category": "System",
+      "kind": "tab",
+      "tab": "console",
+      "window": {
+        "width": 900,
+        "height": 560
+      },
+      "dock": false,
+      "desktop": false,
+      "rail": false,
+      "accent": "#94a3b8",
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M4 5h16v14H4zM8 10l2 2-2 2M13 14h4",
+        "style": "stroke"
+      }
+    },
+    {
+      "id": "localdata",
+      "title": "Local Data",
+      "subtitle": "Saved site data",
+      "description": "The site's own data manager: import, export, inspect and clear the saved settings this build keeps.",
+      "category": "System",
+      "kind": "tab",
+      "tab": "localdata",
+      "window": {
+        "width": 900,
+        "height": 620
+      },
+      "dock": false,
+      "desktop": false,
+      "rail": false,
+      "accent": "#fcd34d"
+    },
+    {
+      "id": "requests",
+      "title": "Requests",
+      "subtitle": "Game requests",
+      "description": "The request queue where games and features are suggested. Normally shown inside Settings, but available as its own window too.",
+      "category": "System",
+      "kind": "tab",
+      "tab": "requests",
+      "window": {
+        "width": 820,
+        "height": 600
+      },
+      "dock": false,
+      "desktop": false,
+      "rail": false,
+      "accent": "#f0abfc"
+    },
+    {
+      "id": "proxy",
+      "title": "Proxy",
+      "subtitle": "Retired",
+      "description": "The old relay proxy panel, kept only so links that still point at it do not break. The browser app uses the Scramjet engine instead.",
+      "category": "System",
+      "kind": "tab",
+      "tab": "ргоху",
+      "window": {
+        "width": 820,
+        "height": 600
+      },
+      "dock": false,
+      "desktop": false,
+      "rail": false,
+      "accent": "#64748b"
+    },
+    {
+      "id": "news",
+      "title": "News",
+      "subtitle": "good-newspaper.com",
+      "description": "The Good Newspaper in its own window: the front page, the sections and the articles, loaded straight from good-newspaper.com in a plain frame. Links followed inside it stay in the window.",
+      "category": "Work",
+      "kind": "module",
+      "module": "web",
+      "url": "https://good-newspaper.com/",
+      "proxy": false,
+      "icon": {
+        "type": "path",
+        "viewBox": "0 0 24 24",
+        "path": "M4 5h12.5v14H4zM16.5 9.5H20v7.5a2 2 0 0 1-2 2h-1.5M7 8.5h6.5M7 11.5h6.5M7 14.5h4",
+        "style": "stroke"
+      },
+      "window": {
+        "width": 1120,
+        "height": 780
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#e11d48",
+      "tips": [
+        "It is the newspaper's own site in a frame; nothing is copied or cached here."
+      ]
+    },
+    {
+      "id": "blender",
+      "title": "Blender",
+      "subtitle": "blender.gessa.ai",
+      "description": "Blender in the browser, loaded through the desktop's proxy so the page opens inside a window instead of a tab. The viewport, the menus and the site's own file browser all work in the frame.",
+      "category": "Play",
+      "kind": "module",
+      "module": "web",
+      "url": "https://blender.gessa.ai/",
+      "proxy": true,
+      "icon": {
+        "type": "paths",
+        "viewBox": "0 0 24 24",
+        "paths": [
+          {
+            "d": "M12 2.2a9.8 9.8 0 1 0 0 19.6 9.8 9.8 0 0 0 0-19.6zm0 3.4a6.4 6.4 0 1 1 0 12.8 6.4 6.4 0 0 1 0-12.8z",
+            "fill": "#ea7600"
+          },
+          {
+            "d": "M18.4 1.6 22.8 6l-4.4 4.4-1.6-1.6 2.8-2.8-2.8-2.8z",
+            "fill": "#265787"
+          }
+        ]
+      },
+      "window": {
+        "width": 1240,
+        "height": 800
+      },
+      "dock": false,
+      "desktop": true,
+      "rail": false,
+      "accent": "#ea7600",
+      "tips": [
+        "The page goes through the proxy, which is what lets a site that refuses to be framed open in a window."
+      ]
+    }
+  ],
+  "steam": {
+    "nav": [
+      {
+        "id": "featured",
+        "label": "Featured"
+      },
+      {
+        "id": "library",
+        "label": "Library"
+      },
+      {
+        "id": "recent",
+        "label": "Recent"
+      }
+    ],
+    "hero": {
+      "name": "Roblox",
+      "tagline": "The whole platform, inside the browser",
+      "description": "Roblox's own wasm web client with the WeBlox launcher, streamed from this site. Sign in through the sign-in window, pick a place, and the engine runs in its own tab with shared memory - exactly the build the Roblox shortcut has always opened.",
+      "cover": "",
+      "url": "https://cdn.jsdelivr.net/gh/NotSN41L/newtestingstuff@main/ro26-roblox-clone-fixed-v2/index.svg",
+      "tags": [
+        "Platform",
+        "3D",
+        "Needs sign-in"
+      ],
+      "developer": "Roblox",
+      "year": "2026"
+    },
+    "featured": [
+      {
+        "name": "Geometry Dash 2.209",
+        "description": "The full 2.209 level editor and campaign, playable in the browser. Rhythm, spikes and a lot of restarts.",
+        "cover": "https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/newtestingstuff@main/assets/cubegd.jpg",
+        "url": "https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/newtestingstuff@main/assets/gd2dot209.html",
+        "tags": [
+          "Rhythm",
+          "Editor",
+          "Single player"
+        ],
+        "developer": "RobTop",
+        "year": "2024"
+      },
+      {
+        "name": "Escape Road 3",
+        "description": "A police chase in three lanes. Keep the car intact, lose the heat, and see how long the run lasts.",
+        "cover": "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/792.png",
+        "url": "https://cdn.jsdelivr.net/gh/Zalecishavocwasmttaken/escape-road-3@main/fetchthis.html",
+        "tags": [
+          "Driving",
+          "Arcade"
+        ],
+        "developer": "AZ Games",
+        "year": "2025"
+      },
+      {
+        "name": "Friday Night Funkin'",
+        "description": "Week one of the rhythm battle, with the arrow keys and a very persistent opponent.",
+        "cover": "https://cdn.jsdelivr.net/gh/matheveryday25/math@latest/8.png",
+        "url": "https://cdn.jsdelivr.net/gh/s0n-1m-cr1n3/sc13nc3@latest/assets/html/main/fnf.html",
+        "tags": [
+          "Rhythm",
+          "Mod"
+        ],
+        "developer": "ninjamuffin99",
+        "year": "2020"
+      }
+    ],
+    "shelf": {
+      "featuredTitle": "Featured & recommended",
+      "featuredNote": "Hand-picked games with a description, a cover and a direct Play button. The full library is underneath.",
+      "libraryTitle": "Your library",
+      "libraryNote": "Every stash the site loads, searchable, with the same categories as before.",
+      "recentTitle": "Recently played",
+      "recentEmpty": "Games you start from here show up in this list."
+    }
+  },
+  "desktop": {
+    "iconSize": 84,
+    "grid": 6,
+    "sections": [
+      {
+        "id": "play",
+        "label": "Play"
+      },
+      {
+        "id": "work",
+        "label": "Work"
+      },
+      {
+        "id": "system",
+        "label": "System"
+      }
+    ]
+  },
+  "shortcuts": [
+    {
+      "keys": "Ctrl + Space",
+      "action": "Open the app launcher"
+    },
+    {
+      "keys": "Ctrl + Shift + N",
+      "action": "Open another copy of the focused app"
+    },
+    {
+      "keys": "Alt + Tab",
+      "action": "Switch to the next open window"
+    },
+    {
+      "keys": "Ctrl + W",
+      "action": "Close the focused window"
+    },
+    {
+      "keys": "Ctrl + M",
+      "action": "Minimise the focused window"
+    },
+    {
+      "keys": "Ctrl + Shift + F",
+      "action": "Maximise or restore the focused window"
+    },
+    {
+      "keys": "Ctrl + Alt + B",
+      "action": "Keep the bar on screen, or let it auto-hide"
+    },
+    {
+      "keys": "Escape",
+      "action": "Close the launcher, then minimise the focused window"
+    },
+    {
+      "keys": "Ctrl + Alt + D",
+      "action": "Show the desktop (minimise everything)"
+    }
+  ],
+  "kill": {
+    "enabled": true,
+    "file": "kill.txt",
+    "pollMs": 15000,
+    "message": "This build has been switched off."
+  },
+  "changelog": [
+    {
+      "version": "3.11.2",
+      "date": "2026-12-07",
+      "changes": [
+        "Minecraft Launcher joined the peak picks: the home row and the Steam hero rotate it right after Minecraft, with a cover of its own (assets/minecraft-launcher.webp) so it paints with the row instead of waiting on a CDN thumbnail.",
+        "It is a library game too. game-paradise.json lists it, so it is searchable in Steam, and _dev/build-game-meta.mjs now reads that list as well - the launcher gets a real store page (Sandbox, Minecraft / 3D / Launcher) instead of Other with a templated line.",
+        "Fixed on the way: a .io tag came from any address ending in it, so a github.io page counted as a .io game, and the hero's counter ran past the list (\"Peak pick 34 of 15\") instead of looping with it."
+      ]
+    },
+    {
+      "version": "3.11.1",
+      "date": "2026-12-06",
+      "changes": [
+        "Steam's nav buttons scroll the Steam column instead of the page, so Featured/Library/Recent/Links/Sources land on the section you clicked and stay there; the highlight follows the scrollbar, and a short section (Recent) keeps its own highlight instead of handing it to Links.",
+        "The home row and the Steam hero both cycle the peak picks: Roblox, Escape Road 3, Minecraft, Geometry Dash, OneShot, Plague Inc, then FIFA 11, Basket Bros, Retro Bowl, 1v1.LoL, Subway Surfers, Slope, Among Us and OvO. Six tiles rotate every seven seconds, covers load from the CDN, and a game with no cover falls back to a coloured tile with its initials.",
+        "The page's own stash renderer used to refill the home row a second after it appeared. It is taken over now (and the row puts itself back if anything else fills it), so the rotation survives.",
+        "Descriptions for the three you called out: FNF, Roblox and Minecraft now carry your lines instead of the feed text."
+      ]
+    },
+    {
+      "version": "3.11.0",
+      "date": "2026-12-06",
+      "changes": [
+        "Every game has a genre and attribute tags now: js/game-meta.js carries one entry per title (18 genres, tags like Multiplayer, 2 Player, Physics, Pixel, Retro, .io), built by _dev/build-game-meta.mjs from the 12 feeds plus a curated table of a few hundred games. 63% of the library lands in a real genre; the rest are honest Other rather than guessed.",
+        "Descriptions: the 1,726 games whose feeds ship real text keep it, and the hand-written write-ups from the YukiOS project (webos-desktop/src/games/gameDescriptions.js) are layered over them - 169 titles the library shares, including OvO, Vex, Retro Bowl, Block Blast and Friday Night Funkin. Everything else gets a short line composed from its genre at runtime, so every card and store page reads like something.",
+        "The Steam window is a Steam client now: search, sort, genre and tag chips, portrait capsules over every game, and a store-page detail pane with the cover banner, tags, description, source and a More <genre> games row. It opens wide instead of as a 408px dialog.",
+        "The old browser did not go anywhere: Steam -> Sources still holds the original panel with its 23 source tabs, its own search and favourites, and Links/Recent/Featured keep their sections."
+      ]
+    },
+    {
+      "version": "3.10.3",
+      "date": "2026-12-05",
+      "changes": [
+        "Games launch again. jsDelivr serves .html as text/plain, so a frame pointed at a game showed its source instead of running it. The game's HTML is now fetched and written into the window (base href added so its own files still resolve), and the window opens once: the key is the game's address, so the library card, the desktop shortcut and the site's own openg4mes(name, url) all land in the same window instead of two.",
+        "The tour is a short five-step card now: welcome, wallpapers, disguise, lock, done. Mark top-left, Skip top-right, dots bottom-left, one white pill bottom-right. Its own copy, not the old long walkthrough.",
+        "All 42 wallpapers from the single-file build are back (js/wallpapers.js), offered in the tour and as a grid under Settings -> Appearance; the URL box still takes anything else.",
+        "Tab disguise: the picker reads the cloak the site already has, with short labels, and None now sets the games mark and 'Game-Paradise V2' rather than the site's green C and 'Home - Classroom'."
+      ]
+    },
+    {
+      "version": "3.10.2",
+      "date": "2026-12-05",
+      "changes": [
+        "Proxy fixed: the preview server has to be the Node one (npm run dev, _dev/serve.mjs). It answers the Wisp socket at /wisp/ and sends COOP/COEP, which the scramjet engine needs before it will route a page. The plain static server (_dev/serve.py) has neither, so the engine sat on 'No connection' and every proxied page came back 404.",
+        "Tab disguise now drives the cloak app.html already ships: sixteen presets (Classroom, Drive, Docs, Gmail, YouTube, Calendar, Slides, Sheets, Khan, Quizlet, Duolingo, Wikipedia, Clipchamp, ...) with their real titles and favicons, plus the custom title and icon box in Settings.",
+        "The second, invented disguise list is gone: no more drawn letter badges, no more probing assets/disguise/*.png and *.svg that were never there (those were the 404s in the console), and no cover overlay painted over the site when the tab got focus. The tour step and the Setup card read the real cloak and change it through applyCloakPreset / resetCloak.",
+        "The tab keeps whatever the cloak says; nothing repaints the title or favicon behind it any more."
+      ]
+    },
+    {
+      "version": "3.10.1",
+      "date": "2026-12-05",
+      "changes": [
+        "The game window now looks like the reference shots: a 32px dark bar with just the game's name on the left and minimise, maximise and close on the right. No app icon and no fourth button.",
+        "Maximised, a game takes the whole screen and the taskbar floats over it, the same as the last reference image. Drag the bar to move it, use the eight grips to resize, minimise to keep it running.",
+        "Every Steam launch goes through that window now, including the library cards. The cards called the page's own openg4mes(), which opened the game in the old in-window viewer with its own toolbar; that global is wrapped and card clicks are caught before they reach it, so the old viewer never appears.",
+        "1v1.LOL is gone as an app: its dead featured entry (both the game page and its cover 404) is removed, and a pin left over from an older build is dropped once on the next load.",
+        "Game icons are the cover art where there is a cover, and a controller mark where there is not. The letter fallback (the lone 1 on the 1v1.LOL shortcut) is gone from the bar buttons, the home-screen shortcuts and the window icon.",
+        "The full screen button added in 3.10 is gone: the middle button does the job, as in the reference."
+      ]
+    },
+    {
+      "version": "3.10.0",
+      "date": "2026-12-05",
+      "changes": [
+        "A game from Steam now opens as an app, not as another tab: its own window with the game's name on the title bar and its cover on the icon, the same minimise, maximise and close buttons as everything else, all eight resize grips, and a button on the bar while it runs. Minimising keeps the game running; closing the window ends it.",
+        "Game windows have a Full screen button as well, which fills the monitor and hides the bar, the same as the second picture. Escape or the same button brings the desktop back.",
+        "Right-click a game window, or the game's button on the bar, for Open in an about:blank tab: the game opens in a plain blank tab through the same cloak the link lists use, so the address bar stays empty.",
+        "Games added from Steam are apps on the home screen and the taskbar now: their buttons show the cover, go bright while the game is running, minimise it when clicked in front, and have a menu with Open, Minimise, Close and Remove.",
+        "Every Steam card and the featured game have a right-click menu with Play, Open in an about:blank tab, Add to home and Add to taskbar, so a game can be turned into an app without opening it first.",
+        "New News app: good-newspaper.com in its own window, as a plain iframe.",
+        "New Blender app: blender.gessa.ai loaded through the desktop's proxy, so the page opens in a window even though the site is not meant to be framed.",
+        "Both new apps are on the desktop, in the launcher (News under Work, Blender under Play) and in the Store. They are two entries in apps.json: an app with \"module\": \"web\" and a \"url\", plus \"proxy\": true when it has to go through the proxy."
+      ]
+    },
+    {
+      "version": "3.9.0",
+      "date": "2026-12-05",
+      "changes": [
+        "A setup tour now runs the first time the desktop opens: eight short steps with the real apps opening behind the card (the bar and launcher, Steam, Spotify and the player, windows, the optional lock, the optional tab disguise). Next, Back and Skip sit in the same place on every step, so skipping is one click, and the right and left arrows do the same thing.",
+        "The tour can be started again from Settings - Site - Setup, which also shows the current lock and disguise at a glance.",
+        "An optional PIN (4-8 digits) or password can be set in the tour. It is hashed with SHA-256 and stored in this browser, asked for before the desktop appears, and can be removed from the same step or from the lock screen itself.",
+        "A tab disguise: the tab title and favicon can be set to a school-looking page (Khan Academy, a Google search, Docs, Drive, Slides, Canvas, ST Math, TeachTCI) or to the neutral placeholder, Game-Paradise V2 with the games mark. Leaving the tab and coming back shows a cover image until you click it, then the site is back.",
+        "The cover and favicon come from assets/disguise/ (disguise.png, favicon.svg, or a per-site <name>.png / <name>.svg), with a built-in fallback page so it works before any picture is added. The disguise is re-applied if the site's own title or icon code changes it.",
+        "The old sidebar tour is retired; it described tabs that no longer exist. js/tour.js and css/tour.css own the tour, the lock and the disguise."
+      ]
+    },
+    {
+      "version": "3.8.0",
+      "date": "2026-12-04",
+      "changes": [
+        "The link list has its own tab in the Steam window - Featured, Library, Recent, Links - with a filter box in the heading and the count next to it. It is no longer a category inside the Library shelf, and both places are the same list.",
+        "Cards show a name and nothing else. Names are numbered per group (Fern, Fern-1, Fern-2 ... Achroma, Serum OS, Desync, Luminvex), so no card ever prints a URL or a host; the address only exists inside the hidden about:blank tab the card opens.",
+        "Every card carries a dot: green means the link answered the last reachability check, red means it did not, grey means it has not been checked. The footer says how many are working and when the check ran. Today that is 134 working and 5 red: Fern-18 (404), DuckMath-4 and DuckMath-5 (no answer), Breeze my goat-2 and -3 (403).",
+        "scripts/links-tool.mjs gained a check command: node scripts/links-tool.mjs check gp2/links.json gp2/links.json probes every URL twice and writes ok/status, then encrypt carries the state (url|N|Name|ok) into the locked file."
+      ]
+    },
+    {
+      "version": "3.7.1",
+      "date": "2026-12-04",
+      "changes": [
+        "Four more links in Games, Library, Links: Achroma (cdn.jsdelivr.net/gh/achroma-ubg/svg), Serum OS (s3.amazonaws.com/studypad), Desync (s3.amazonaws.com/math) and Luminvex (s3.amazonaws.com/lumivex), in a new group called New and marked NEW. The list is 139 links in 8 groups now.",
+        "The encrypted list carries display names too (url|N|Name), so three links that share s3.amazonaws.com/index.html still read as Serum OS, Desync and Luminvex instead of three identical labels. Percent-escapes in names are decoded for display."
+      ]
+    },
+    {
+      "version": "3.7.0",
+      "date": "2026-12-04",
+      "changes": [
+        "The bar was sitting half a screen to the left in every window. The fade-in it inherited ends on translateX(-50%), which was right for the old centred dock but slides this full-width bar off the edge once it settles - and because the animation filled forwards it also blocked the transform that hides the bar. It now fades with its own opacity-only keyframes, so it spans the window and Show desktop works again.",
+        "The bar survives odd window shapes. It packs from the left instead of centring (centring clipped the start button off the left edge as soon as the row was wider than the window), pins scroll instead of spilling, open windows ellipsise before the tray moves, and the optional furniture drops in order as the window narrows or shortens: now playing at 820px, task labels and the clock at 620px, battery and Show desktop at 440px, with shorter bar tiers at 560px, 440px and 360px of height.",
+        "Windows no longer keep a 300x220 minimum the screen cannot hold, so they land on screen in a small window instead of hanging off the right edge; the launcher and the games category row adapt at 560px.",
+        "Games has Links again. The old backlinks - Fern, GN-Math V1 and V2, DuckMath, Breeze, Xylora, DogeUb, 132 links in 7 groups - are a Links category in the Games app (Steam, Library), and every one opens through the same about:blank cloak the shell already used: blank tab, one full-page frame, location.replace, so the address bar, title and history keep saying about:blank.",
+        "The link list is data, not code. It is read from config.js backlinkSources - links.json (plain and editable) or links.locked.json (the same 135 links XOR-ed and base64-ed inside a JSON, so no URL is readable in git) - which means it can live in any GitHub repo and be served by jsDelivr. scripts/links-tool.mjs extracts the list out of the single-file page, encrypts it and decrypts it again; the key must match config.js backlinkKey.",
+        "Checked the movie path end to end: the Netflix app plays through VidZee. The hero title opened pages/grove/_player.html?url=https://player.vidzee.wtf/embed/movie/1255833, and the network log shows that page proxied to player.vidzee.wtf with core.vidzee.wtf/streams/movie/..., subtitles, thumbnails and the video segments all answering 200."
+      ]
+    },
+    {
+      "version": "3.6.1",
+      "date": "2026-12-04",
+      "changes": [
+        "Speed, second pass: the waves wallpaper was repainting a full-screen canvas 30 times a second, with six bands traced and stroked three times each per frame. It still animates at the same speed, but now at 10 frames a second, which is a third of the drawing for a wallpaper you only glance at.",
+        "The endless glow pulses are gone from the shell chrome. The taskbar's box-shadow pulse sat on top of a 32px backdrop blur, so every frame of it forced the whole bar to re-raster: it now holds one static glow. The hero title and the pulsing dock indicators are static too.",
+        "Measured on the same page: idle went from about 37 to a locked 60 frames per second, and 60 with the duck.ai window open and fully loaded, which used to run at 19."
+      ]
+    },
+    {
+      "version": "3.6.0",
+      "date": "2026-12-04",
+      "changes": [
+        "The AI app wears the Claude Code mark again: the orange pixel mark from the attached SVG, on the taskbar, the desktop and the launcher.",
+        "Calculator and Notepad are just that now, with real icons: the outlined keypad for Calculator and the Notepad++ leaf logo for Notepad. Every other app that still carried a Grove prefix or subtitle lost it too, and the page titles read Calculator, Notepad, Store and so on instead of 'Calculator - Grove'.",
+        "New Notes app: the Vault Notes document in its own window, with rich text, images, a sketch pad, per-note PIN or password locks (AES-256-GCM) and plain or encrypted backups.",
+        "The duplicate Grove apps are gone: Grove Browser (Firefox does that job), Grove Chat (Discord already exists), Grove Files and Grove Steam (Steam already exists).",
+        "Speed: app.html's full-screen particle canvas is switched off while the desktop shell is up, which took an open proxied window from 19 to 50 frames per second in testing; the acrylic blurs also switch off while a window is dragged, and dragging no longer re-lays-out the window on every pointer move."
+      ]
+    },
+    {
+      "version": "3.5.4",
+      "date": "2026-12-04",
+      "changes": [
+        "A Drawing app: Kleki's paint tool in its own window, loaded straight from kleki.com as a plain iframe. Kleki answers with frame-ancestors 'self', so the page also has a Load through proxy button for when the browser refuses the direct frame.",
+        "A Soundboard app: MyInstants loaded through the same proxy as the browser, so it opens like any other page in the desktop.",
+        "The AI app is Duck.ai now: duck.ai loaded through the same proxy as the browser, which is what lets a page with X-Frame-Options: SAMEORIGIN open in a window at all."
+      ]
+    },
+    {
+      "version": "3.5.3",
+      "date": "2026-12-04",
+      "changes": [
+        "The Movies player goes through the same proxy as the browser after all: VidZee plays inside pages/grove/_player.html, a page of its own, and that page loads the embed through window.GP2 like every other navigation.",
+        "The player needed a page of its own because the modules bundle their own Scramjet engine, which rewrites any \"~/sj/\" address on a frame in the module document to its own relay host (sky-ndedu.cfd, which answers 404). Another document is out of its reach, so the address stays on the desktop's engine."
+      ]
+    },
+    {
+      "version": "3.5.2",
+      "date": "2026-12-04",
+      "changes": [
+        "The browser is now pages/firefox.html, built from the attached Firefox recreation and drawn with real images: the Firefox logo, site icons on the tiles, favicons on tabs and bookmarks, and photographs on the news cards.",
+        "DuckDuckGo is the default engine everywhere - the engine icon, the URL bar placeholder, the new tab box (\"Search with DuckDuckGo\") and the suggestions - and the engine button opens a picker that changes it, remembers the choice and moves every one of those places with it.",
+        "Every navigation goes through the same proxy the desktop already uses (the Scramjet engine in js/gp.js, reached as window.GP2): the URL bar keeps the real address, and the tab title and favicon follow each page, including links followed inside a page. Links that ask for a new window open a tab instead.",
+        "The controls that were only for show now work: the menu, sidebar, account, extensions, tab list, window buttons, history, downloads, find in page, zoom and settings, with bookmarks, history and settings kept between visits.",
+        "Ctrl+Shift+I docks an Inspect panel on the right with Inspector, Console, Debugger and Network, an HTML tree with Styles and Layout beneath it, and it inspects the page in the active tab - it also opens while focus is inside that page."
+      ]
+    },
+    {
+      "version": "3.5.1",
+      "date": "2026-12-04",
+      "changes": [
+        "One app is one taskbar button: opening a pinned app no longer adds a second button beside it, and clicking it while in front tucks the window away so a film or track keeps playing.",
+        "Right-click a pinned app or a desktop icon for New window, Minimise and Close; apps that are their own page can run more than one window.",
+        "The bar shows what Grove's Music player is playing - cover, title, artist, play/pause and next - and clicking it brings the window back.",
+        "VidZee is the Movies module's first source itself, so there is no extra source in the menu and nothing else to break; its proxy is one constant at the top of pages/grove/_vidzee.js."
+      ]
+    },
+    {
+      "version": "3.5.0",
+      "date": "2026-12-03",
+      "changes": [
+        "Netflix, Crunchyroll and Spotify now open Scholar Grove's own pages — its Movies, Anime and Music modules, served from pages/grove — instead of copies written here.",
+        "Their discovery feeds load again: the modules read their API from /_o/ as well as /api/, and both prefixes now reach the Grove API host.",
+        "VidZee is the player behind every film and episode, and the source menu starts on VidZee.",
+        "The title-bar intros still play when Netflix or Crunchyroll opens."
+      ]
+    },
+    {
+      "version": "3.4.0",
+      "date": "2026-12-03",
+      "changes": [
+        "Netflix and Crunchyroll open with their own intro video, played once over the page until it ends or is clicked.",
+        "Spotify is pinned to the taskbar and opens the Spotify web player through the proxied browser.",
+        "Crunchyroll and YouTube use their real brand marks, drawn from the supplied SVG paths.",
+        "Task Manager and Settings no longer sit on the taskbar by default.",
+        "One Settings window now holds every control: accent colour, wallpaper, image filter, window opacity, the taskbar, motion and the resets, plus the site settings.",
+        "New image filter for the wallpaper: blur, brighten, dim, colour, greyscale, sepia and contrast, with a strength slider."
+      ]
+    },
+    {
+      "version": "3.3.0",
+      "date": "2026-12-03",
+      "changes": [
+        "The desktop reads as Windows: a centred taskbar with the four-square Start button, icon-only app buttons and the running-app rail.",
+        "A floating Start menu with a search field, a pinned app grid, an All apps list, the account and a power menu.",
+        "Windows-style context menus on the wallpaper, the taskbar, a shortcut and a window title bar: icon size, sort, refresh, snap and close.",
+        "Windows title bars and window buttons; the subtitle line next to every window title is gone.",
+        "A lock screen from the Start menu power button, and a Windows boot mark and spinner instead of the worded intro.",
+        "The site top bar, onboarding card and ad slots are hidden while the desktop is running, and the default wallpaper is a Windows-style bloom."
+      ]
+    },
+    {
+      "version": "3.2.0",
+      "date": "2026-12-03",
+      "changes": [
+        "Every Grove app is now its own HTML document in pages/, listed in pages/apps.json; the desktop reads that file and opens the page in a window.",
+        "Netflix runs Grove's own portal UI and Crunchyroll runs Grove's anime app; the window header with the server name is gone.",
+        "The rotating button on the right edge is gone.",
+        "New real icons for Firefox, Discord, Steam and the AI app.",
+        "The start page search bar was rebuilt in the GN-Math style: dark rounded field, icon on the left, slash hint on the right.",
+        "An optional boot animation (manifest.intro), skipped by a click or any key."
+      ]
+    },
+    {
+      "version": "3.1.0",
+      "date": "2026-12-03",
+      "changes": [
+        "One bar instead of two: the dock and the taskbar are now a single auto-hiding bar with the pinned apps, every running window, and the tray.",
+        "The right edge has one button that rotates through Crunchyroll, Netflix and Roblox every second; click it to open what is showing.",
+        "New apps: Netflix and Crunchyroll (VidZee embed), YouTube, Music, AI, Code, Terminal, Store, Mirrors and Library.",
+        "Task Manager shows every running window with uptime, memory and an End task button.",
+        "Firefox now looks like Firefox: tab strip, toolbar and address bar in Firefox colours.",
+        "Steam cards and the featured game can be pinned to the desktop or the bar.",
+        "Apps can run more than one window at a time (Ctrl+Shift+N).",
+        "A kill switch: put the word kill in kill.txt and the interface shuts down.",
+        "Media was removed; films and series live in Netflix and Crunchyroll."
+      ]
+    },
+    {
+      "version": "3.0.0",
+      "date": "2026-12-03",
+      "changes": [
+        "Every tab is now an independent window with move, resize, minimise, maximise, restore and close.",
+        "Added a taskbar, a desktop with shortcuts, and an app launcher with search.",
+        "Games became a Steam-style library with covers, descriptions and a featured shelf.",
+        "Chat is presented as Discord, the browser as Firefox, games as Steam.",
+        "Utilities: Notes, Calculator, Clock and Stopwatch, Files, System Info and Desktop Settings.",
+        "All window sizes, positions, dock and appearance choices persist in this browser."
+      ]
+    }
+  ]
+}

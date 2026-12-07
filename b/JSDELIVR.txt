@@ -1,0 +1,717 @@
+Game Paradise v2 on jsDelivr
+============================
+Nothing that was already here was edited. Three files were added:
+
+  index.svg    the page. app.svg plus a small bootstrap, and one line that makes the app wait
+               for the service worker. jsDelivr sends .html as text/plain but .svg as
+               image/svg+xml, so the SVG is what opens as a real page (same trick as ro26).
+  sw.jsd.js    the service worker. sw.js can't run on jsDelivr (it imports /config.js from the host
+               root and claims scope "/"), so this does the same job from its own folder: routes the
+               Scramjet prefix, applies the same block/ad rules, adds the COOP/COEP headers that
+               _headers would normally add, and serves .html pages as HTML.
+  JSDELIVR.txt this note.
+
+Deploy: upload the folder's contents unchanged to the root of a branch, then open
+  https://cdn.jsdelivr.net/gh/<user>/<repo>@<branch>/index.svg
+
+First visit: the worker installs, then the page reloads ONCE so it arrives cross-origin isolated.
+That is expected. If you update the files: purge jsDelivr's cache
+(https://www.jsdelivr.com/tools/purge), then in DevTools -> Application -> Service Workers click
+Unregister (or Clear site data) and hard reload.
+
+Update (v2.2 - desktop shell)
+-----------------------------
+The site now opens as a desktop instead of a page of tabs. app.html holds every element of
+that desktop; the look lives in css/desktop.css and everything it does lives in js/desktop.js,
+so the CSS can be changed without touching behaviour.
+
+  apps.json         Every app, its description, dock/desktop/rail placement and default window
+                    size, the Steam library picks, desktop defaults, shortcuts and changelog.
+                    Edit this file to add or move an app; no JS required.
+  css/desktop.css   All desktop styling (wallpaper layers, window chrome, taskbar, dock, right
+                    rail, launcher, Steam, utilities, small screens). Scoped to html.gp-os.
+  js/desktop.js     The window manager and shell: open/focus/minimise/maximise/close, drag,
+                    resize, snap, taskbar, clock, dock auto-hide, launcher search, Steam app,
+                    Notes/Calculator/Clock/Files/About/Desktop Settings, shortcuts, persistence
+                    (localStorage gp.os.v1, gp.os.notes). Exposes window.GPDesktop.
+  assets/icons/     steam.svg, firefox.svg, discord.svg - the sidebar brand marks.
+
+In app.html, everything new is markup only: the taskbar, the rail, the launcher, the window
+prototype (#gp-window-proto), the Steam panel (#gp-steam-proto) and the utility panels, all kept
+in #gp-ui-stash until js/desktop.js moves them into a window. The existing tab panels are moved,
+not copied, so every id and handler still works. js/shell.js only had its labels changed
+(Steam, Firefox, Discord).
+
+Update (v2.1)
+-------------
+  i.svg            short link. Opens the site inside a full-page frame automatically, no prompt.
+                   It loads index.svg from the same folder, so it works wherever you upload it:
+                   https://cdn.jsdelivr.net/gh/<user>/<repo>@<branch>/i.svg
+  game-paradise.json  Game Paradise tab list. Add  "iframe": true  to any entry to open that
+                   address inside the game viewer (same way Roblox opens).
+  Links button     Paperclip in the dock (between Chat and Settings). Links are stored scrambled
+                   in js/shell.js and every link opens in about:blank.
+
+Update (3.1 - one bar, streaming apps, task manager)
+----------------------------------------------------
+  apps.json            Every app plus: the single bar's pin list (defaults.bar.pinned),
+                       the three apps the right button rotates (layout.rail), the kill
+                       switch (kill), the mirror list and the new changelog entry.
+  css/desktop.css      Shell styling, unchanged in this update.
+  css/gp-apps.css      NEW. The single bar, pins, the rotating right button, the Firefox
+                       chrome, and every app that lives inside a window.
+  js/desktop.js        The shell: one auto-hiding bar instead of the dock plus taskbar,
+                       pins, the rotating right button, extra windows per app
+                       (Ctrl+Shift+N), the Steam pin buttons and the kill-switch hook.
+  js/gp-apps.js        NEW. The apps: Netflix, Crunchyroll, YouTube, Music, AI, Code,
+                       Terminal, Store, Mirrors, Library and the Task Manager.
+  GAME-JSON-PROMPT.md  NEW. The prompt to give another AI so it writes one game's JSON.
+
+What changed in the interface
+  - There is one bar, at the bottom. It holds the pinned apps, one chip per running
+    window, and the tray. It hides itself and comes back when the pointer reaches the
+    bottom edge; Desktop Settings can pin it open.
+  - The right edge has one button, not a shelf. It rotates every second through
+    Crunchyroll, Netflix and Roblox; click it to open whichever is showing.
+  - Media is gone from the desktop, the bar and the launcher. Films and series are in
+    Netflix and Crunchyroll, both playing through the VidZee embed. The player source
+    dropdown sits in the top-right of each window.
+  - Firefox has a Firefox tab strip and the proxied browser's own toolbar, restyled as
+    the address bar, inside the window.
+  - Steam cards and the featured game each have "Pin to desktop" and "Pin to bar".
+    Right-click a game pin on the bar to remove it.
+  - Task Manager lists every window with its uptime, a memory estimate and End task,
+    plus the system numbers and the bar auto-hide switch.
+
+Kill switch
+  Put a file called kill.txt in the same folder as index.svg (the site root):
+      kill.txt   -> contains the single word   kill
+  The interface checks it when it starts and every 15 seconds after that. When it reads
+  "kill" it stops its timers, clears the windows, shows a plain "Off" screen and sends
+  the tab to about:blank. Any other content - "stay", an empty file, or no file at all -
+  leaves the site running. Change the file name or the interval in apps.json under "kill".
+
+Proxy on jsDelivr
+  sw.jsd.js is unchanged and still the worker that runs from /\<user\>/\<repo\>@\<branch\>/:
+  it routes the Scramjet prefix, applies the block and ad lists, adds the COOP/COEP
+  headers jsDelivr's _headers cannot, and serves .html as text/html. index.svg registers
+  it at the folder scope and reloads once so the page arrives cross-origin isolated.
+
+Anime app (Crunchyroll)
+-----------------------
+  Crunchyroll is Scholar Grove's own anime app, taken from grove-cdn and shipped
+  inside this folder instead of a hand-written catalogue:
+
+  anime/index.html          their module page. The loader was pointed at this folder
+                            instead of probing four CDNs, so it starts offline and
+                            never reloads. Their hidden anti-tamper script and the
+                            study/ads runtime were left out; nothing else changed.
+  anime/m-anime.*.js|css    the app bundle itself, untouched.
+  anime/anime-vendor/       hls.min.js, their HLS player.
+  anime/core/, anime/assets/  the few core files and icons it loads.
+
+  Their app asks its own origin for /api/anime/* (catalogue, series, episodes,
+  images, the xhls stream proxy). A small script in anime/index.html sends those
+  to the Scholar Grove API instead, which answers any origin: sky-ndedu.cfd by
+  default, tennesseeuniversity.cfd as the spare. Both serve the same JSON.
+
+  Netflix, Crunchyroll and Spotify do not frame pages of ours: they frame
+  Scholar Grove's own module pages in pages/grove/modules/ (movies, anime,
+  music), so the catalogue, the player and the music player are Grove's. There
+  is no header, no catalogue and no player of ours: the window is the app.
+
+
+Pages: one HTML file per Grove app
+----------------------------------
+  pages/ is its own little site. Every Grove app is a complete HTML document
+  there, built from the modules in grove-cdn, and none of them shares a shell:
+
+      pages/youtube.html     ai.html      code.html
+      pages/terminal.html    store.html   mirrors.html lib.html
+      pages/notepad.html     calculator.html          notes.html
+      pages/drawing.html     frame.html   firefox.html
+
+  pages/grove/modules/movies|anime|music/index.html are Grove's module pages
+  themselves: _dev/apply-3.5.py fetches them from the live site together with
+  every asset their loader lists, and keeps them byte for byte apart from two
+  script tags - _shim.js, and _vidzee.js on movies. Re-run that script to move
+  to a newer Grove build.
+
+  _shim.js is network plumbing only, no interface: Grove asks its own origin
+  for data at /_o/... and /api/..., so both prefixes are sent to
+  https://sky-ndedu.cfd and every other URL is left alone. That is what the
+  discovery feed needs: it loads /_o/v/trending, /_o/v/details and the poster
+  images from there. It also stores the asset base Grove's loader already
+  supports (sessionStorage __abg/__abgv), so the module loads from pages/grove
+  instead of going out to a CDN.
+
+  _vidzee.js (movies only) leaves Grove's markup, styles and player alone and
+  only changes the URL the player frame loads: the title Grove opened goes to
+  VidZee (player.vidzee.wtf/embed/movie/{id}, or /embed/tv/{id}/{season}/{episode}).
+  It adds no source to the menu; Grove's first source is simply answered with
+  VidZee and its label follows. Its proxy is the PROXY constant at the top of
+  the file - empty loads the embed directly, and a proxy that takes the target
+  as its query can be set there. Scramjet's own /~/sj/ prefix cannot be used
+  from inside an app because the controller puts a per-session id in it.
+
+  pages/apps.json is the list the desktop reads after apps.json. An entry with
+  an id that already exists replaces that app, so "netflix" opens the Movies
+  module instead of a hand-written catalogue; an id that does not exist yet
+  (notepad, drawing, ...) is added to the home screen. An entry can carry its
+  own icon - {"type": "path"} for a stroked outline, {"type": "paths"} for
+  filled shapes, {"type": "image"} for a file - so Calculator uses the outlined
+  keypad, Notepad the Notepad++ mark and AI the Claude Code mark. Add an app by
+  dropping a file in pages/ and one entry in that JSON - app.html does not
+  change.
+
+  pages/notes.html is the Notes app: the Vault Notes document, unchanged. It
+  keeps its notes in localStorage under vn1, locks a note with AES-256-GCM
+  (PBKDF2, 250k iterations) behind a PIN or password, and exports and imports
+  plain or encrypted JSON. It replaces the built-in scratchpad; the id stays
+  "notes", so its place on the desktop is unchanged.
+
+  Gone with 3.6.0: pages/browser.html (Firefox is the browser), files.html,
+  steam.html and discord.html - each one duplicated something the shell
+  already has, and each kept a "Grove" name in the launcher.
+
+  The desktop shell is still app.html: it is the window manager and the start
+  page. The apps themselves are the files above, not panels inside it.
+
+Performance
+-----------
+  app.html paints a full-screen particle field on #bg-canvas - 40 glow
+  sprites, embers and click rings, redrawn every frame. Measured with the AI
+  window (duck.ai through the proxy) open, that canvas alone cost 31 fps:
+  19 -> 50 fps with it hidden, 54 with the acrylic blurs off as well. So
+  css/gp-apps.css hides #bg-canvas whenever html.gp-os is set (draw() exits on
+  a hidden canvas, so the loop really stops), and css/gp-apps.css also drops
+  the bar/rail/dock backdrop-filter while html.gp-dragging is set. Dragging a
+  window now reads its width and the taskbar height once, at the start of the
+  drag, instead of forcing a layout on every pointer move.
+
+  If you ever want the particles back, delete the html.gp-os #bg-canvas rule -
+  and expect the frame rate to halve again as soon as a proxied window is open.
+
+  Second pass (3.6.1), same method - measure, then fix the thing that showed
+  up:
+
+  - the waves wallpaper (#waves-bg) is a canvas that traces six bands and
+    strokes each of them three times, plus forty per-band highlight chunks,
+    over a full-screen clear and refill. That ran at 30 fps. app.html's
+    draw() now bails under 100ms instead of 33ms, so it paints at 10 fps while
+    wavesClock still advances by the real elapsed time - same motion speed, a
+    third of the drawing.
+  - #gp-taskbar carried `animation: taskbarGlow 4s infinite`, a box-shadow
+    pulse, on top of backdrop-filter: blur(32px). Every frame of the pulse
+    re-rastered the whole 832x48 bar. css/gp-apps.css now pins one static
+    glow and drops the pulse, and does the same for .tab-content h2 (the
+    accent text-shadow pulse), #dayName and .sidebar-indicator.pulse.
+
+  Numbers from the same page: idle 37 -> 60 (a locked vsync), and 60 with the
+  duck.ai window open and loaded, which was 19 before the first pass.
+
+  If a decorative animation ever needs to come back, animate transform and
+  opacity on a small element - never box-shadow or text-shadow on a bar that
+  spans the window, and never a full-screen canvas.
+
+Boot animation
+--------------
+  apps.json has an "intro" block: enabled and duration. It shows the Windows
+  mark and a spinner, with no wording. Set enabled to false to skip it; a
+  click or any key skips it once.
+
+Windows shell
+-------------
+  The desktop is laid out like Windows, not like a website. The taskbar is
+  centred: the four-square Start button, icon-only pinned and running apps,
+  then the tray (network, volume, battery, clock, show desktop). The Start
+  menu is a panel above the taskbar with a search field, a pinned grid, an
+  All apps list, the account and a power menu (Lock, Restart).
+
+  Right-click the wallpaper, a shortcut, the taskbar or a window title bar for
+  context menus: icon size (large/medium/small), sort, refresh, open Terminal,
+  display settings, snap and close. Windows keep their size, place and
+  maximised state. The site's own top bar, onboarding card and ad slots are
+  hidden while the desktop runs, and the default wallpaper is a Windows-style
+  bloom; a custom wallpaper from Settings replaces it.
+
+  css/desktop.css still owns the base look. The final section of
+  css/gp-apps.css ("19. Windows shell") is what makes the shell read as
+  Windows, and apps.json defaults.bar.autoHide is now false so the taskbar
+  stays put like a real one.
+
+App intros, one Settings window, image filter
+---------------------------------------------
+  Netflix and Crunchyroll play a short intro over the page when their window
+  opens: assets/video/movies-intro.mp4 (about 4s) and assets/video/anime-intro.mp4
+  (about 7s). The page loads underneath while the video runs; it ends on its own,
+  on a click, on a decode error, or after 12 seconds. Both files ship in the zip.
+
+  VidZee is the player: https://player.vidzee.wtf/embed/movie/{id} and
+  https://player.vidzee.wtf/embed/tv/{id}/{season}/{episode}. Grove's own
+  sources stay in its menu as fallbacks (see _vidzee.js above).
+
+  Spotify is pinned to the taskbar and opens Grove's Music module, the same page
+  the Music app uses; it no longer jumps to open.spotify.com through the
+  proxied browser. Task Manager and Settings are off the taskbar by default and
+  still open from the Start menu and the desktop.
+
+  Crunchyroll and YouTube use their real brand marks: icon type "paths" takes a
+  viewBox and a list of path/fill pairs, so multi-colour logos render as given.
+
+  Settings is now the only settings app. Its window has a left rail with
+  Personalisation and Site: the #gp-utility-control markup (accent colour,
+  wallpaper, image filter, window opacity, taskbar, motion, resets) sits in the
+  first pane, the site's #settings panel in the second. The separate Desktop
+  Settings app is gone; Personalise and Taskbar settings in the desktop context
+  menus open Settings.
+
+  The image filter is stored as settings.filter and settings.filterAmount and
+  applied as --gp-filter on the wallpaper layers (#gp-wallpaper and #custom-bg).
+  Values: none, blur, bright, dim, saturate, gray, sepia, contrast, with 0-100
+  strength.
+
+  Section 20 of css/gp-apps.css styles the Settings rail and panes, the intro
+  overlay and the filter.
+
+
+Taskbar and windows
+-------------------
+  One app is one button. A pinned app that is open keeps its pin lit instead of
+  growing a second chip, clicking it in front tucks the window away (the page
+  keeps running, so a film or a track carries on), and clicking it again brings
+  it back. Right-click a pin for Focus, New window, Minimise, Close and Unpin;
+  right-click a desktop icon for Open, Open new window and the pin toggle.
+  Every app that is its own page can run several windows at once.
+
+  The bar also carries a now-playing strip (css section 21, #gp-now in
+  app.html): cover, title, artist, play/pause and next, read straight from
+  Grove's Music page, which is the same origin, so the module needs no changes
+  of its own. It hides itself while nothing is playing and clicking it brings
+  the music window back.
+
+
+Firefox browser (pages/firefox.html)
+------------------------------------
+  Three files, no build step, no network fetch of their own beyond the icons
+  and pages you visit:
+
+    pages/firefox.html   the window: tab strip, address bar, bookmark bar,
+                         page area, side panel and the Inspect panel
+    pages/firefox.css    the whole look, including the docked Inspect panel
+    pages/firefox.js     every behaviour, in one IIFE
+
+  pages/apps.json gives the app the id "firefox" and the page above, so the
+  desktop opens this page instead of the old browser tab. The dock icon, the
+  desktop icon and the pin menu are unchanged.
+
+  Search engine
+    ENGINES near the top of pages/firefox.js holds the five engines. The chosen
+    key is kept in localStorage "ff.engine" and defaults to "duckduckgo"; the
+    engine icon, the address-bar placeholder, the new tab box ("Search with
+    DuckDuckGo") and the suggestion row are all painted from it, so changing the
+    picker changes all of them. DuckDuckGo's own icon service supplies the
+    engine icon and every site icon: https://icons.duckduckgo.com/ip3/<host>.ico
+
+  Proxy
+    One place: loadInto() in pages/firefox.js. It calls window.top.GP2.loadPage
+    (frame, url), which is js/gp.js - the same Scramjet + Wisp engine the rest
+    of the desktop uses - and falls back to assigning the URL directly when the
+    engine is not there. Nothing else in the page knows about the proxy, and the
+    engine's own settings stay in config.js. The toolbar's Proxy button turns
+    the route off for the page you are on and remembers it.
+
+    After every load the page reads the real address back out of the engine's
+    path, so following a link inside a page still shows the real URL, not the
+    proxy's, and the tab title and favicon follow it. window.open and
+    target="_blank" are redirected into tabs.
+
+  Kept between visits (localStorage, all under the "ff." prefix)
+    engine, zoom, proxy, dark, noImages, name, signedIn, bookmarks, history,
+    downloads.
+
+  Inspect
+    Ctrl+Shift+I (or Meta+Shift+I) toggles the panel; it also toggles while
+    focus is inside the loaded page, because the same shortcut is bound on each
+    page the browser loads. It inspects the active tab's document, which is on
+    this origin through the proxy, so the HTML tree, Styles, Layout, Console,
+    Debugger (script list and source) and Network (resource timings) read the
+    page itself, not this chrome. Console also catches the page's own console
+    calls and uncaught errors.
+
+  The player in the Movies module
+    pages/grove/_player.html is the frame that plays. The modules carry their
+    own Scramjet engine (pages/grove/study/sf-engine.js + sf-ctl.js), and it
+    rewrites any "~/sj/" address on a frame inside the module document to its
+    own relay host - sky-ndedu.cfd, which answers 404 - so a proxied address set
+    from there turns into a black frame. A separate document is out of its
+    reach, so pages/grove/_vidzee.js hands the VidZee address to _player.html,
+    which loads it through window.top.GP2 - the desktop's engine, the same one
+    the browser tab uses - and the embed plays proxied (address
+    /~/sj/<session>/<frame>/https%3A%2F%2Fplayer.vidzee.wtf%2F... on this
+    origin, video running).
+
+    If the engine is missing entirely, _player.html loads the address directly;
+    that is the only non-proxied path, and only when there is no engine.
+
+
+Web apps: Drawing, Soundboard, AI
+---------------------------------
+  Three app pages that show a site rather than drawing one:
+
+    pages/drawing.html   Kleki, straight from kleki.com, as a plain iframe.
+                         No proxy. Kleki answers with
+                         "content-security-policy: frame-ancestors 'self'",
+                         which the browser enforces, so a direct frame is
+                         refused and the canvas stays blank. The bar at the top
+                         has a Load through proxy button that hands the address
+                         to window.top.GP2 instead; it is off until pressed and
+                         Kleki then draws normally (verified: five canvases and
+                         the brush controls, proxied).
+
+    pages/frame.html     a page from the web in a window, used by the
+                         Soundboard and AI apps. The address arrives as
+                         ?url= and everything goes through
+                         window.top.GP2 - the same Scramjet + Wisp engine the
+                         browser tab uses - so sites that refuse to be framed
+                         (Duck.ai sends X-Frame-Options: SAMEORIGIN) open here.
+                         If the relay answers with its own error page the page
+                         retries up to three times before falling back to a
+                         direct load. With no engine at all it loads directly.
+
+  Wired in pages/apps.json by id, so the windows, dock entry and icon come from
+  apps.json unchanged:
+
+    drawing      pages/drawing.html
+    soundboard   pages/frame.html?url=https%3A%2F%2Fwww.myinstants.com%2Fen%2Findex%2Fus%2F
+    ai           pages/frame.html?url=https%3A%2F%2Fduck.ai%2F
+
+  Verified in the desktop: Soundboard shows MyInstants' trending page with its
+  pads (183 sound buttons) and AI shows Duck.ai with its model picker, input
+  box and Ask button, both loaded through /~/sj/ on this origin.
+
+  ---------------------------------------------------------------------------
+  Links (the backlinks) — Games → Library → Links
+  ---------------------------------------------------------------------------
+
+  The old link list lives in the Games app now, as the Links tab of the Steam
+  window (Featured, Library, Recent, Links). All 139 links, in 8 groups:
+  Fern 19, Gn-Math V2 25, GN-Math V1 24, DuckMath 61, Breeze 4, Xylora 1,
+  DogeUb 1, and New 4 (Achroma, Serum OS, Desync, Luminvex).
+
+  A card shows a name only - Fern, Fern-1, Fern-2, Achroma, Serum OS - never a
+  URL or a host, and a dot beside it: green answered the last reachability
+  check, red did not, grey has not been checked. The footer carries the totals
+  and the time of the check. URLs live only inside the encrypted file and
+  inside the hidden about:blank tab a card opens. Clicking one opens it through the about:blank cloak: a blank tab
+  is written with one full-page frame and the frame is pointed at the target
+  with location.replace, so the tab's address, title and history keep saying
+  about:blank instead of the link.
+
+  The list is data, not code. js/backlinks.js reads config.js:
+
+    backlinkSources: ["links.locked.json", "links.json"],  // first that answers
+    backlinkKey: "quaix",                                  // key for the locked file
+
+  Two shapes ship in gp2/, same 139 links:
+
+    links.json         plain JSON, editable: {"sections":[{"title":"Fern",
+                       "links":[{"name":"…","url":"https://…","note":"NEW"}]}]}
+                       The older line format ("# Section", one URL per line,
+                       "|N" for NEW) is accepted too.
+
+    links.locked.json  the whole list as one JSON: {"enc":"xor","key":"quaix",
+                       "count":139,"data":"<base64>"}. The data is the line
+                       text XOR-ed with the key, so no URL is readable in the
+                       repository. It carries its own key and counts, and the
+                       player decodes it in the browser.
+
+  Extracting the list from a single-file page, and locking it
+
+    node scripts/links-tool.mjs extract game-paradise.html gp2/links.json
+    node scripts/links-tool.mjs encrypt gp2/links.json gp2/links.locked.json
+    node scripts/links-tool.mjs decrypt gp2/links.locked.json restored.json
+    node scripts/links-tool.mjs check gp2/links.json gp2/links.json
+
+  `extract` reads the page's own LNK_K/LNK_BLOB pair (default key "quaix"),
+  splits it on the "# Section" headers and writes one entry per URL. `encrypt`
+  turns any links JSON into the locked shape above; `decrypt` reverses either
+  the locked JSON or a raw base64 blob. `check` asks every URL for an answer
+  (10 at a time, two tries, 12s limit, redirects followed) and writes ok/status
+  plus a checked timestamp; a 2xx or 3xx is a green dot. No dependencies.
+
+  Hosting it somewhere else (GitHub + jsDelivr)
+
+    1. Put the file in any repository you own — the repository root works:
+         links.locked.json     (or links.json, or both)
+    2. Commit and push it to a branch (main) or a tag.
+    3. jsDelivr serves it as:
+         https://cdn.jsdelivr.net/gh/OWNER/REPO@main/links.locked.json
+       A commit hash or tag pins a version: @<sha> instead of @main.
+    4. Point config.js at it — that is the only edit the site needs:
+         backlinkSources: ["https://cdn.jsdelivr.net/gh/OWNER/REPO@main/links.locked.json"]
+
+  jsDelivr caches for hours. To force a refresh of @main, load
+  https://purge.jsdelivr.net/gh/OWNER/REPO@main/links.locked.json once, or
+  serve a version tag / commit hash instead of the branch.
+
+  Each line carries a display name and the check result:
+  url|N|Name|ok. That is how Serum OS, Desync and Luminvex stay distinguishable
+  even though all three are s3.amazonaws.com/index.html, and how a card knows
+  its dot. Without a name the label is built from the URL.
+
+  Verified in the desktop: all 8 groups and 139 cards rendered from the locked
+  file alone, the about:blank tab it opened reported the written title
+  "Home - Classroom" with the frame's src attribute empty, and decrypting the
+  locked file reproduces links.json exactly.
+
+Update (3.9 - setup tour, app lock, tab disguise)
+-------------------------------------------------
+  js/tour.js        NEW. Three jobs in one file, all optional and all stored
+                    in this browser:
+                      Tour      eight short steps that open the real apps
+                                behind the card (bar and launcher, Steam,
+                                Spotify and the player, windows). Next, Back
+                                and Skip never move, so skipping is one click;
+                                the arrow keys work too. Opens itself once,
+                                and again from Settings - Site - Setup.
+                      App lock  a PIN (4-8 digits) or a password, hashed with
+                                SHA-256 and salted, asked for before the
+                                desktop appears. "Remove the lock" on the lock
+                                screen clears it, since it is local only.
+                      Disguise  a tab title and favicon, plus a cover image
+                                shown when you leave the tab and come back.
+  css/tour.css      NEW. The tour card, the spotlight ring, the form bits,
+                    the disguise picker, the cover and the lock screen.
+  assets/disguise/  Where the pictures go (see README.txt there):
+                      disguise.png   one cover for every disguise
+                      favicon.svg    one favicon for every disguise
+                      <name>.png     a cover for one disguise only
+                      <name>.svg     a favicon for one disguise only
+                    Names: none, khan, search, docs, drive, slides, canvas,
+                    stmath, tci. Without a picture the cover is a plain page
+                    with the site's name, so it works before any upload.
+
+  Storage keys (all local, nothing is sent anywhere)
+    gp-tour-v3            "done" once the tour has been finished or skipped
+    gp-app-lock-v1        {kind, salt, hash, at} - SHA-256 of salt:value
+    gp-tab-disguise-v1    {id, at} - which preset is chosen
+
+  In the console
+    GPTour.open(0)                   start the tour at any step (0-7)
+    GPTour.reset()                   make it open by itself next load
+    GPAppLock.lock()                 lock now, if a PIN is set
+    GPAppLock.clear()                forget the PIN
+    GPTabDisguise.set("docs")        choose a disguise, "" or null for none
+    GPTabDisguise.show()             show the cover now
+    GPTabDisguise.clear()            turn it off
+
+  Notes
+    - The disguise is re-imposed if the site's own title/icon code changes it,
+      so the tab keeps the name you picked.
+    - Clicking into a game or a proxied page inside the desktop does not count
+      as leaving the site, so the cover stays down for it.
+    - The old sidebar tour in app.html is retired; its boot is now empty and
+      js/tour.js is the only tour.
+
+Update (3.10 - News, Blender, games as apps)
+============================================
+
+  Two new apps, both just entries in apps.json:
+    news      https://good-newspaper.com/ as a plain iframe (module "web")
+    blender   https://blender.gessa.ai/ through the proxy: the app points at
+              pages/frame.html?url=..., which loads the page with the desktop's
+              own Scramjet + Wisp engine, so a site that is not meant to be
+              framed still opens in a window.
+  An app of this kind is:
+    { "id": "...", "kind": "module", "module": "web",
+      "url": "https://...", "proxy": false|true }
+  js/gp-apps.js builds it (modules.web); css/gp-apps.css styles .gp-web-frame.
+  Both are on the desktop, in the launcher (News under Work, Blender under
+  Play) and in the Store.
+
+  Steam games are apps now
+    - Playing a game opens its own window: the game's name on the title bar,
+      its cover as the icon, minimise / full screen / maximise / close, all
+      eight resize grips, and its own button on the bar while it runs.
+      One window per game; launching it again brings that window back.
+      Closing ends the game, minimising keeps it running.
+    - The window is the plain console shape: a 32px bar with the game's name
+      and minimise / maximise / close, no icon, no fourth button. Maximised it
+      takes the whole screen and the taskbar floats over it.
+    - Every Steam launch lands here: the library cards' own openg4mes() call is
+      wrapped, and card clicks are caught in the capture phase before the old
+      in-window viewer sees them.
+    - Right-click the game window, or its button on the bar, for
+      "Open in an about:blank tab": the game opens in a blank tab through the
+      same cloak the link lists use (js/backlinks.js), so the address bar, the
+      title and the history keep saying about:blank.
+    - Steam cards and the featured game have a right-click menu: Play, Open in
+      an about:blank tab, Add to home, Add to taskbar. The two buttons under
+      every card do the same thing and now read "Add to home" and
+      "Add to taskbar".
+    - Pinned games behave like apps: cover button, a rail while running, focus
+      or minimise on click, and a menu with Focus, Minimise, Close,
+      Open in an about:blank tab and Remove.
+    Where it lives: js/desktop.js - launchGame(), gameApp(), gameFrame(),
+  openGameBlank(), openGameApp(), unpinGame(), gamePinMenu(), dockChipMenu(),
+  addFullButton(), toggleFull(). CSS: .gp-win:fullscreen and
+  .gp-win-body > .gp-game-frame in css/desktop.css.
+
+  In the console
+    GPDesktop.play("1v1")                       open a game by name
+    GPDesktop.launchGame(gameObject)            open a game's window
+    GPDesktop.openGameBlank(gameObject)         the about:blank tab
+    GPDesktop.pinGame(gameObject, "bar")        add it to the taskbar
+    GPDesktop.unpinGame(gameObject, "desktop")  take it off the home screen
+    GPDesktop.openGame(gameObject)              focus / minimise its window
+
+  Tab disguise images
+    Both names now work for a picture: the short id and the site's own name,
+    so khan.png, khan-academy.png, khan.svg and khan-academy.svg are all
+    picked up. A per-site SVG wins over favicon.svg, and the chosen icon is
+    kept when the disguise is re-imposed (it used to fall back to the
+    generated letter badge after a few seconds).
+
+Addendum (3.10.1) - fixes
+=========================
+
+  Game window
+    Bar is 32px: name left, minimise / maximise / close right. The app icon is
+    hidden and the Full screen button from 3.10 is gone. Maximised, the window
+    is 100% of the screen and #gp-taskbar (z-index 120, above the window layer
+    at 20) floats over it. css/desktop.css, the ".gp-win.is-game" block.
+
+  Launching
+    The library cards call app.html's openg4mes(name, url), which opened the
+    old viewer. desktop.js hookSteamLaunch() wraps window.openg4mes and adds a
+    capture-phase click listener that resolves the card's name against the
+    page's DATA map and opens the game window instead. The viewer stays hidden.
+
+  1v1.LOL
+    Removed from steam.featured in apps.json (game page and cover both 404).
+    loadState() purges a saved pin once (state.migrated 2), then allows it again.
+
+  Icons
+    Cover art where there is one, gameGlyph() (a controller) where there is
+    not - on bar buttons, home-screen shortcuts and the window icon. No letter
+    fallbacks anywhere.
+
+Addendum (3.10.2) - proxy and tab disguise
+==========================================
+
+  Run the Node dev server
+    npm ci
+    npm run dev            # node _dev/serve.mjs
+
+    serve.mjs answers the WebSocket at /wisp/ (@mercuryworkshop/wisp-js) and
+    sends COOP/COEP, which the scramjet engine needs (libcurl wasm wants
+    SharedArrayBuffer). The engine only becomes "Ready", and only then does the
+    service worker route /~/sj/<session>/<client>/<url>, with that server up.
+    _dev/serve.py is a plain file server: no wisp, no isolation, no proxy.
+
+  Tab disguise
+    The cloak lives in app.html: cloakPresets (16 entries with the real page
+    titles and favicons), applyCloakPreset(), applyManualCloak(), resetCloak(),
+    all saved under localStorage cloakPreset / cloakCustomTitle /
+    cloakCustomFavicon. js/tour.js no longer keeps a second list: its step and
+    the Setup card read cloakPresets and call applyCloakPreset / resetCloak.
+    Deleted with the duplicate: PRESETS, markFavicon, letterFavicon,
+    faviconCandidates/probeFavicon (the 404s), impose/watchTitle and the
+    cover overlay.
+
+Addendum (3.10.3) - game launch, wallpapers, the short tour
+
+  Games
+    The library is HTML files on jsDelivr, and jsDelivr answers .html with
+    content-type: text/plain. A frame pointed at that address paints the source
+    code, which is what "it opens and does not launch" was. js/desktop.js now
+    fetches the game's HTML and writes it into the window (srcdoc), with a
+    <base href> of the game's own folder added so its scripts, styles and
+    assets still resolve. The frame element is only the container: a game's own
+    CSS cannot repaint the desktop, and the loader pages that call
+    document.write() draw themselves instead of wiping the site.
+    The window key is the game's URL, not its title, so the Steam card, the
+    taskbar chip, a desktop shortcut and app.html's openg4mes(name, url) all
+    reach the same window. That was the "opens twice" bug.
+
+  Wallpapers
+    js/wallpapers.js holds the 42 presets from the single-file build, unchanged
+    and in the same order. They are a grid in the tour's second step and under
+    Settings -> Appearance (desktop.js buildWallpaperGrid), painted into
+    #custom-bg through the same setting the URL box writes. The tour talks to
+    the desktop through GPDesktop.wallpaper(url) rather than touching its
+    storage.
+
+  The tour
+    Five steps, one card: Welcome to Game Paradise, Make it yours, Disguise the
+    tab, Lock it if you want, That is the tour. 552px wide, the mark top-left,
+    Skip top-right, dots bottom-left, a white pill bottom-right, and the card
+    scrolls as one piece on a short window so a row is never cut in half.
+    Settings -> Setup opens it again (0), the disguise step (2) or the lock
+    step (3).
+
+  Tab disguise, including None
+    The picker is the site's own cloakPresets, with short labels (Classroom,
+    Docs, Drive...). None calls the new cloakNone(): it clears cloakPreset,
+    cloakCustomTitle and cloakCustomFavicon, sets the title to
+    "Game-Paradise V2" and the favicon to the inline games mark. The site's
+    resetCloak() sets a green "C" and "Home - Classroom", which is a disguise
+    of its own, so None does not use it.
+
+Update (3.11.0 - genres, descriptions, Steam library)
+-----------------------------------------------------
+Two generated data files and two hand-written ones were added; nothing that was
+already here was edited.
+
+  _dev/build-game-meta.mjs
+                    The generator. Reads the feeds cached in _dev/data/ (the
+                    twelve JSON libraries app.html loads, downloaded once) plus
+                    _dev/data/yukios.json and game-paradise.json (the site's own
+                    list), classifies every title and writes the two files
+                    below. Run it with:
+                      node _dev/build-game-meta.mjs
+                    _dev/ is not shipped; the zip excludes it.
+
+  js/game-meta.js   window.GAME_META: one entry per title, keyed by the name
+                    lowercased with punctuation stripped, as [genre, "tag|tag"].
+                    18 genres (Action, Adventure, Arcade, Fighting, Horror, Idle,
+                    Platformer, Puzzle, Racing, Rhythm, RPG, Sandbox, Shooter,
+                    Simulation, Sports, Strategy, Survival, Other) and attribute
+                    tags (Multiplayer, 2 Player, Physics, Pixel, Retro, .io, ...).
+                    Built from the feed categories, a curated table for the
+                    popular titles, franchise rules (Pokemon, Sonic, Mario, FNF,
+                    Papa's, Vex, Geometry Dash, ...) and keyword rules over the
+                    title and description.
+
+  js/game-desc.js   window.GAME_DESC: real descriptions only, 1,748 of them from
+                    the feeds plus the YukiOS write-ups. Loaded on first open of
+                    the Steam window, not with the page. Titles missing here get
+                    a line composed from their genre by js/steam.js.
+
+  js/steam.js       window.GPSteam. Collects DATA from the feeds app.html already
+                    loads, dedupes by name, and mounts the Steam library: search,
+                    sort, genre/tag chips, capsule grid with paging, and the
+                    store-page detail pane (banner, tags, description, Play, Open
+                    in a new tab, Add to home, More <genre> games).
+
+  css/steam.css     All of the above, scoped under .gs and .gp-steam.
+
+The desktop mounts it from buildSteam() in js/desktop.js: the Library section
+becomes the new grid, the original panel moves to a Sources section below Links
+so its source tabs and favourites still work, and the window opens wide.
+
+  js/home-games.js  window.GP_PEAK: the shortlist the front page and the Steam hero
+                    rotate through (Roblox, Escape Road 3, Minecraft, Minecraft
+                    Launcher, Geometry Dash, OneShot, Plague Inc, FIFA 11, Basket
+                    Bros, Retro Bowl, 1v1.LoL, Subway Surfers, Slope, Among Us,
+                    OvO) with their CDN URLs and covers. Six tiles, one new game
+                    every seven seconds. It also takes over the page's own
+                    renderHomeG4mes() so its stash requests cannot refill the row
+                    a second later.
+
+  assets/minecraft-launcher.webp
+                    The Minecraft Launcher's cover: the Minecraft key art (720x1080
+                    poster, cropped by the tiles). Used by the peak rotation and the library,
+                    and listed by name in game-paradise.json so the row and the
+                    Steam store page both find it.

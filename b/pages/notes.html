@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vault Notes</title>
+<style>
+:root{--bg:#000;--pn:#0a0a0b;--pn2:#111113;--bd:#1f1f23;--tx:#ededf0;--mu:#85858f;--ac:#8b7cff;--as:rgba(139,124,255,.14);--hv:#17171a;color-scheme:dark}
+[data-t=light]{--bg:#f6f6f4;--pn:#fff;--pn2:#f0f0ed;--bd:#e2e2dd;--tx:#18181b;--mu:#707078;--ac:#5b4bdb;--as:rgba(91,75,219,.1);--hv:#ecece8;color-scheme:light}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--bd) transparent}html,body{height:100%;margin:0}
+body{font:15px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx);display:flex;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}svg{flex-shrink:0}
+button{background:var(--pn2);border:1px solid var(--bd);border-radius:9px;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s;white-space:nowrap}
+button:hover{background:var(--hv);border-color:#33333a}button.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}button.pri:hover{filter:brightness(1.1)}
+.ib{background:transparent;border-color:transparent;padding:0;width:34px;height:34px;justify-content:center;color:var(--mu)}.ib:hover{color:var(--tx);background:var(--hv)}.ib.on{color:var(--ac);background:var(--as)}
+input,select{background:var(--pn2);border:1px solid var(--bd);border-radius:9px;padding:7px 10px;outline:0}input:focus,select:focus{border-color:var(--ac)}
+#side{width:310px;background:var(--pn);border-right:1px solid var(--bd);display:flex;flex-direction:column;flex-shrink:0;padding:14px 10px 10px;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px;letter-spacing:.2px;padding:0 6px;color:var(--tx)}.brand svg{color:var(--ac)}.brand .ib{margin-left:auto}
+.sbar{position:relative;margin:0 4px}.sbar svg{position:absolute;left:11px;top:9px;color:var(--mu)}.sbar input{width:100%;padding-left:36px;background:var(--bg)}
+#new{margin:0 4px;justify-content:center;padding:10px}
+#list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:3px}
+.it{padding:11px 13px;border-radius:11px;cursor:pointer;border:1px solid transparent}.it:hover{background:var(--hv)}.it.on{background:var(--as);border-color:var(--ac)}
+.it .t{display:flex;align-items:center;gap:6px;color:var(--ac)}.it .t svg{width:14px;height:14px}.it b{color:var(--tx);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it p{margin:3px 0 0;color:var(--mu);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}.it small{color:var(--mu);font-size:11px;opacity:.7}
+#side footer{border-top:1px solid var(--bd);padding:12px 4px 2px;display:flex;flex-direction:column;gap:8px}
+.lbl{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--mu)}#side footer button{justify-content:center;width:100%}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mu);cursor:pointer}.chk input{accent-color:var(--ac);width:15px;height:15px}
+#main{flex:1;display:flex;flex-direction:column;min-width:0}
+#top{display:flex;gap:4px;padding:12px 20px 6px;align-items:center}
+#title{flex:1;font-size:26px;font-weight:700;border:0;background:transparent;min-width:0;padding:4px 0}#title:focus{border:0}
+#tb{display:flex;gap:2px;padding:6px 14px;margin:4px 20px 0;align-items:center;overflow-x:auto;background:var(--pn);border:1px solid var(--bd);border-radius:12px;flex-shrink:0}
+#tb .g{display:flex;gap:2px;align-items:center;padding:0 6px;border-right:1px solid var(--bd)}#tb .g:last-child{border:0}
+#tb select{width:96px;padding:5px 6px;font-size:13px;background:transparent;border-color:transparent}#tb select:hover{background:var(--hv)}
+#tb button{padding:0;min-width:32px;height:32px;justify-content:center;background:transparent;border-color:transparent;color:var(--tx);font-size:13px}#tb button:hover{background:var(--hv)}
+#tb .acc{padding:0 11px;color:var(--ac);border-color:var(--ac);margin-left:4px}
+.sw{position:relative;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;cursor:pointer;font-weight:700}.sw:hover{background:var(--hv)}.sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;padding:0}
+#wrap{flex:1;overflow:auto;padding:10px 20px 20px}
+#ed{max-width:800px;margin:0 auto;min-height:100%;padding:24px 8px 140px;outline:0;font-size:17px;line-height:1.75;word-break:break-word}
+#ed:empty:before{content:"Start writing…";color:var(--mu)}#ed h1{font-size:2em;margin:.6em 0 .3em}#ed h2{font-size:1.5em;margin:.6em 0 .3em}
+#ed img{max-width:100%;height:auto;border-radius:10px;margin:6px 0}#ed a{color:var(--ac)}#ed hr{border:0;border-top:1px solid var(--bd);margin:1.2em 0}::selection{background:var(--ac);color:#fff}
+#lv{display:none;text-align:center;margin:12vh auto 0;color:var(--mu);max-width:320px}#lv .ic{width:84px;height:84px;border-radius:50%;background:var(--as);color:var(--ac);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}#lv .ic svg{width:38px;height:38px}#lv h3{color:var(--tx);margin:0 0 6px}
+#st{padding:8px 24px;font-size:12px;color:var(--mu);border-top:1px solid var(--bd)}
+dialog{background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:22px;max-width:94vw;width:380px;box-shadow:0 20px 60px #000a}
+dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}dialog h3{margin:0;font-size:18px}dialog label{display:block;margin:12px 0 0;font-size:13px;color:var(--mu)}dialog label input{display:block;width:100%;margin-top:5px;color:var(--tx);padding:10px}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}.mu{color:var(--mu);font-size:13px;margin:6px 0 0}
+dialog:has(#cv){width:auto}#cv{background:#fff;border:1px solid var(--bd);border-radius:10px;touch-action:none;max-width:100%;cursor:crosshair}
+#menu{display:none}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;padding:10px 20px;border-radius:30px;opacity:0;transition:.3s;pointer-events:none;z-index:99;font-weight:500;box-shadow:0 8px 30px #0008}
+@media(max-width:760px){#side{position:fixed;inset:0 auto 0 0;z-index:5;transform:translateX(-105%);transition:.25s;width:86%;box-shadow:0 0 50px #000}#side.open{transform:none}#menu{display:inline-flex}#top{padding:10px 10px 4px}#tb{margin:4px 10px 0}#wrap{padding:6px 12px}#title{font-size:21px}}
+@media print{#side,#top,#tb,#st{display:none}}
+</style></head><body>
+<aside id="side">
+ <div class="brand"><i data-i="shield"></i><span>Vault Notes</span><button class="ib" id="theme" title="Toggle light / black theme"><i data-i="moon"></i></button></div>
+ <div class="sbar"><i data-i="search"></i><input id="q" placeholder="Search notes"></div>
+ <button class="pri" id="new"><i data-i="plus"></i>New note</button>
+ <div id="list"></div>
+ <footer>
+  <div class="lbl">Backup</div>
+  <button id="exE"><i data-i="lock"></i>Export encrypted</button>
+  <div class="two"><button id="exP"><i data-i="download"></i>Plain</button><button id="imp"><i data-i="upload"></i>Import</button></div>
+  <label class="chk"><input type="checkbox" id="al">Auto-lock after 3 min idle</label>
+  <input type="file" id="impf" accept=".json" hidden>
+ </footer>
+</aside>
+<section id="main">
+ <div id="top"><button class="ib" id="menu"><i data-i="menu"></i></button><input id="title" placeholder="Untitled">
+  <button class="ib" id="pin" title="Pin"><i data-i="pin"></i></button>
+  <button class="ib" id="lk" title="Lock with PIN / password"><i data-i="lock"></i></button>
+  <button class="ib" id="ulk" title="Remove lock" hidden><i data-i="unlock"></i></button>
+  <button class="ib" id="exn" title="Download this note as HTML"><i data-i="file"></i></button>
+  <button class="ib" id="del" title="Delete note"><i data-i="trash"></i></button></div>
+ <div id="tb">
+  <div class="g"><select id="ff" title="Font"></select><select id="fs" title="Size"></select></div>
+  <div class="g"><button data-c="bold" title="Bold"><b>B</b></button><button data-c="italic" title="Italic"><i style="font-family:serif">I</i></button><button data-c="underline" title="Underline"><u>U</u></button><button data-c="strikeThrough" title="Strikethrough"><s>S</s></button>
+   <label class="sw" title="Text color">A<input type="color" id="fc" value="#ffffff"></label><label class="sw" title="Highlight"><i data-i="hl"></i><input type="color" id="hc" value="#ffe44d"></label></div>
+  <div class="g"><button data-c="formatBlock" data-v="h1">H1</button><button data-c="formatBlock" data-v="h2">H2</button><button data-c="formatBlock" data-v="p" title="Paragraph">¶</button></div>
+  <div class="g"><button data-c="insertUnorderedList" title="Bullets"><i data-i="list"></i></button><button data-c="insertOrderedList" title="Numbered">1.</button>
+   <button data-c="justifyLeft"><i data-i="al"></i></button><button data-c="justifyCenter"><i data-i="ac"></i></button><button data-c="justifyRight"><i data-i="ar"></i></button></div>
+  <div class="g"><button id="lnk" title="Link"><i data-i="link"></i></button><button data-c="insertHorizontalRule" title="Divider"><i data-i="minus"></i></button><button data-c="removeFormat" title="Clear formatting"><i data-i="x"></i></button>
+   <button data-c="undo" title="Undo"><i data-i="undo"></i></button><button data-c="redo" title="Redo"><i data-i="redo"></i></button></div>
+  <div class="g"><button class="acc" id="img"><i data-i="image"></i>Image</button><button class="acc" id="drw"><i data-i="pen"></i>Draw</button><input type="file" id="imgf" accept="image/*" multiple hidden></div>
+ </div>
+ <div id="wrap"><div id="ed" contenteditable="true" spellcheck="true"></div>
+  <div id="lv"><div class="ic"><i data-i="lock"></i></div><h3>This note is locked</h3><p class="mu" style="margin-bottom:18px">Enter its PIN or password to read and edit it.</p><button class="pri" id="unl" style="margin:auto">Unlock</button></div></div>
+ <div id="st"></div>
+</section>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),te=new TextEncoder(),td=new TextDecoder(),ed=$('#ed');
+const b64=u=>{u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const P={plus:'M12 5v14M5 12h14',search:'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-4.3-4.3',pin:'M12 17v5M9 3h6l-1 6 3 4H7l3-4z',lock:'M6 11h12v10H6zM8 11V7a4 4 0 018 0v4',unlock:'M6 11h12v10H6zM8 11V7a4 4 0 017.5-1.5',download:'M12 3v12m0 0l-4-4m4 4l4-4M4 21h16',upload:'M12 15V3m0 0L8 7m4-4l4 4M4 21h16',trash:'M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3',moon:'M21 13A9 9 0 1111 3a7 7 0 0010 10z',menu:'M4 6h16M4 12h16M4 18h16',list:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',al:'M4 6h16M4 12h10M4 18h16',ac:'M4 6h16M7 12h10M4 18h16',ar:'M4 6h16M10 12h10M4 18h16',link:'M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1',minus:'M5 12h14',x:'M6 6l12 12M18 6L6 18',undo:'M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3',redo:'M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3',image:'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M9 9h.01',pen:'M4 20l4-1L19 8a2.8 2.8 0 00-4-4L4 16zM14 6l4 4',file:'M6 3h8l5 5v13H6zM14 3v5h5',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',hl:'M4 21h16M8 16l8-11 3 2-8 11H8z'};
+const ic=n=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${P[n]}"/></svg>`;
+document.querySelectorAll('[data-i]').forEach(e=>e.outerHTML=ic(e.dataset.i));
+const ITER=250000;
+async function key(pw,salt){const m=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function enc(k,str){const iv=crypto.getRandomValues(new Uint8Array(12));return{iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,te.encode(str)))}}
+async function dec(k,o){return td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(o.iv)},k,unb(o.ct)))}
+const clean=h=>{const d=new DOMParser().parseFromString(h||'','text/html');d.querySelectorAll('script,iframe,object,embed,link,meta,style').forEach(e=>e.remove());
+ d.body.querySelectorAll('*').forEach(e=>[...e.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))e.removeAttribute(a.name)}));return d.body.innerHTML};
+const text=h=>new DOMParser().parseFromString(h||'','text/html').body.textContent.trim();
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,2500)};
+const download=(name,data,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms)}};
+
+/* ---------- dialog helper ---------- */
+function ask(title,fields,ok='OK',msg=''){return new Promise(r=>{const d=document.createElement('dialog');
+ d.innerHTML=`<form method="dialog"><h3 style="margin:0">${title}</h3><p class="mu">${msg}</p>${fields.map(f=>`<label>${f.l}<input name="${f.n}" type="${f.t||'password'}" ${f.min?`minlength="${f.min}"`:''} required autocomplete="off"></label>`).join('')}<div class="row"><button value="x" formnovalidate>Cancel</button><button value="ok" class="pri">${ok}</button></div></form>`;
+ document.body.appendChild(d);d.addEventListener('close',()=>{const v=d.returnValue==='ok'?Object.fromEntries(new FormData(d.querySelector('form'))):null;d.remove();r(v)});
+ d.showModal();d.querySelector('input')?.focus()})}
+
+/* ---------- state ---------- */
+let notes=[],cur=null,sess={},rng=null;
+try{notes=JSON.parse(localStorage.getItem('vn1')||'[]')}catch(e){}
+const N=()=>notes.find(n=>n.id===cur);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+async function snapshot(){const out=[];for(const n of notes){if(n.enc){const s=sess[n.id];if(s&&s.dirty){Object.assign(n.enc,await enc(s.k,s.html));s.dirty=false}out.push({...n,html:''})}else out.push(n)}return out}
+const persist=debounce(async()=>{try{localStorage.setItem('vn1',JSON.stringify(await snapshot()))}catch(e){toast('Storage full or blocked – export a backup!')}},400);
+
+/* ---------- list ---------- */
+function renderList(){const q=$('#q').value.toLowerCase(),L=$('#list');L.innerHTML='';
+ [...notes].sort((a,b)=>(b.pin||0)-(a.pin||0)||b.updated-a.updated).filter(n=>{if(!q)return true;
+  return (n.title||'').toLowerCase().includes(q)||(!n.enc&&text(n.html).toLowerCase().includes(q))||(n.enc&&sess[n.id]&&text(sess[n.id].html).toLowerCase().includes(q))}).forEach(n=>{
+  const d=document.createElement('div');d.className='it'+(n.id===cur?' on':'');
+  const unl=n.enc&&sess[n.id],p=n.enc?(unl?text(sess[n.id].html).slice(0,90):'Locked note'):(text(n.html).slice(0,90)||(n.html.includes('<img')?'Image':'Empty note'));
+  d.innerHTML=`<div class="t">${n.pin?ic('pin'):''}${n.enc?ic(unl?'unlock':'lock'):''}<b>${esc(n.title||'Untitled')}</b></div><p>${esc(p)}</p><small>${new Date(n.updated).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</small>`;
+  d.onclick=()=>{open(n.id);$('#side').classList.remove('open')};L.appendChild(d)})}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- open / save ---------- */
+function open(id){cur=id;const n=N();if(!n){$('#title').value='';ed.innerHTML='';return}
+ const locked=n.enc&&!sess[id];$('#title').value=n.title||'';$('#title').disabled=locked;
+ ed.style.display=locked?'none':'block';$('#tb').style.opacity=locked?.4:1;$('#tb').style.pointerEvents=locked?'none':'';
+ ed.innerHTML=locked?'':clean(n.enc?sess[id].html:n.html);
+ $('#lk').classList.toggle('on',!!(n.enc&&!locked));$('#lk').title=n.enc?'Lock now':'Lock with PIN / password';$('#ulk').hidden=!(n.enc&&!locked);
+ $('#pin').classList.toggle('on',!!n.pin);stats();renderList()}
+function save(){const n=N();if(!n||(n.enc&&!sess[n.id]))return;const h=ed.innerHTML;
+ if(n.enc){sess[n.id].html=h;sess[n.id].dirty=true}else n.html=h;
+ n.title=$('#title').value;n.updated=Date.now();stats();persist();renderListD();bump()}
+const renderListD=debounce(renderList,300);
+function stats(){const t=text(ed.innerHTML),w=t?t.split(/\s+/).length:0;$('#st').textContent=`${w} words · ${t.length} chars · ${notes.length} notes · ${N()?.enc?'AES-256-GCM locked note':'autosaved locally'}`}
+ed.addEventListener('input',save);$('#title').addEventListener('input',save);$('#q').addEventListener('input',renderList);
+$('#new').onclick=()=>{const n={id:uid(),title:'',html:'',updated:Date.now()};notes.push(n);persist();open(n.id);$('#title').focus();$('#side').classList.remove('open')};
+$('#del').onclick=()=>{if(N()&&confirm('Delete this note permanently?')){notes=notes.filter(n=>n.id!==cur);delete sess[cur];persist();open(notes[0]?.id)}};
+$('#pin').onclick=()=>{const n=N();if(n){n.pin=n.pin?0:1;persist();open(cur)}};
+$('#menu').onclick=()=>$('#side').classList.toggle('open');
+
+/* ---------- per-note lock ---------- */
+$('#lk').onclick=async()=>{const n=N();if(!n)return;
+ if(n.enc){await persist();await new Promise(r=>setTimeout(r,500));delete sess[n.id];return open(n.id)}
+ const v=await ask('Lock this note',[{n:'a',l:'PIN or password (min 4 chars)',min:4},{n:'b',l:'Repeat it'}],'Lock','Content will be encrypted with AES-256-GCM. If you forget it, the note cannot be recovered.');
+ if(!v)return;if(v.a!==v.b)return toast('Entries do not match');
+ const salt=crypto.getRandomValues(new Uint8Array(16)),k=await key(v.a,salt);
+ sess[n.id]={k,html:ed.innerHTML,dirty:true};n.enc={s:b64(salt),iv:'',ct:''};n.html='';await persist();open(n.id);toast('Note locked (currently unlocked for this session)')};
+$('#ulk').onclick=()=>{const n=N();if(n&&confirm('Remove the lock and store this note unencrypted?')){n.html=sess[n.id].html;n.enc=null;delete sess[n.id];persist();open(n.id)}};
+async function unlock(){const n=N();if(!n)return;const v=await ask('Unlock note',[{n:'p',l:'PIN or password'}],'Unlock');if(!v)return;
+ try{const k=await key(v.p,unb(n.enc.s));sess[n.id]={k,html:await dec(k,n.enc),dirty:false};open(n.id)}catch(e){toast('Wrong PIN / password')}}
+$('#unl').onclick=unlock;
+async function lockAll(){await persist();await new Promise(r=>setTimeout(r,600));sess={};open(cur);toast('Locked notes re-locked')}
+let idle;const al=$('#al');al.checked=localStorage.getItem('vnal')==='1';al.onchange=()=>{localStorage.setItem('vnal',al.checked?1:0);bump()};
+function bump(){clearTimeout(idle);if(al.checked&&Object.keys(sess).length)idle=setTimeout(lockAll,180000)}
+['mousemove','keydown','touchstart'].forEach(e=>document.addEventListener(e,debounce(bump,500)));
+
+/* ---------- editor toolbar ---------- */
+document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.rangeCount&&ed.contains(s.anchorNode))rng=s.getRangeAt(0).cloneRange()});
+function ex(c,v){ed.focus();if(rng){const s=getSelection();s.removeAllRanges();s.addRange(rng)}document.execCommand('styleWithCSS',false,true);document.execCommand(c,false,v);save()}
+const fonts={'Sans':'system-ui,sans-serif','Serif':'Georgia,serif','Mono':'"Courier New",monospace','Handwriting':'"Segoe Print","Bradley Hand","Comic Sans MS",cursive','Brush Script':'"Brush Script MT",cursive','Impact':'Impact,sans-serif','Palatino':'Palatino,"Book Antiqua",serif','Trebuchet':'"Trebuchet MS",sans-serif','Verdana':'Verdana,sans-serif','Typewriter':'"American Typewriter","Courier New",monospace'};
+$('#ff').innerHTML='<option value="">Font</option>'+Object.entries(fonts).map(([k,v])=>`<option value='${v}' style='font-family:${v}'>${k}</option>`).join('');
+$('#fs').innerHTML='<option value="">Size</option>'+[['Tiny',1],['Small',2],['Normal',3],['Medium',4],['Large',5],['Huge',6],['Giant',7]].map(([k,v])=>`<option value="${v}">${k}</option>`).join('');
+$('#ff').onchange=e=>{if(e.target.value)ex('fontName',e.target.value);e.target.value=''};
+$('#fs').onchange=e=>{if(e.target.value)ex('fontSize',e.target.value);e.target.value=''};
+$('#fc').oninput=e=>ex('foreColor',e.target.value);$('#hc').oninput=e=>ex('hiliteColor',e.target.value);
+$('#tb').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>ex(b.dataset.c,b.dataset.v));
+$('#lnk').onclick=async()=>{const v=await ask('Insert link',[{n:'u',l:'URL',t:'url'}],'Insert');if(v)ex('createLink',v.u)};
+
+/* ---------- images ---------- */
+function addImage(file){const fr=new FileReader();fr.onload=()=>{if(/gif|svg/.test(file.type))return ex('insertImage',fr.result);
+ const im=new Image();im.onload=()=>{const s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;
+  const x=c.getContext('2d');if(file.type!=='image/png'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);
+  ex('insertImage',c.toDataURL(file.type==='image/png'?'image/png':'image/jpeg',.85))};im.src=fr.result};fr.readAsDataURL(file)}
+$('#img').onclick=()=>$('#imgf').click();$('#imgf').onchange=e=>{[...e.target.files].forEach(addImage);e.target.value=''};
+ed.addEventListener('paste',e=>{const f=[...e.clipboardData.files].filter(f=>f.type.startsWith('image/'));if(f.length){e.preventDefault();f.forEach(addImage)}});
+ed.addEventListener('drop',e=>{const f=[...e.dataTransfer.files].filter(f=>f.type.startsWith('image/'));if(f.length){e.preventDefault();f.forEach(addImage)}});
+
+/* ---------- drawing ---------- */
+$('#drw').onclick=()=>{const d=document.createElement('dialog');
+ d.innerHTML=`<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><input type="color" id="dc" value="#000000" style="width:36px;padding:0"><label>Size <input type="range" id="dsz" min="1" max="40" value="4"></label><button id="dpen">Pen</button><button id="der">Eraser</button><button id="dun">Undo</button><button id="dcl">Clear</button></div>
+ <canvas id="cv" width="700" height="450"></canvas><div class="row"><button id="dx">Cancel</button><button class="pri" id="dok">Insert drawing</button></div>`;
+ document.body.appendChild(d);d.showModal();const c=d.querySelector('#cv'),x=c.getContext('2d');let erase=false,down=false,hist=[];
+ x.fillStyle='#fff';x.fillRect(0,0,700,450);x.lineCap=x.lineJoin='round';
+ const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*700/r.width,(e.clientY-r.top)*450/r.height]};
+ c.onpointerdown=e=>{hist.push(x.getImageData(0,0,700,450));if(hist.length>25)hist.shift();down=true;c.setPointerCapture(e.pointerId);const[a,b]=pos(e);x.beginPath();x.moveTo(a,b);x.lineTo(a+.1,b);x.strokeStyle=erase?'#fff':d.querySelector('#dc').value;x.lineWidth=d.querySelector('#dsz').value*(erase?3:1);x.stroke()};
+ c.onpointermove=e=>{if(!down)return;const[a,b]=pos(e);x.lineTo(a,b);x.stroke()};c.onpointerup=()=>down=false;
+ d.querySelector('#dpen').onclick=()=>erase=false;d.querySelector('#der').onclick=()=>erase=true;
+ d.querySelector('#dun').onclick=()=>{const h=hist.pop();if(h)x.putImageData(h,0,0)};
+ d.querySelector('#dcl').onclick=()=>{hist.push(x.getImageData(0,0,700,450));x.fillStyle='#fff';x.fillRect(0,0,700,450)};
+ d.querySelector('#dx').onclick=()=>{d.close();d.remove()};d.querySelector('#dok').onclick=()=>{const u=c.toDataURL('image/png');d.close();d.remove();ex('insertImage',u)}};
+
+/* ---------- export / import ---------- */
+$('#exP').onclick=async()=>{download('notes-plain.json',JSON.stringify({app:'vault-notes',v:1,enc:false,notes:await snapshot()}),'application/json');toast('Exported. Locked notes stay encrypted with their own PINs.')};
+$('#exE').onclick=async()=>{const v=await ask('Encrypted export',[{n:'a',l:'Export password (min 6 chars)',min:6},{n:'b',l:'Repeat password'}],'Export','Entire backup is encrypted with AES-256-GCM (PBKDF2, 250k iterations). Required to import it again.');
+ if(!v)return;if(v.a!==v.b)return toast('Passwords do not match');
+ const salt=crypto.getRandomValues(new Uint8Array(16)),k=await key(v.a,salt),e=await enc(k,JSON.stringify(await snapshot()));
+ download('notes-encrypted.json',JSON.stringify({app:'vault-notes',v:1,enc:true,iter:ITER,s:b64(salt),...e}),'application/json');toast('Encrypted backup downloaded')};
+$('#exn').onclick=()=>{const n=N();if(!n||(n.enc&&!sess[n.id]))return toast('Unlock the note first');
+ download((n.title||'note')+'.html',`<!doctype html><meta charset="utf-8"><title>${esc(n.title||'Note')}</title><h1>${esc(n.title||'')}</h1>${ed.innerHTML}`,'text/html')};
+$('#imp').onclick=()=>$('#impf').click();
+$('#impf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{let j=JSON.parse(await f.text()),list;
+  if(j.enc){const v=await ask('Encrypted backup',[{n:'p',l:'Password'}],'Decrypt');if(!v)return;list=JSON.parse(await dec(await key(v.p,unb(j.s)),j))}else list=j.notes;
+  list.forEach(n=>{n.id=uid();n.html=clean(n.html);notes.push(n)});await persist();open(list[0]?.id||cur);toast(`Imported ${list.length} notes`)}
+ catch(err){toast('Import failed – wrong password or invalid file')}};
+
+/* ---------- theme / init ---------- */
+const setT=t=>{document.documentElement.dataset.t=t;document.body.dataset.t=t;localStorage.setItem('vnt',t)};
+document.documentElement.dataset.t=localStorage.getItem('vnt')||'dark';
+$('#theme').onclick=()=>setT(document.documentElement.dataset.t==='dark'?'light':'dark');
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();persist();toast('Saved')}});
+if(!notes.length)notes.push({id:uid(),title:'Welcome',updated:Date.now(),html:'<h2>Welcome to Vault Notes</h2><p>Use the toolbar for <b>fonts</b>, colors, images and drawings. Lock any note with the lock button, and export encrypted backups from the sidebar.</p>'});
+open([...notes].sort((a,b)=>b.updated-a.updated)[0].id);
+</script></body></html>

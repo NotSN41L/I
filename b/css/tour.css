@@ -1,0 +1,1123 @@
+/* ==========================================================================
+   Game Paradise Desktop - setup tour, app lock and tab disguise
+   --------------------------------------------------------------------------
+   Everything here belongs to js/tour.js. The tour card has a fixed height and
+   a footer pinned to its bottom edge, so the Next button never moves between
+   steps - that is what makes skipping fast.
+
+   Colours fall back to the site accent so this file works with or without the
+   desktop layer (html.gp-os).
+   ========================================================================== */
+
+/* ==========================================================================
+   1. The tour
+   ========================================================================== */
+
+.gp-tour {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(3, 4, 7, 0.52);
+  backdrop-filter: blur(3px);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.gp-tour[hidden] {
+  display: none;
+}
+
+.gp-tour-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(620px, 94vw);
+  height: min(482px, 88vh);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, #12151d, #0b0d13);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(var(--accent-rgb, 255, 106, 0), 0.16);
+  color: #e9ecf4;
+  overflow: hidden;
+  animation: gp-tour-in 0.18s ease-out;
+}
+
+@keyframes gp-tour-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+
+.gp-tour-head {
+  padding: 22px 24px 0;
+  flex: 0 0 auto;
+}
+
+.gp-tour-step {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent, #ff6a00);
+  font-weight: 700;
+}
+
+.gp-tour-head h2 {
+  margin: 6px 0 0;
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: 0.1px;
+  color: #fff;
+}
+
+.gp-tour-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 24px 84px;
+  overscroll-behavior: contain;
+}
+
+.gp-tour-text {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(233, 236, 244, 0.78);
+}
+
+.gp-tour-tips {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.75;
+  color: rgba(233, 236, 244, 0.6);
+}
+
+.gp-tour-tips li::marker {
+  color: var(--accent, #ff6a00);
+}
+
+.gp-tour-hint {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgba(233, 236, 244, 0.45);
+}
+
+.gp-tour-hint.is-bad {
+  color: #ff9a9d;
+}
+
+.gp-tour-hint.is-ok {
+  color: #7ee2a8;
+}
+
+/* The footer is pinned: the buttons sit at the same pixels on every step. */
+.gp-tour-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px 0 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(8, 10, 15, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+.gp-tour-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 1 auto;
+  overflow: hidden;
+}
+
+.gp-tour-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background 0.15s ease, width 0.15s ease;
+}
+
+.gp-tour-dots i.is-on {
+  background: var(--accent, #ff6a00);
+}
+
+.gp-tour-dots i.is-on:last-child {
+  width: 14px;
+}
+
+.gp-tour-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.gp-tour-btn {
+  height: 34px;
+  min-width: 78px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e9ecf4;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+}
+
+.gp-tour-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.gp-tour-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.gp-tour-btn.is-ghost {
+  min-width: 62px;
+  background: transparent;
+  border-color: transparent;
+  color: rgba(233, 236, 244, 0.55);
+}
+
+.gp-tour-btn.is-ghost:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+
+.gp-tour-btn.is-primary {
+  width: 104px;
+  min-width: 104px;
+  border-color: transparent;
+  background: var(--accent, #ff6a00);
+  color: #100a04;
+  font-weight: 700;
+}
+
+.gp-tour-btn.is-primary:hover {
+  background: var(--accent, #ff6a00);
+  filter: brightness(1.08);
+}
+
+/* The ring that points at whatever the step is talking about. */
+.gp-tour-spot {
+  position: fixed;
+  z-index: 2147483390;
+  pointer-events: none;
+  border-radius: 16px;
+  border: 2px solid var(--accent, #ff6a00);
+  box-shadow: 0 0 0 9999px rgba(3, 4, 7, 0.55), 0 0 26px rgba(var(--accent-rgb, 255, 106, 0), 0.45);
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.gp-tour-spot.is-on {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   2. Form bits inside the tour
+   ========================================================================== */
+
+.gp-tour-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.gp-tour-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: rgba(233, 236, 244, 0.6);
+}
+
+.gp-tour-select,
+.gp-tour-input {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0a0c11;
+  color: #e9ecf4;
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.gp-tour-select {
+  flex: 1 1 auto;
+}
+
+.gp-tour-select:focus,
+.gp-tour-input:focus {
+  border-color: var(--accent, #ff6a00);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb, 255, 106, 0), 0.14);
+}
+
+.gp-tour-msg {
+  margin: 2px 0 0;
+  min-height: 15px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: rgba(233, 236, 244, 0.5);
+}
+
+.gp-tour-msg.is-ok {
+  color: #7ee2a8;
+}
+
+.gp-tour-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.gp-tour-row .gp-tour-btn {
+  min-width: 0;
+}
+
+/* ==========================================================================
+   3. The disguise picker
+   ========================================================================== */
+
+.gp-tour-picks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gp-tour-pick-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.gp-tour-pick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #e9ecf4;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gp-tour-pick:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.gp-tour-pick.is-on {
+  border-color: rgba(var(--accent-rgb, 255, 106, 0), 0.5);
+  background: rgba(var(--accent-rgb, 255, 106, 0), 0.1);
+}
+
+.gp-tour-pick-badge {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.gp-tour-pick-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+.gp-tour-pick-copy b {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #eef1f7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gp-tour-pick-copy i {
+  font-style: normal;
+  font-size: 10.5px;
+  color: rgba(233, 236, 244, 0.45);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gp-tour-preview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.gp-tour-preview-fav {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  background: transparent;
+}
+
+.gp-tour-preview-tab {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11.5px;
+  color: rgba(233, 236, 244, 0.72);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   4. The cover (what shows when you come back to the tab)
+   ========================================================================== */
+
+.gp-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.gp-cover[hidden] {
+  display: none;
+}
+
+.gp-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+}
+
+.gp-cover-img[hidden] {
+  display: none;
+}
+
+/* No picture in assets/disguise/ yet: a plain page with the site's name. */
+.gp-cover-fallback {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  color: #202124;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.gp-cover-fallback[hidden] {
+  display: none;
+}
+
+.gp-cover-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #e4e6ea;
+}
+
+.gp-cover-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.gp-cover-title {
+  font-size: 14px;
+  color: #3c4043;
+}
+
+.gp-cover-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 34px min(12vw, 140px);
+}
+
+.gp-cover-page i {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: #eceff3;
+}
+
+.gp-cover-page i.w90 {
+  width: 90%;
+}
+.gp-cover-page i.w85 {
+  width: 85%;
+}
+.gp-cover-page i.w80 {
+  width: 80%;
+}
+.gp-cover-page i.w75 {
+  width: 75%;
+}
+.gp-cover-page i.w70 {
+  width: 70%;
+}
+.gp-cover-page i.w60 {
+  width: 60%;
+}
+.gp-cover-page i.w50 {
+  width: 50%;
+}
+.gp-cover-page i.w40 {
+  width: 40%;
+}
+
+/* ==========================================================================
+   5. The lock gate
+   ========================================================================== */
+
+.gp-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 25%, #171b25, #05060a 70%);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.gp-gate[hidden] {
+  display: none;
+}
+
+.gp-gate-card {
+  width: min(340px, 92vw);
+  padding: 26px 24px 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(13, 16, 23, 0.96);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+  text-align: center;
+  color: #e9ecf4;
+}
+
+.gp-gate.is-shake .gp-gate-card {
+  animation: gp-gate-shake 0.32s ease;
+}
+
+@keyframes gp-gate-shake {
+  25% {
+    transform: translateX(-7px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+.gp-gate-mark {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent, #ff6a00);
+  background: rgba(var(--accent-rgb, 255, 106, 0), 0.12);
+}
+
+.gp-gate-mark svg {
+  width: 20px;
+  height: 20px;
+}
+
+.gp-gate-card h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.gp-gate-sub {
+  margin: 6px 0 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(233, 236, 244, 0.55);
+}
+
+.gp-gate-form {
+  display: flex;
+  gap: 8px;
+}
+
+.gp-gate-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: #080a0f;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  outline: none;
+}
+
+.gp-gate-input:focus {
+  border-color: var(--accent, #ff6a00);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb, 255, 106, 0), 0.15);
+}
+
+.gp-gate-go {
+  flex: 0 0 auto;
+  height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent, #ff6a00);
+  color: #100a04;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gp-gate-msg {
+  min-height: 16px;
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  color: #ff9a9d;
+}
+
+.gp-gate-reset {
+  margin-top: 4px;
+  padding: 4px 6px;
+  border: 0;
+  background: transparent;
+  color: rgba(233, 236, 244, 0.35);
+  font: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.gp-gate-reset:hover {
+  color: rgba(233, 236, 244, 0.7);
+}
+
+/* ==========================================================================
+   6. The Settings card
+   ========================================================================== */
+
+.gp-setup-note {
+  margin: 8px 0 12px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #aaa;
+}
+
+.gp-setup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 12.5px;
+  color: #d6d8de;
+}
+
+.gp-setup-btn {
+  flex: 0 0 auto;
+  max-width: 60%;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #eef1f7;
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gp-setup-btn:hover {
+  border-color: var(--accent, #ff6a00);
+  color: #fff;
+}
+
+@media (max-width: 520px) {
+  .gp-tour-card {
+    height: min(520px, 92vh);
+  }
+
+  .gp-tour-scroll {
+    padding-bottom: 76px;
+  }
+
+  .gp-tour-foot {
+    height: 58px;
+    padding: 0 10px 0 16px;
+  }
+
+  .gp-tour-btn {
+    min-width: 62px;
+    padding: 0 10px;
+  }
+
+  .gp-tour-btn.is-primary {
+    width: 88px;
+    min-width: 88px;
+  }
+
+  .gp-tour-dots {
+    display: none;
+  }
+}
+
+/* The disguise picks show the cloak's real favicons, not a drawn letter. */
+.gp-tour-pick-badge,
+.gp-tour-preview-fav {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.gp-tour-note {
+  margin: 0;
+  color: var(--muted, #9aa4b2);
+  font-size: 13px;
+}
+
+/* ===========================================================================
+   The card, second pass: one short dark panel over a blurred desktop, with the
+   mark top-left, Skip top-right, dots bottom-left and a white pill bottom-right.
+   These rules come last on purpose, so they win over the first pass above.
+   =========================================================================== */
+#gp-tour.gp-tour {
+  position: fixed;
+  inset: 0;
+  z-index: 9400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(6, 7, 10, 0.55);
+  -webkit-backdrop-filter: blur(22px) saturate(0.85);
+  backdrop-filter: blur(22px) saturate(0.85);
+}
+#gp-tour.gp-tour[hidden] { display: none; }
+
+#gp-tour .gp-tour-card {
+  width: min(552px, 100%);
+  max-width: none;
+  max-height: calc(100vh - 48px);
+  margin: 0;
+  padding: 26px 26px 20px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(180deg, rgba(33, 31, 34, 0.97), rgba(21, 20, 23, 0.98));
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  color: #f4f4f6;
+  overflow: hidden;
+  animation: gp-tour-pop 0.2s ease-out;
+}
+@keyframes gp-tour-pop {
+  from { opacity: 0; transform: translateY(6px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+
+#gp-tour .gp-tour-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+#gp-tour .gp-tour-icon {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(160deg, rgba(255, 143, 92, 0.3), rgba(255, 74, 32, 0.12));
+  color: #ffb795;
+}
+#gp-tour .gp-tour-icon svg { width: 24px; height: 24px; }
+#gp-tour .gp-tour-skip {
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.42);
+  cursor: pointer;
+}
+#gp-tour .gp-tour-skip:hover { color: #fff; }
+
+#gp-tour .gp-tour-title {
+  margin: 0 0 10px;
+  font-size: 30px;
+  line-height: 1.14;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+#gp-tour .gp-tour-text {
+  margin: 0 0 18px;
+  max-width: 46ch;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.6);
+}
+#gp-tour .gp-tour-slot { margin-bottom: 12px; min-height: 0; overflow-y: auto; }
+#gp-tour .gp-tour-hint {
+  margin: 0 0 12px;
+  min-height: 14px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.42);
+}
+#gp-tour .gp-tour-hint.is-ok { color: #86e2a8; }
+#gp-tour .gp-tour-hint.is-bad { color: #ff9a8a; }
+
+#gp-tour .gp-tour-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+#gp-tour .gp-tour-dots { display: flex; align-items: center; gap: 6px; }
+#gp-tour .gp-tour-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  transition: width 0.15s ease, background 0.15s ease;
+}
+#gp-tour .gp-tour-dots i.is-on { width: 18px; border-radius: 3px; background: #fff; }
+#gp-tour .gp-tour-actions { display: flex; align-items: center; gap: 8px; }
+
+#gp-tour .gp-tour-btn {
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: #101114;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#gp-tour .gp-tour-btn:hover { background: #ececf0; }
+#gp-tour .gp-tour-btn[hidden] { display: none; }
+#gp-tour .gp-tour-btn.is-ghost {
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.68);
+}
+#gp-tour .gp-tour-btn.is-ghost:hover { background: rgba(255, 255, 255, 0.13); color: #fff; }
+#gp-tour .gp-tour-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* Wallpapers inside the tour */
+#gp-tour .gp-tour-walls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 236px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+#gp-tour .gp-tour-wall {
+  position: relative;
+  height: 60px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  background: #1a1c21 center / cover no-repeat;
+  overflow: hidden;
+  cursor: pointer;
+}
+#gp-tour .gp-tour-wall:hover { border-color: rgba(255, 255, 255, 0.32); }
+#gp-tour .gp-tour-wall.is-on {
+  border-color: #fff;
+  box-shadow: 0 0 0 1px #fff;
+}
+#gp-tour .gp-tour-wall.is-none {
+  background: repeating-linear-gradient(135deg, #202228 0 6px, #191b20 6px 12px);
+}
+#gp-tour .gp-tour-wall-name {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  bottom: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  text-align: left;
+  text-shadow: 0 1px 3px #000, 0 0 6px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Cloak picks inside the tour */
+#gp-tour .gp-tour-cloaks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 214px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+#gp-tour .gp-tour-cloak {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: #232227;
+  cursor: pointer;
+}
+#gp-tour .gp-tour-cloak:hover { background: #29282e; }
+#gp-tour .gp-tour-cloak.is-on { border-color: rgba(255, 255, 255, 0.85); background: #2b2a31; }
+#gp-tour .gp-tour-cloak-icon {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: center / contain no-repeat;
+  color: #c9ccd4;
+}
+#gp-tour .gp-tour-cloak-icon svg { width: 20px; height: 20px; }
+#gp-tour .gp-tour-cloak-name {
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+}
+#gp-tour .gp-tour-cloak.is-on .gp-tour-cloak-name { color: #fff; }
+
+/* The lock form, sized for the narrower card */
+#gp-tour .gp-tour-form { display: flex; flex-direction: column; gap: 8px; }
+#gp-tour .gp-tour-input,
+#gp-tour .gp-tour-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f2f2f4;
+  font: inherit;
+  font-size: 13px;
+}
+#gp-tour .gp-tour-label { font-size: 12px; color: rgba(255, 255, 255, 0.5); display: flex; flex-direction: column; gap: 6px; }
+#gp-tour .gp-tour-msg { margin: 0; font-size: 12px; color: #ff9a8a; }
+#gp-tour .gp-tour-msg.is-ok { color: #86e2a8; }
+#gp-tour .gp-tour-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+@media (max-width: 560px) {
+  #gp-tour .gp-tour-card { padding: 20px 18px 16px; }
+  #gp-tour .gp-tour-title { font-size: 24px; }
+  #gp-tour .gp-tour-walls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* The card must never spill: the slot scrolls, the head and the foot stay put.
+   The scrollbars are drawn thin and dark instead of the browser's orange. */
+#gp-tour .gp-tour-card {
+  max-height: min(680px, calc(100vh - 48px));
+}
+#gp-tour .gp-tour-slot {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+#gp-tour .gp-tour-walls,
+#gp-tour .gp-tour-cloaks {
+  max-height: 232px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+#gp-tour .gp-tour-slot::-webkit-scrollbar,
+#gp-tour .gp-tour-walls::-webkit-scrollbar,
+#gp-tour .gp-tour-cloaks::-webkit-scrollbar { width: 8px; }
+#gp-tour .gp-tour-slot::-webkit-scrollbar-track,
+#gp-tour .gp-tour-walls::-webkit-scrollbar-track,
+#gp-tour .gp-tour-cloaks::-webkit-scrollbar-track { background: transparent; }
+#gp-tour .gp-tour-slot::-webkit-scrollbar-thumb,
+#gp-tour .gp-tour-walls::-webkit-scrollbar-thumb,
+#gp-tour .gp-tour-cloaks::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+}
+#gp-tour .gp-tour-slot::-webkit-scrollbar-thumb:hover,
+#gp-tour .gp-tour-walls::-webkit-scrollbar-thumb:hover,
+#gp-tour .gp-tour-cloaks::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); }
+
+/* Whole rows only: three of each, so a scroll never cuts a tile in half. */
+#gp-tour .gp-tour-walls { max-height: 196px; }
+#gp-tour .gp-tour-cloaks { max-height: 202px; }
+
+/* The slot sizes to its content; if the whole card still does not fit the
+   window it scrolls as one piece, so no row is ever cut in half. */
+#gp-tour .gp-tour-card { overflow-y: auto; }
+#gp-tour .gp-tour-slot {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+/* The card's own scrollbar, if a short window forces one: thin and dark, not
+   the site's orange. */
+#gp-tour .gp-tour-card {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+#gp-tour .gp-tour-card::-webkit-scrollbar { width: 8px; }
+#gp-tour .gp-tour-card::-webkit-scrollbar-track { background: transparent; }
+#gp-tour .gp-tour-card::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+}
+#gp-tour .gp-tour-card::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); }
+#gp-tour .gp-tour-hint { min-height: 12px; margin-bottom: 10px; }
+
+/* Three whole rows of each, sized to what the card actually gives them. */
+#gp-tour .gp-tour-wall { height: 54px; }
+#gp-tour .gp-tour-walls { max-height: 178px; }
+#gp-tour .gp-tour-cloak { padding: 10px 6px 8px; gap: 6px; }
+#gp-tour .gp-tour-cloaks { max-height: 196px; }
+
+/* Let the card be exactly as tall as its content. It is centred by margin
+   auto inside a scrollable overlay, so a short window scrolls the whole card
+   instead of cutting a row of tiles behind the buttons. */
+#gp-tour.gp-tour {
+  display: flex;
+  align-items: flex-start;
+  overflow-y: auto;
+}
+#gp-tour .gp-tour-card {
+  margin: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+/* Final word on the layout: the card keeps its height, the slot takes what is
+   left, and the two grids fill it and scroll inside it. */
+#gp-tour .gp-tour-card {
+  max-height: min(680px, calc(100vh - 48px));
+  overflow: hidden;
+}
+#gp-tour .gp-tour-slot {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+#gp-tour .gp-tour-walls,
+#gp-tour .gp-tour-cloaks {
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+}
+#gp-tour .gp-tour-form { overflow-y: auto; min-height: 0; }
+
+/* A short fade under the grids, so the rows that run out of room read as
+   "there is more below" instead of a hard cut. */
+#gp-tour .gp-tour-foot {
+  position: relative;
+  padding-top: 14px;
+  background: linear-gradient(180deg, rgba(23, 22, 25, 0), rgba(23, 22, 25, 0.96) 42%);
+}
+
+/* The first pass pinned the card to a fixed height (min(482px, 88vh)); that is
+   what cut the third row of tiles. The card is as tall as its content now. */
+#gp-tour .gp-tour-card {
+  height: auto;
+  max-height: min(680px, calc(100vh - 48px));
+}
+
+/* With the card's height free, the grids size to their three rows and the card
+   is exactly what its content needs. */
+#gp-tour .gp-tour-slot {
+  flex: 0 0 auto;
+  overflow: visible;
+  display: block;
+}
+#gp-tour .gp-tour-walls { max-height: 178px; }
+#gp-tour .gp-tour-cloaks { max-height: 196px; }
+#gp-tour .gp-tour-card { max-height: none; overflow: visible; }
+#gp-tour .gp-tour-foot { background: none; }
