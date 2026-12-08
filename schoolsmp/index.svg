@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+<title>Infinity SMP</title>
+<foreignObject width="100%" height="100%">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script><![CDATA[
+/* This page is an SVG document that hosts real HTML inside <foreignObject>, so it works on
+   jsDelivr (which serves .svg as a page but .html as plain text) and never leaves index.svg.
+   These shims make normal DOM code behave inside that XML document. */
+(function () {
+  var XHTML_NS = "http://www.w3.org/1999/xhtml";
+  var root = document.querySelector("foreignObject").firstElementChild;
+  var createElementNS = document.createElementNS.bind(document);
+  Object.defineProperty(document, "head", { get: function () { return root.querySelector("head"); }, configurable: true });
+  Object.defineProperty(document, "body", { get: function () { return root.querySelector("body"); }, configurable: true });
+  Object.defineProperty(document, "documentElement", { get: function () { return root; }, configurable: true });
+  document.createElement = function (tagName, options) { return createElementNS(XHTML_NS, tagName, options); };
+  /* innerHTML always goes through the HTML parser, so <input>, <br> and inline <svg> all work. */
+  var d = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+  if (d && d.get && d.set) {
+    Object.defineProperty(Element.prototype, "innerHTML", {
+      configurable: true, enumerable: d.enumerable, get: d.get,
+      set: function (value) {
+        var parsed = new DOMParser().parseFromString("<body>" + String(value) + "</body>", "text/html");
+        while (this.firstChild) this.removeChild(this.firstChild);
+        var nodes = [].slice.call(parsed.body.childNodes);
+        for (var i = 0; i < nodes.length; i++) this.appendChild(document.importNode(nodes[i], true));
+      }
+    });
+  }
+})();
+]]></script>
+</head>
+<body style="margin:0">
+<header id="nav" xmlns="http://www.w3.org/1999/xhtml">
+  <a class="brand" href="#home"><span class="mark"></span><b id="bn">SERVER</b></a>
+  <nav id="links">
+    <a href="#home" data-r="home">Home</a>
+    <a href="#guide" data-r="guide">How To Join</a>
+    <a href="#store" data-r="store">Store <em>BETA</em></a>
+  </nav>
+  <span class="grow"></span>
+  <div class="dd" id="dd">
+    <button id="ddb" aria-haspopup="true">Clients <i>▾</i></button>
+    <div class="ddm" id="ddm"></div>
+  </div>
+</header>
+<main id="view"></main>
+<div id="toast"></div>
+<div id="boot" style="position:fixed;inset:0;background:#111;color:#8a8a8a;display:grid;place-items:center;font:13px system-ui;letter-spacing:.25em;z-index:9999">LOADING</div>
+<script><![CDATA[
+(function () {
+  var NS = "http://www.w3.org/1999/xhtml";
+  if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (r) { r.forEach(function (x) { if (x.scope === new URL("./", location.href).href) x.unregister(); }); });
+  var body = document.body, head = document.head;
+  var bootEl = document.getElementById("boot");
+  function fail(m) { bootEl.style.color = "#ff9a9a"; bootEl.style.letterSpacing = "0"; bootEl.textContent = "Could not start: " + m; }
+
+  function loadScript(src) {
+    return new Promise(function (ok, bad) {
+      var s = document.createElementNS(NS, "script");
+      s.setAttribute("src", src);
+      s.addEventListener("load", function () { ok(); });
+      s.addEventListener("error", function () { bad(new Error("could not load " + src)); });
+      body.appendChild(s);
+    });
+  }
+
+  (async function () {
+    try {
+      var css = await (await fetch("mc/mc.css")).text();
+      var st = document.createElementNS(NS, "style"); st.textContent = css; head.appendChild(st);
+      var list = ["mc/config.js", "mc/shim.js", "mc/mc.js"];
+      for (var i = 0; i < list.length; i++) await loadScript(list[i]);
+      bootEl.style.opacity = "0"; bootEl.style.transition = "opacity .3s"; setTimeout(function () { bootEl.remove(); }, 350);
+    } catch (e) { fail(e && e.message ? e.message : e); }
+  })();
+})();
+]]></script>
+</body>
+</html>
+</foreignObject>
+</svg>

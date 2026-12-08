@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+<title>Classes</title>
+<rect width="100%" height="100%" fill="#111"/>
+<foreignObject id="fo" x="0" y="0" width="100%" height="100%"></foreignObject>
+<script><![CDATA[
+/* Cloak frame */
+(function () {
+  var NS = "http://www.w3.org/1999/xhtml";
+  function frame() {
+    var f = document.createElementNS(NS, "iframe");
+    f.setAttribute("src", "index.svg" + location.hash);
+    f.setAttribute("style", "border:0;margin:0;padding:0;width:100%;height:100%;display:block;background:#111");
+    f.setAttribute("allow", "fullscreen; autoplay; clipboard-write; encrypted-media; gamepad; microphone");
+    f.setAttribute("allowfullscreen", "allowfullscreen");
+    document.getElementById("fo").appendChild(f);
+  }
+  frame();
+})();
+]]></script>
+</svg>
